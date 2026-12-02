@@ -1184,6 +1184,20 @@
         if (onDone) onDone(null);
         return;
       }
+      this._inFlightModelCbs = this._inFlightModelCbs || new Map();
+      if (this._inFlightModelCbs.has(key)) {
+        if (onDone) this._inFlightModelCbs.get(key).push(onDone);
+        return;
+      }
+      const cbs = onDone ? [onDone] : [];
+      this._inFlightModelCbs.set(key, cbs);
+      const flushModelCbs = (val) => {
+        const list = this._inFlightModelCbs.get(key) || [];
+        this._inFlightModelCbs.delete(key);
+        for (let i = 0; i < list.length; i++) {
+          try { list[i](val); } catch (_) {}
+        }
+      };
       this.gltfLoader.load(
         url,
         (gltf) => {
@@ -1203,7 +1217,20 @@
           });
           this.models[key] = gltf;
           this._registerBaseModelMaterials(gltf.scene);
-          if (!isCore) this.loadedRegionModels.add(key);
+          if (!isCore) {
+            this.loadedRegionModels.add(key);
+            if (this.activeRegionId) {
+              const curBiome = BIOME_CONFIGS[this.activeRegionId];
+              const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
+              const stillNeeded = (curBiome && (curBiome.regionModels || []).includes(key)) ||
+                (preBiome && (preBiome.regionModels || []).includes(key));
+              if (!stillNeeded) {
+                this.disposePreviousRegion(this.activeRegionId);
+                flushModelCbs(null);
+                return;
+              }
+            }
+          }
           if (this.memoryBudget) {
             this.memoryBudget.registerGeometry(key, gltf.scene, isCore);
           }
@@ -1218,11 +1245,11 @@
               }, 45);
             }
           }
-          if (onDone) onDone(gltf);
+          flushModelCbs(gltf);
         },
         undefined,
         () => {
-          if (onDone) onDone(null);
+          flushModelCbs(null);
         }
       );
     }
@@ -1434,30 +1461,54 @@
         if (remaining <= 0 && onRegionReady) onRegionReady();
       };
 
-      // Load offline-baked PMREM KTX2 for this biome (with .hdr fallback)
+      // Load offline-baked PMREM KTX2 for this biome (with .hdr fallback & in-flight dedup)
       if (needPmrem) {
-        if (this.ktx2Loader && biome.pmremKtx2) {
-          this.ktx2Loader.load(
-            biome.pmremKtx2,
-            (ktxTex) => {
-              ktxTex.mapping = THREE.EquirectangularReflectionMapping;
-              const envMap = this.pmremGenerator
-                ? this.pmremGenerator.fromEquirectangular(ktxTex).texture
-                : ktxTex;
-              if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
-                ktxTex.dispose();
-              }
-              this.hdrMaps[biome.name] = envMap;
-              this.hdrMaps[biome.hdr] = envMap;
-              if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.name, envMap, true);
-              step();
-            },
-            undefined,
-            () => this._loadFallbackHdr(biome, step),
-            0
-          );
+        this._inFlightPmremCbs = this._inFlightPmremCbs || new Map();
+        if (this._inFlightPmremCbs.has(biome.name)) {
+          this._inFlightPmremCbs.get(biome.name).push(step);
         } else {
-          this._loadFallbackHdr(biome, step);
+          this._inFlightPmremCbs.set(biome.name, [step]);
+          const flushPmrem = () => {
+            const list = this._inFlightPmremCbs.get(biome.name) || [];
+            this._inFlightPmremCbs.delete(biome.name);
+            for (let i = 0; i < list.length; i++) {
+              try { list[i](); } catch (_) {}
+            }
+          };
+          const storeOrDisposeEnvMap = (envMap) => {
+            const activeBiome = BIOME_CONFIGS[this.activeRegionId];
+            const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
+            const keep = (activeBiome && activeBiome.name === biome.name) || (preBiome && preBiome.name === biome.name);
+            if (!keep) {
+              if (envMap && typeof envMap.dispose === 'function') envMap.dispose();
+              flushPmrem();
+              return;
+            }
+            this.hdrMaps[biome.name] = envMap;
+            this.hdrMaps[biome.hdr] = envMap;
+            if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.name, envMap, true);
+            flushPmrem();
+          };
+          if (this.ktx2Loader && biome.pmremKtx2) {
+            this.ktx2Loader.load(
+              biome.pmremKtx2,
+              (ktxTex) => {
+                ktxTex.mapping = THREE.EquirectangularReflectionMapping;
+                const envMap = this.pmremGenerator
+                  ? this.pmremGenerator.fromEquirectangular(ktxTex).texture
+                  : ktxTex;
+                if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
+                  ktxTex.dispose();
+                }
+                storeOrDisposeEnvMap(envMap);
+              },
+              undefined,
+              () => this._loadFallbackHdr(biome, flushPmrem, storeOrDisposeEnvMap),
+              0
+            );
+          } else {
+            this._loadFallbackHdr(biome, flushPmrem, storeOrDisposeEnvMap);
+          }
         }
       }
 
@@ -1466,7 +1517,7 @@
       });
     }
 
-    _loadFallbackHdr(biome, cb) {
+    _loadFallbackHdr(biome, cb, onEnvReady = null) {
       if (!this.rgbeLoader || !this.pmremGenerator) {
         cb();
         return;
@@ -1476,9 +1527,13 @@
         (hdrTex) => {
           const envMap = this.pmremGenerator.fromEquirectangular(hdrTex).texture;
           hdrTex.dispose();
-          this.hdrMaps[biome.name] = envMap;
-          this.hdrMaps[biome.hdr] = envMap;
-          cb();
+          if (onEnvReady) {
+            onEnvReady(envMap);
+          } else {
+            this.hdrMaps[biome.name] = envMap;
+            this.hdrMaps[biome.hdr] = envMap;
+            cb();
+          }
         },
         undefined,
         () => cb()
@@ -1488,7 +1543,8 @@
     preloadNextRegion(nextStationId) {
       const biome = BIOME_CONFIGS[nextStationId];
       if (!biome) return;
-      if (!this.hdrMaps[biome.name] && this.ktx2Loader && biome.pmremKtx2) {
+      this.preloadingRegionId = nextStationId;
+      if (!this.hdrMaps[biome.name] && this.ktx2Loader && biome.pmremKtx2 && !(this._inFlightPmremCbs && this._inFlightPmremCbs.has(biome.name))) {
         this.ktx2Loader.load(biome.pmremKtx2, (ktxTex) => {
           ktxTex.mapping = THREE.EquirectangularReflectionMapping;
           const envMap = this.pmremGenerator ? this.pmremGenerator.fromEquirectangular(ktxTex).texture : ktxTex;
@@ -1496,6 +1552,7 @@
             ktxTex.dispose();
           }
           this.hdrMaps[biome.name] = envMap;
+          this.hdrMaps[biome.hdr] = envMap;
         }, undefined, () => {}, 1);
       }
       (biome.regionModels || []).slice(0, 3).forEach(k => {
@@ -1507,7 +1564,29 @@
 
     disposePreviousRegion(keepStationId) {
       const keepBiome = BIOME_CONFIGS[keepStationId] || BIOME_CONFIGS[1];
-      const keepSet = new Set(keepBiome.regionModels || []);
+      const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
+      const keepSet = new Set([
+        ...(keepBiome.regionModels || []),
+        ...(preBiome ? (preBiome.regionModels || []).slice(0, 3) : [])
+      ]);
+      // Evict stale biome PMREM render targets so GPU texture count stays bounded across all 10 sectors
+      if (this.hdrMaps) {
+        const keepHdrKeys = new Set([keepBiome.name, keepBiome.hdr]);
+        if (preBiome) {
+          keepHdrKeys.add(preBiome.name);
+          keepHdrKeys.add(preBiome.hdr);
+        }
+        const disposedSet = new Set();
+        for (const hKey of Object.keys(this.hdrMaps)) {
+          if (keepHdrKeys.has(hKey)) continue;
+          const tex = this.hdrMaps[hKey];
+          if (tex && !disposedSet.has(tex) && typeof tex.dispose === 'function') {
+            disposedSet.add(tex);
+            tex.dispose();
+          }
+          delete this.hdrMaps[hKey];
+        }
+      }
       const sharedTexSet = new Set(Object.values(this.pbrTextures || {}).filter(Boolean));
       const texSlots = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'];
 

@@ -471,6 +471,8 @@
     resumeAfterAd() {
       this.adPaused = false;
       if (this.muted) return;
+      if (typeof window !== 'undefined' && window.__isNativeAppPaused === true) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
       if (this.ctx && this.ctx.state !== 'running' && this.ctx.state !== 'closed' && typeof this.ctx.resume === 'function') {
         this.ctx.resume().catch(() => {});
       }

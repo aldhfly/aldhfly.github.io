@@ -281,6 +281,19 @@
   ];
   let isNativeAdActive = false;
   let shopPreviewUiTimer = null;
+  let levelStartTimestampMs = 0;
+
+  // V12.5.0: Non-intrusive Firebase Analytics Gameplay Funnel helper (zero player UI interruption, skips CI/auto-playtest)
+  function trackAnalyticsEvent(eventName, payload) {
+    try {
+      if (!eventName || window.__HEADLESS_CI_TEST === true) return;
+      if (typeof isAutoPlaytestRunning !== 'undefined' && isAutoPlaytestRunning) return;
+      if (window.AndroidFirebase && typeof window.AndroidFirebase.logEvent === 'function') {
+        const safePayload = (payload && typeof payload === 'object') ? payload : {};
+        window.AndroidFirebase.logEvent(String(eventName), JSON.stringify(safePayload));
+      }
+    } catch (_) {}
+  }
 
   function ltr(val) {
     return `\u2066${String(val)}\u2069`;
@@ -298,7 +311,6 @@
 
   window.__shouldKeepEngine3DPaused = function () {
     if (isNativeAdActive) return true;
-    if (typeof document !== 'undefined' && document.querySelector('dialog[open]')) return true;
     const simEl = document.getElementById('modal-ad-simulator');
     if (simEl && !simEl.hidden) return true;
     return FULLSCREEN_PAUSE_MODAL_IDS.some(id => {
@@ -324,8 +336,6 @@
       window.TrainEngine3D.resumeRendering();
     }
   }
-
-  window.syncEngine3DPauseState = syncEngine3DPauseState;
 
   function stopShopLocomotivePreviewUi() {
     if (shopPreviewUiTimer) {
@@ -441,12 +451,24 @@
     applyLiveStorePricesToShopLabels();
   };
 
+  const INTERSTITIAL_WINS_STORAGE_KEY = 'dream_express_interstitial_wins';
+
   class AdMobController {
     constructor() {
-      this.winsSinceLastInterstitial = 0;
+      let savedWins = 0;
+      try {
+        savedWins = Math.max(0, Math.min(10, parseInt(localStorage.getItem(INTERSTITIAL_WINS_STORAGE_KEY) || '0', 10) || 0));
+      } catch (_) {}
+      this.winsSinceLastInterstitial = savedWins;
       this.lastInterstitialTime = 0;
       this.rewardedWatchedInCurrentLevel = false;
       this.simTimerId = null;
+    }
+
+    _persistInterstitialWins() {
+      try {
+        localStorage.setItem(INTERSTITIAL_WINS_STORAGE_KEY, String(Math.max(0, this.winsSinceLastInterstitial | 0)));
+      } catch (_) {}
     }
 
     resetLevelAdTracker() {
@@ -503,6 +525,11 @@
           window.__onAdMobRewardCallback = null;
           window.__onAdMobDismissCallback = null;
           this.rewardedWatchedInCurrentLevel = true;
+          trackAnalyticsEvent('ad_rewarded_completed', {
+            placement: String(placementName || 'unknown').slice(0, 60),
+            level_id: (typeof currentLevel !== 'undefined' && currentLevel) ? currentLevel.id : 0,
+            source: 'admob_native'
+          });
           if (window.GameAudio && typeof window.GameAudio.resumeAfterAd === 'function') {
             window.GameAudio.resumeAfterAd();
           }
@@ -559,6 +586,11 @@
         canCancel: true,
         onComplete: () => {
           this.rewardedWatchedInCurrentLevel = true;
+          trackAnalyticsEvent('ad_rewarded_completed', {
+            placement: String(placementName || 'unknown').slice(0, 60),
+            level_id: (typeof currentLevel !== 'undefined' && currentLevel) ? currentLevel.id : 0,
+            source: 'offline_reserve'
+          });
           if (window.GameAudio && typeof window.GameAudio.resumeAfterAd === 'function') {
             window.GameAudio.resumeAfterAd();
           }
@@ -580,6 +612,7 @@
 
     maybeShowInterstitial(completedLevelId, isVip, onContinue) {
       this.winsSinceLastInterstitial += 1;
+      this._persistInterstitialWins();
 
       if (isVip || this.rewardedWatchedInCurrentLevel) {
         onContinue();
@@ -588,26 +621,35 @@
 
       const now = Date.now();
       const cooldownOk = (now - this.lastInterstitialTime) >= 60000 || this.lastInterstitialTime === 0;
-      const shouldTrigger = completedLevelId >= 5 && this.winsSinceLastInterstitial >= 3 && cooldownOk;
+      const shouldTrigger = completedLevelId >= 4 && this.winsSinceLastInterstitial >= 3 && cooldownOk;
 
       if (!shouldTrigger) {
         onContinue();
         return;
       }
 
+      const prevWins = this.winsSinceLastInterstitial;
       this.winsSinceLastInterstitial = 0;
+      this._persistInterstitialWins();
       this.lastInterstitialTime = now;
 
       let settled = false;
+      let adConfirmedShown = false;
       let watchdogTimer = null;
-      const finishOnce = () => {
+      const finishOnce = (didShowAd = true) => {
         if (settled) return;
         settled = true;
+        if (!didShowAd && !adConfirmedShown) {
+          this.winsSinceLastInterstitial = prevWins;
+          this._persistInterstitialWins();
+          this.lastInterstitialTime = 0;
+        }
         isNativeAdActive = false;
         if (watchdogTimer !== null) {
           clearTimeout(watchdogTimer);
           watchdogTimer = null;
         }
+        window.__onAdMobInterstitialShown = null;
         window.__onAdMobInterstitialClosed = null;
         if (window.GameAudio && typeof window.GameAudio.resumeAfterAd === 'function') {
           window.GameAudio.resumeAfterAd();
@@ -620,7 +662,7 @@
 
       const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
       if (isOffline || !window.AndroidAdMob || typeof window.AndroidAdMob.showInterstitialAd !== 'function') {
-        finishOnce();
+        finishOnce(false);
         return;
       }
 
@@ -633,17 +675,30 @@
       }
 
       isNativeAdActive = true;
-      window.__onAdMobInterstitialClosed = finishOnce;
-      // Mandatory 2,500 ms safety watchdog so Private DNS, ad-blockers, or lifecycle drops can NEVER freeze the game
-      watchdogTimer = setTimeout(finishOnce, 2500);
+      window.__onAdMobInterstitialShown = () => {
+        adConfirmedShown = true;
+        if (watchdogTimer !== null) {
+          clearTimeout(watchdogTimer);
+          // Once native AdActivity is confirmed open on screen, do NOT fire premature 2.5s resume!
+          // Keep only a 120s emergency safety cap so normal 5s-30s video ads finish cleanly.
+          watchdogTimer = setTimeout(() => finishOnce(true), 120000);
+        }
+      };
+      window.__onAdMobInterstitialClosed = () => finishOnce(true);
+      // Launch-only 2,500 ms watchdog in case AdActivity fails to open due to Private DNS / ad-blocker
+      watchdogTimer = setTimeout(() => {
+        if (!adConfirmedShown && window.__isNativeAppPaused !== true) {
+          finishOnce(false);
+        }
+      }, 2500);
 
       try {
         const shown = window.AndroidAdMob.showInterstitialAd();
         if (shown === false) {
-          finishOnce();
+          finishOnce(false);
         }
       } catch (_) {
-        finishOnce();
+        finishOnce(false);
       }
     }
 
@@ -5552,6 +5607,16 @@
     lastCorrectRotateTime = 0;
 
     window.AdMobBridge.resetLevelAdTracker();
+    levelStartTimestampMs = Date.now();
+    trackAnalyticsEvent('level_start', {
+      level_id: level.id,
+      sector_id: level.stationId,
+      mode: isDailyChallengeMode ? 'daily' : (isEndlessMarathonMode ? 'endless' : 'campaign'),
+      is_dual: level.isDualTrainLevel ? 1 : 0,
+      lang: (gameState && gameState.lang) || 'ar',
+      skin: effSkinId,
+      resumed: restoredMidSession ? 1 : 0
+    });
     showScreen('screen-game');
     if (window.GameAudio) {
       if (typeof window.GameAudio.setTrainDispatchState === 'function') {
@@ -5699,11 +5764,18 @@
   }
 
   function completeMission1Tutorial() {
+    const wasCompleted = Boolean(gameState && gameState.tutorialCompleted);
     tutorialStep = 0;
     if (gameState) {
       gameState.tutorialSeen = true;
       gameState.tutorialCompleted = true;
       saveState();
+    }
+    if (!wasCompleted) {
+      trackAnalyticsEvent('tutorial_completed', {
+        level_id: 1,
+        lang: (gameState && gameState.lang) || 'ar'
+      });
     }
     const coachEl = document.getElementById('tutorial-spotlight-coach');
     if (coachEl) coachEl.hidden = true;
@@ -6407,9 +6479,9 @@
         gameState.levelStars[currentLevel.id] = starsEarned;
       }
       if (currentLevel.id >= gameState.unlockedLevel && currentLevel.id < TOTAL_LEVELS_COUNT) {
-        gameState.unlockedLevel = Math.min(3, currentLevel.id + 1);
+        gameState.unlockedLevel = currentLevel.id + 1;
       }
-      gameState.lastPlayedLevel = Math.min(3, currentLevel.id + 1);
+      gameState.lastPlayedLevel = Math.min(TOTAL_LEVELS_COUNT, currentLevel.id + 1);
     } else if (currentLevel.id <= gameState.unlockedLevel) {
       const prevBest = gameState.levelStars[currentLevel.id] || 0;
       if (starsEarned > prevBest) {
@@ -7375,6 +7447,16 @@
       retryBtn.innerHTML = `<span>🔄</span><span>${t('oomRetryFree')}</span>`;
     }
     if (modal) modal.hidden = false;
+    if (currentLevel) {
+      trackAnalyticsEvent('level_fail', {
+        level_id: currentLevel.id,
+        sector_id: currentLevel.stationId,
+        reason: 'out_of_moves',
+        moves_used: movesSpentInLevel,
+        mode: isDailyChallengeMode ? 'daily' : (isEndlessMarathonMode ? 'endless' : 'campaign'),
+        lang: (gameState && gameState.lang) || 'ar'
+      });
+    }
   }
 
   function openStormTimeUpModal() {
@@ -7407,6 +7489,16 @@
       retryBtn.innerHTML = `<span>🔄</span><span>${t('oomRetryFree')}</span>`;
     }
     if (modal) modal.hidden = false;
+    if (currentLevel) {
+      trackAnalyticsEvent('level_fail', {
+        level_id: currentLevel.id,
+        sector_id: currentLevel.stationId,
+        reason: 'storm_timeout',
+        moves_used: movesSpentInLevel,
+        mode: isDailyChallengeMode ? 'daily' : (isEndlessMarathonMode ? 'endless' : 'campaign'),
+        lang: (gameState && gameState.lang) || 'ar'
+      });
+    }
   }
 
   if (IS_OWNER_TEST_BUILD || window.__HEADLESS_CI_TEST === true) {
@@ -7539,7 +7631,26 @@
 
     modal.hidden = false;
 
-    // Post-Reward Happy-Moment In-App Review (100% Google Play Policy Compliant: triggered 1.5s after Boss 3-Star Victory & unconditional +100 🪙 Boss Gift)
+    if (currentLevel) {
+      const durationSec = levelStartTimestampMs > 0
+        ? Math.max(1, Math.min(3600, Math.round((Date.now() - levelStartTimestampMs) / 1000)))
+        : 0;
+      trackAnalyticsEvent('level_complete', {
+        level_id: currentLevel.id,
+        sector_id: currentLevel.stationId,
+        stars: starsEarned,
+        sparks: sparksCount,
+        moves_used: movesSpentInLevel,
+        moves_left: remainingMoves,
+        duration_sec: durationSec,
+        mode: completedWasDailyChallenge ? 'daily' : (completedWasEndless ? 'endless' : 'campaign'),
+        is_dual: currentLevel.isDualTrainLevel ? 1 : 0,
+        lang: (gameState && gameState.lang) || 'ar',
+        skin: getEffectiveSkinId()
+      });
+    }
+
+    // Post-Reward Happy-Moment In-App Review (100% Google Play Policy Compliant: triggered 1.5s after Boss 3-Star Victory & unconditional +100 🪙 Boss Gift — timing unchanged per founder directive)
     if (
       currentLevel &&
       (currentLevel.id % 10 === 0) &&
@@ -7550,6 +7661,11 @@
     ) {
       gameState.lastInAppReviewSector = currentLevel.stationId;
       saveState();
+      trackAnalyticsEvent('review_prompt_requested', {
+        level_id: currentLevel.id,
+        sector_id: currentLevel.stationId,
+        stars: starsEarned
+      });
       setTimeout(() => {
         try {
           if (window.AndroidReview && typeof window.AndroidReview.requestInAppReview === 'function') {
@@ -7866,6 +7982,14 @@
 
   function openShopModal() {
     const modal = document.getElementById('modal-shop');
+    const wasHidden = Boolean(!modal || modal.hidden);
+    if (wasHidden) {
+      trackAnalyticsEvent('shop_opened', {
+        level_id: currentLevel ? currentLevel.id : 0,
+        coins: Number((gameState && gameState.coins) || 0),
+        is_vip: (gameState && gameState.isVip) ? 1 : 0
+      });
+    }
     const vipBtn = document.getElementById('btn-buy-vip-pack');
     const vipLabel = document.getElementById('vip-buy-label');
     readNativeStorePrices();
@@ -8063,6 +8187,7 @@
         if (owned) {
           gameState.equippedSkin = skin.id;
           saveState();
+          trackAnalyticsEvent('skin_action', { action: 'equip', skin_id: skin.id, level: curLv });
           if (window.GameAudio) window.GameAudio.playButtonTap();
           applyEquippedSkinTo3D();
           updateGlobalTopBar();
@@ -8077,6 +8202,7 @@
           if (!gameState.skinLevels[skin.id]) gameState.skinLevels[skin.id] = 1;
           gameState.equippedSkin = skin.id;
           saveState();
+          trackAnalyticsEvent('skin_action', { action: 'buy', skin_id: skin.id, level: 1 });
           if (window.GameAudio) window.GameAudio.playCoinChime();
           applyEquippedSkinTo3D();
           updateGlobalTopBar();
@@ -8974,12 +9100,6 @@
     };
 
     window.handleEscapeOrBackKey = () => {
-      const openDialog = document.querySelector('dialog[open]');
-      if (openDialog && typeof openDialog.close === 'function') {
-        openDialog.close();
-        syncEngine3DPauseState();
-        return 'HANDLED';
-      }
       const simModal = document.getElementById('modal-ad-simulator');
       if (simModal && !simModal.hidden) {
         return 'BLOCKED_AD';
@@ -9019,7 +9139,6 @@
 
     document.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' || ev.key === 'Esc') {
-        if (document.querySelector('dialog[open]')) return;
         if (closeTopmostClosableModal()) {
           ev.preventDefault();
           if (window.GameAudio) window.GameAudio.playButtonTap();
@@ -9080,6 +9199,7 @@
           tf('adTitleExtraSecFmt', { n: addSec }),
           () => {
             startStormTimer(addSec);
+            trackAnalyticsEvent('rescue_used', { level_id: currentLevel ? currentLevel.id : 0, mode: 'timer', source: 'rewarded_ad', bonus_amount: addSec });
             showToast(tf('toastRescueSecAdFmt', { n: addSec }));
           },
           () => {
@@ -9097,6 +9217,7 @@
             updateMovesHUD();
             applySmartHintEffect(1, true);
             evaluateBoardConnectivity(false);
+            trackAnalyticsEvent('rescue_used', { level_id: currentLevel ? currentLevel.id : 0, mode: 'moves', source: 'rewarded_ad', bonus_amount: addMoves });
             showToast(tf('toastRescueMovesAdFmt', { n: addMoves }));
           },
           () => {
@@ -9123,6 +9244,7 @@
         if (oomModalMode === 'TIMER') {
           const addSec = getRescueTimeOffer();
           startStormTimer(addSec);
+          trackAnalyticsEvent('rescue_used', { level_id: currentLevel ? currentLevel.id : 0, mode: 'timer', source: 'coins', bonus_amount: addSec });
           if (window.GameAudio) window.GameAudio.playCoinChime();
           showToast(tf('toastRescueSecCoinsFmt', { n: addSec }));
         } else {
@@ -9131,6 +9253,7 @@
           updateMovesHUD();
           applySmartHintEffect(1, true);
           evaluateBoardConnectivity(false);
+          trackAnalyticsEvent('rescue_used', { level_id: currentLevel ? currentLevel.id : 0, mode: 'moves', source: 'coins', bonus_amount: addMoves });
           if (window.GameAudio) window.GameAudio.playCoinChime();
           showToast(tf('toastRescueMovesCoinsFmt', { n: addMoves }));
         }
@@ -9284,7 +9407,14 @@
 
     document.getElementById('btn-victory-map').addEventListener('click', () => {
       closeModalById('modal-victory');
-      showScreen('screen-map');
+      const finishedId = currentLevel ? currentLevel.id : 1;
+      isDailyChallengeMode = false;
+      completedWasDailyChallenge = false;
+      isEndlessMarathonMode = false;
+      completedWasEndless = false;
+      window.AdMobBridge.maybeShowInterstitial(finishedId, gameState.isVip, () => {
+        showScreen('screen-map');
+      });
     });
 
     const openChestBtn = document.getElementById('btn-open-mystery-chest');
@@ -9319,6 +9449,7 @@
         const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.dreamexpress.puzzletracks';
         const shareTitle = t('bootLoaderTitle');
         const shareText = tf('shareVictoryTextFmt', { id: lvlId, combo: maxComboReached, url: playStoreUrl });
+        trackAnalyticsEvent('victory_share_clicked', { level_id: lvlId, lang: (gameState && gameState.lang) || 'ar' });
         try {
           if (window.AndroidReview && typeof window.AndroidReview.shareVictory === 'function') {
             window.AndroidReview.shareVictory(shareTitle, shareText);
@@ -9371,6 +9502,9 @@
 
     window.addEventListener('online', () => {
       window.AdMobBridge.updateBannerVisibility(gameState.isVip);
+      if (window.AndroidAdMob && typeof window.AndroidAdMob.onNetworkOnline === 'function') {
+        try { window.AndroidAdMob.onNetworkOnline(); } catch (_) {}
+      }
     });
     window.addEventListener('offline', () => {
       window.AdMobBridge.updateBannerVisibility(gameState.isVip);
@@ -10117,7 +10251,6 @@
     trainAnimator.startLoop();
 
     // Service worker registration intentionally disabled in /play/ web demo so it never intercepts / or emits 404s.
-
     // Strict Production Lockdown: Only allow test/debug URL query parameters in Owner Build or Headless CI Harness!
     if (IS_OWNER_TEST_BUILD || window.__HEADLESS_CI_TEST === true) {
       try {
