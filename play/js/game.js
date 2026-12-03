@@ -615,6 +615,10 @@
       this._persistInterstitialWins();
 
       if (isVip || this.rewardedWatchedInCurrentLevel) {
+        trackAnalyticsEvent('ad_interstitial_skipped', {
+          level_id: completedLevelId,
+          reason: isVip ? 'vip' : 'rewarded_in_level'
+        });
         onContinue();
         return;
       }
@@ -624,6 +628,10 @@
       const shouldTrigger = completedLevelId >= 4 && this.winsSinceLastInterstitial >= 3 && cooldownOk;
 
       if (!shouldTrigger) {
+        trackAnalyticsEvent('ad_interstitial_skipped', {
+          level_id: completedLevelId,
+          reason: completedLevelId < 4 ? 'early_level' : (!cooldownOk ? 'cooldown' : 'cadence_wait')
+        });
         onContinue();
         return;
       }
@@ -639,6 +647,18 @@
       const finishOnce = (didShowAd = true) => {
         if (settled) return;
         settled = true;
+        if (didShowAd || adConfirmedShown) {
+          trackAnalyticsEvent('ad_interstitial_shown', {
+            level_id: completedLevelId,
+            confirmed: adConfirmedShown ? 1 : 0
+          });
+        } else {
+          const isOfflineNow = (typeof navigator !== 'undefined' && navigator.onLine === false);
+          trackAnalyticsEvent('ad_interstitial_skipped', {
+            level_id: completedLevelId,
+            reason: isOfflineNow ? 'offline' : (!window.AndroidAdMob ? 'no_bridge' : 'failed_to_show')
+          });
+        }
         if (!didShowAd && !adConfirmedShown) {
           this.winsSinceLastInterstitial = prevWins;
           this._persistInterstitialWins();
@@ -940,9 +960,47 @@
     gold_vip: 5
   };
 
+  function normalizeLangCode(raw) {
+    const base = String(raw || '').trim().toLowerCase().split(/[-_]/)[0];
+    return SUPPORTED_LANGS.indexOf(base) >= 0 ? base : '';
+  }
+
+  function getQueryLangOverride() {
+    try {
+      if (typeof window === 'undefined' || !window.location) return '';
+      const rawQ = window.location.search || (window.location.hash ? window.location.hash.replace(/^#/, '?') : '');
+      if (!rawQ) return '';
+      return normalizeLangCode(new URLSearchParams(rawQ).get('lang'));
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function detectDeviceLocale() {
+    try {
+      if (typeof navigator === 'undefined' || !navigator) return 'en';
+      const list = (Array.isArray(navigator.languages) && navigator.languages.length > 0)
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || 'en'];
+      for (let i = 0; i < list.length; i++) {
+        const matched = normalizeLangCode(list[i]);
+        if (matched) return matched;
+      }
+    } catch (_) {}
+    return 'en';
+  }
+
+  function detectInitialLanguage() {
+    return getQueryLangOverride() || detectDeviceLocale() || 'en';
+  }
+
+  let isFreshInstallSession = false;
+  let bootReadyLogged = false;
+  let lastTrackedTutStep = 0;
+
   const defaultState = IS_OWNER_TEST_BUILD
     ? {
-        lang: 'ar',
+        lang: detectInitialLanguage(),
         coins: 500000,
         hints: 99,
         xp: 15000,
@@ -975,7 +1033,7 @@
         activeSession: null
       }
     : {
-        lang: 'ar',
+        lang: detectInitialLanguage(),
         coins: 200,
         hints: 3,
         xp: 0,
@@ -1035,9 +1093,15 @@
           } catch (_) {}
         }
       }
-      if (!parsed) return JSON.parse(JSON.stringify(defaultState));
-      const rawLang = (parsed && typeof parsed.lang === 'string') ? parsed.lang.toLowerCase() : 'ar';
-      const savedLang = SUPPORTED_LANGS.indexOf(rawLang) >= 0 ? rawLang : 'ar';
+      if (!parsed) {
+        isFreshInstallSession = true;
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+      isFreshInstallSession = false;
+      const qLang = getQueryLangOverride();
+      const fallbackLang = detectDeviceLocale();
+      const rawLang = qLang || ((parsed && typeof parsed.lang === 'string') ? parsed.lang.toLowerCase() : fallbackLang);
+      const savedLang = normalizeLangCode(rawLang) || fallbackLang;
       const savedSpeed = [1, 2, 3].includes(Number(parsed.preferredTrainSpeed)) ? Number(parsed.preferredTrainSpeed) : 1;
       const savedHaptics = (parsed.hapticsEnabled === undefined) ? true : Boolean(parsed.hapticsEnabled);
       const savedSeenDialogues = (parsed.seenDialogues && typeof parsed.seenDialogues === 'object' && !Array.isArray(parsed.seenDialogues)) ? parsed.seenDialogues : {};
@@ -1439,7 +1503,12 @@
       toastFree100Earned: '🪙 حصلت على \u2066+100\u2069 عملة ذهبية مجاناً!',
       toastNeed150ShopHint: '⚠️ تحتاج إلى 150 عملة ذهبية لشراء شحنة رادار!',
       toastAdded1Hint: '💡 تمت إضافة \u2066+1\u2069 شحنة رادار ذكي إلى رصيدك!',
-      toastFree1HintEarned: '💡 حصلت على \u2066+1\u2069 شحنة رادار مجاناً!'
+      toastFree1HintEarned: '💡 حصلت على \u2066+1\u2069 شحنة رادار مجاناً!',
+      bootLoaderStatus: 'تهيئة المسارات ثلاثية الأبعاد...',
+      settingsRateBtn: '⭐ قيّم اللعبة',
+      victoryRateBtn: '⭐ قيّم اللعبة',
+      victoryNudgeStarter: 'عرض البداية: \u2066+2,500\u2069 🪙 و \u20663\u2069 💡 (\u2066$0.99\u2069)',
+      victoryNudgeSteam: 'افتح قطار البخار \u20661880\u2069 الآن (\u2066600\u2069 🪙)!'
     },
     en: {
       topProgress: 'Progress',
@@ -1733,7 +1802,12 @@
       toastFree100Earned: '🪙 Earned +100 Gold Coins for free!',
       toastNeed150ShopHint: '⚠️ You need 150 Gold Coins to buy a Smart Radar charge!',
       toastAdded1Hint: '💡 Added +1 Smart Radar charge!',
-      toastFree1HintEarned: '💡 Earned +1 Smart Radar charge for free!'
+      toastFree1HintEarned: '💡 Earned +1 Smart Radar charge for free!',
+      bootLoaderStatus: 'Calibrating 3D Railway Tracks...',
+      settingsRateBtn: '⭐ Rate Us',
+      victoryRateBtn: '⭐ Rate Us',
+      victoryNudgeStarter: 'Starter Pack: +2,500 🪙 + 3 💡 ($0.99)',
+      victoryNudgeSteam: 'Unlock 1880 Steam Express Now (600 🪙)!'
     },
     ja: {
       topProgress: '進行度',
@@ -2027,7 +2101,12 @@
       toastFree100Earned: '🪙 無料で +100 ゴールドコインを獲得しました！',
       toastNeed150ShopHint: '⚠️ スマートレーダー購入には 150 コイン必要です！',
       toastAdded1Hint: '💡 スマートレーダー +1 を追加しました！',
-      toastFree1HintEarned: '💡 無料でスマートレーダー +1 を獲得しました！'
+      toastFree1HintEarned: '💡 無料でスマートレーダー +1 を獲得しました！',
+      bootLoaderStatus: '3D線路グリッドを初期化中...',
+      settingsRateBtn: '⭐ アプリを評価する',
+      victoryRateBtn: '⭐ アプリを評価する',
+      victoryNudgeStarter: '初心者パック: +2,500 🪙 + 3 💡 ($0.99)',
+      victoryNudgeSteam: '1880年クラシック蒸気機関車を解放 (600 🪙)！'
     },
     ko: {
       topProgress: '진행률',
@@ -2321,7 +2400,12 @@
       toastFree100Earned: '🪙 무료로 +100 골드 코인을 획득했습니다!',
       toastNeed150ShopHint: '⚠️ 스마트 레이더 구매에는 150 골드 코인이 필요합니다!',
       toastAdded1Hint: '💡 스마트 레이더 +1 충전 완료!',
-      toastFree1HintEarned: '💡 무료로 스마트 레이더 +1을 획득했습니다!'
+      toastFree1HintEarned: '💡 무료로 스마트 레이더 +1을 획득했습니다!',
+      bootLoaderStatus: '3D 선로 그리드 준비 중...',
+      settingsRateBtn: '⭐ 게임 평가하기',
+      victoryRateBtn: '⭐ 게임 평가하기',
+      victoryNudgeStarter: '스타터 팩: +2,500 🪙 + 3 💡 ($0.99)',
+      victoryNudgeSteam: '1880 클래식 증기기관차 해금 가능 (600 🪙)!'
     },
     de: {
       topProgress: 'Fortschritt',
@@ -2615,7 +2699,12 @@
       toastFree100Earned: '🪙 +100 Gratis-Goldmünzen erhalten!',
       toastNeed150ShopHint: '⚠️ Du benötigst 150 Goldmünzen für eine Radar-Ladung!',
       toastAdded1Hint: '💡 +1 Smart-Radar-Ladung hinzugefügt!',
-      toastFree1HintEarned: '💡 +1 Gratis-Smart-Radar erhalten!'
+      toastFree1HintEarned: '💡 +1 Gratis-Smart-Radar erhalten!',
+      bootLoaderStatus: '3D-Schienennetz wird kalibriert...',
+      settingsRateBtn: '⭐ Spiel bewerten',
+      victoryRateBtn: '⭐ Spiel bewerten',
+      victoryNudgeStarter: 'Starter-Paket: +2.500 🪙 + 3 💡 ($0,99)',
+      victoryNudgeSteam: '1880 Klassik-Dampflok jetzt freischalten (600 🪙)!'
     },
     fr: {
       topProgress: 'Progrès',
@@ -2909,7 +2998,12 @@
       toastFree100Earned: '🪙 +100 pièces d’or gratuites gagnées !',
       toastNeed150ShopHint: '⚠️ Il faut 150 pièces d’or pour acheter une charge Radar !',
       toastAdded1Hint: '💡 +1 charge Radar ajoutée !',
-      toastFree1HintEarned: '💡 +1 charge Radar gratuite gagnée !'
+      toastFree1HintEarned: '💡 +1 charge Radar gratuite gagnée !',
+      bootLoaderStatus: 'Calibrage des voies ferrées 3D...',
+      settingsRateBtn: '⭐ Noter le jeu',
+      victoryRateBtn: '⭐ Noter le jeu',
+      victoryNudgeStarter: 'Pack Débutant : +2 500 🪙 + 3 💡 (0,99 $)',
+      victoryNudgeSteam: 'Débloquez l’Express Vapeur 1880 (600 🪙) !'
     },
     es: {
       topProgress: 'Progreso',
@@ -3203,7 +3297,12 @@
       toastFree100Earned: '🪙 ¡Ganaste +100 monedas de oro gratis!',
       toastNeed150ShopHint: '⚠️ ¡Necesitas 150 monedas de oro para comprar un Radar!',
       toastAdded1Hint: '💡 ¡+1 carga de Radar añadida!',
-      toastFree1HintEarned: '💡 ¡Ganaste +1 carga de Radar gratis!'
+      toastFree1HintEarned: '💡 ¡Ganaste +1 carga de Radar gratis!',
+      bootLoaderStatus: 'Calibrando vías ferroviarias 3D...',
+      settingsRateBtn: '⭐ Califícanos',
+      victoryRateBtn: '⭐ Califícanos',
+      victoryNudgeStarter: 'Pack Inicial: +2,500 🪙 + 3 💡 ($0.99)',
+      victoryNudgeSteam: '¡Desbloquea el Expreso Vapor 1880 (600 🪙)!'
     },
     pt: {
       topProgress: 'Progresso',
@@ -3497,7 +3596,12 @@
       toastFree100Earned: '🪙 Ganhou +100 moedas de ouro grátis!',
       toastNeed150ShopHint: '⚠️ Você precisa de 150 moedas de ouro para comprar uma carga Radar!',
       toastAdded1Hint: '💡 +1 carga Radar adicionada!',
-      toastFree1HintEarned: '💡 Ganhou +1 carga Radar grátis!'
+      toastFree1HintEarned: '💡 Ganhou +1 carga Radar grátis!',
+      bootLoaderStatus: 'Calibrando trilhos ferroviários 3D...',
+      settingsRateBtn: '⭐ Avaliar Jogo',
+      victoryRateBtn: '⭐ Avaliar Jogo',
+      victoryNudgeStarter: 'Pacote Inicial: +2.500 🪙 + 3 💡 ($0,99)',
+      victoryNudgeSteam: 'Desbloqueie o Expresso Vapor 1880 (600 🪙)!'
     }
   };
 
@@ -3577,7 +3681,7 @@
       pt: { name: 'Flecha Azul Duplex Alta Velocidade', desc: 'Trava 2 trilhos centrais + 3 giros e 5s de gelo!', perk: '🚄 2 travas + 3 giros' }
     },
     bullet_shinkansen: {
-      ja: { name: 'シルバーファルコン超特急新幹線', desc: '空力弾丸列車：レール2枚自動ロック＋10秒停止＋超高速走行！', perk: '🔒 2枚ロック + 10秒停止 + 金30%' },
+      ja: { name: 'シルバーファルコン超特急', desc: '空力弾丸列車：レール2枚自動ロック＋10秒停止＋超高速走行！', perk: '🔒 2枚ロック + 10秒停止 + 金30%' },
       ko: { name: '실버 팔콘 탄환 초특급', desc: '공기역학 탄환 열차: 레일 2개 자동 잠금 + 10초 동결 + 초고속!', perk: '🔒 2개 잠금 + 10초 동결 + 골드30%' },
       de: { name: 'Silberfalke Hochgeschwindigkeitszug', desc: 'Aerodynamischer Bullet-Zug: 2 Gleissperren + 10s Frost!', perk: '🔒 2 Sperren + 10s Frost + 30% Gold' },
       fr: { name: 'Faucon d’Argent Train Balle', desc: 'Train aérodynamique : 2 rails verrouillés + 10s de gel !', perk: '🔒 2 rails + Gel 10s + Or 30%' },
@@ -3770,8 +3874,8 @@
   let bossBannerTimer = null;
 
   const SPEED_MULT_MAP = { 1: 1.00, 2: 1.85, 3: 2.75 };
-  const SECTOR_OPENING_DIALOGUE_LEVELS = new Set([1, 8, 11, 21, 31, 41, 51, 61, 71, 81, 91]);
-  let tutorialStep = 0; // 0 = inactive, 1 = rotate rail, 2 = 3D/Top camera, 3 = speed [1][2][3], 4 = launch train!
+  const SECTOR_OPENING_DIALOGUE_LEVELS = new Set([8, 11, 21, 31, 41, 51, 61, 71, 81, 91]);
+  let tutorialStep = 0; // 0 = inactive, 1 = rotate rail, 4 = launch train!
 
   function getPreferredSpeedTier() {
     const v = Number(gameState && gameState.preferredTrainSpeed);
@@ -5511,6 +5615,14 @@
       if (typeof window.__showDemoFullGameModal === 'function') window.__showDemoFullGameModal(Number(levelId));
       return;
     }
+    if (Number(levelId) === 1 && !window.__demoStartTracked && typeof window.__trackDemoFunnel === 'function') {
+      window.__demoStartTracked = true;
+      window.__trackDemoFunnel('demo_start', {
+        lang: (gameState && gameState.lang) || 'en',
+        source_query_lang: getQueryLangOverride() || '',
+        level_id: 1
+      });
+    }
     const level = window.GameLevels.LEVELS.find(l => l.id === levelId);
     if (!level) return;
 
@@ -5590,9 +5702,10 @@
       } catch (_) {}
     }
 
-    // Initialize 4-Step Interactive Spotlight Coach on Mission 1 (first play)
+    // Initialize 2-Step Zero-Friction Interactive Spotlight Coach on Mission 1 (first play)
     if (level.id === 1 && !gameState.tutorialSeen && !gameState.tutorialCompleted && !isAutoPlaytestRunning && !isDailyChallenge) {
-      tutorialStep = movesSpentInLevel > 0 ? 2 : 1;
+      tutorialStep = 1;
+      lastTrackedTutStep = 0;
     } else {
       tutorialStep = 0;
     }
@@ -5822,13 +5935,9 @@
       return;
     }
 
-    // Auto-advance step transitions naturally!
-    if (tutorialStep === 1 && movesSpentInLevel >= 1) {
-      tutorialStep = 2;
-    }
+    // Streamlined 2-Step First-Minute Tutorial: stay on Step 1 (rotate rails) until path connects, then Step 4 (Launch!)
     if (isPathComplete && tutorialStep < 4) {
-      // Allow Step 2 & 3 if user hasn't seen them yet, or jump to Step 4 if already past Step 3
-      if (tutorialStep === 1) tutorialStep = 2;
+      tutorialStep = 4;
     }
 
     let targetCell = null;
@@ -5840,12 +5949,22 @@
       }
     }
 
-    // If user already passed Step 3 and path is still not complete, guide remaining unaligned rail tiles cleanly!
-    const effectiveStep = (tutorialStep >= 4 && !isPathComplete) ? 1 : tutorialStep;
+    const effectiveStep = (tutorialStep >= 4 && isPathComplete) ? 4 : 1;
 
     if (skipBtn) skipBtn.textContent = t('dialogueSkip');
     if (nextBtn) nextBtn.textContent = `${t('dialogueNext')} ◀`;
     if (cardEl) cardEl.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
+
+    if (lastTrackedTutStep !== effectiveStep) {
+      lastTrackedTutStep = effectiveStep;
+      trackAnalyticsEvent('tutorial_step', {
+        step: effectiveStep === 4 ? 2 : 1,
+        raw_step: effectiveStep,
+        skipped: 0,
+        moves_used: movesSpentInLevel,
+        lang: (gameState && gameState.lang) || 'en'
+      });
+    }
 
     if (effectiveStep === 1) {
       if (!targetCell) {
@@ -5853,7 +5972,7 @@
         updateLevel1TutorialPointer();
         return;
       }
-      if (badgeEl) badgeEl.textContent = '1 / 4';
+      if (badgeEl) badgeEl.textContent = '1 / 2';
       if (titleEl) titleEl.textContent = t('tutStep1Title');
       if (descEl) descEl.textContent = t('tutStep1Desc');
       if (actionsEl) actionsEl.hidden = true;
@@ -5888,27 +6007,9 @@
         positionSpotlightRingOverElement(ringEl, domCell, 6);
       }
       if (coachEl) coachEl.hidden = false;
-    } else if (effectiveStep === 2) {
+    } else {
       if (pointerEl) pointerEl.hidden = true;
-      if (badgeEl) badgeEl.textContent = '2 / 4';
-      if (titleEl) titleEl.textContent = t('tutStep2Title');
-      if (descEl) descEl.textContent = t('tutStep2Desc');
-      if (actionsEl) actionsEl.hidden = false;
-      if (cardEl) cardEl.classList.add('dock-above-bottom');
-      positionSpotlightRingOverElement(ringEl, document.getElementById('btn-camera-mode'), 7);
-      if (coachEl) coachEl.hidden = false;
-    } else if (effectiveStep === 3) {
-      if (pointerEl) pointerEl.hidden = true;
-      if (badgeEl) badgeEl.textContent = '3 / 4';
-      if (titleEl) titleEl.textContent = t('tutStep3Title');
-      if (descEl) descEl.textContent = t('tutStep3Desc');
-      if (actionsEl) actionsEl.hidden = false;
-      if (cardEl) cardEl.classList.remove('dock-above-bottom');
-      positionSpotlightRingOverElement(ringEl, document.getElementById('live-dispatch-bar'), 6);
-      if (coachEl) coachEl.hidden = false;
-    } else if (effectiveStep === 4) {
-      if (pointerEl) pointerEl.hidden = true;
-      if (badgeEl) badgeEl.textContent = '4 / 4';
+      if (badgeEl) badgeEl.textContent = '2 / 2';
       if (titleEl) titleEl.textContent = t('tutStep4Title');
       if (descEl) descEl.textContent = t('tutStep4Desc');
       if (actionsEl) actionsEl.hidden = true;
@@ -6239,10 +6340,7 @@
         }
       }
 
-      if (currentLevel && currentLevel.id === 1 && tutorialStep > 0 && tutorialStep === 1) {
-        tutorialStep = 2;
-        updateLevel1TutorialPointer();
-      } else if (currentLevel && currentLevel.id === 1 && tutorialStep >= 3) {
+      if (currentLevel && currentLevel.id === 1 && tutorialStep > 0 && tutorialStep < 4) {
         tutorialStep = 4;
         updateLevel1TutorialPointer();
       }
@@ -7291,8 +7389,17 @@
         : t('dialogueNext');
     }
 
-    function closeAndFinish() {
+    function closeAndFinish(actionName = 'completed') {
       modal.hidden = true;
+      trackAnalyticsEvent('dialogue_action', {
+        action: actionName || 'completed',
+        level_id: currentLevel ? currentLevel.id : 0,
+        sector_id: stationId || 0,
+        page_reached: idx + 1,
+        total_pages: dialogueLines.length,
+        post_victory: isPostVictory ? 1 : 0,
+        lang: (gameState && gameState.lang) || 'en'
+      });
       if (typeof onFinish === 'function') onFinish();
     }
 
@@ -7302,13 +7409,13 @@
         idx += 1;
         renderLine();
       } else {
-        closeAndFinish();
+        closeAndFinish('completed');
       }
     };
 
     skipBtn.onclick = () => {
       if (window.GameAudio) window.GameAudio.playButtonTap();
-      closeAndFinish();
+      closeAndFinish('skipped');
     };
 
     renderLine();
@@ -7506,6 +7613,24 @@
     window.openStormTimeUpModal = openStormTimeUpModal;
   }
 
+  function triggerVoluntaryStoreReview(source) {
+    if (window.GameAudio) window.GameAudio.playButtonTap();
+    trackAnalyticsEvent('voluntary_review_clicked', {
+      source: source || 'unknown',
+      level_id: currentLevel ? currentLevel.id : 0,
+      unlocked_level: Number((gameState && gameState.unlockedLevel) || 1),
+      lang: (gameState && gameState.lang) || 'en'
+    });
+    const playUrl = 'https://play.google.com/store/apps/details?id=com.dreamexpress.puzzletracks';
+    try {
+      if (window.AndroidReview && typeof window.AndroidReview.openPlayStoreListing === 'function') {
+        window.AndroidReview.openPlayStoreListing();
+        return;
+      }
+      window.open(playUrl, '_blank', 'noopener,noreferrer');
+    } catch (_) {}
+  }
+
   function openVictoryModal(starsEarned, sparksCount, comboBonus, speedBonus, xpEarned) {
     const modal = document.getElementById('modal-victory');
     const station = window.GameLevels.STATIONS.find(s => s.id === currentLevel.stationId);
@@ -7609,6 +7734,34 @@
       mapBtnSpans[1].textContent = t('victorySectorsBtn');
     }
 
+    const vicRateBtn = document.getElementById('btn-victory-rate');
+    const vicRateLbl = document.getElementById('btn-victory-rate-label');
+    if (vicRateLbl) vicRateLbl.textContent = t('victoryRateBtn');
+    if (vicRateBtn) {
+      vicRateBtn.hidden = Boolean(!currentLevel || currentLevel.id < 2 || isAutoPlaytestRunning);
+    }
+
+    const upsellBtn = document.getElementById('btn-victory-upsell-chip');
+    const upsellIcon = document.getElementById('btn-victory-upsell-icon');
+    const upsellLbl = document.getElementById('btn-victory-upsell-label');
+    if (upsellBtn) {
+      upsellBtn.hidden = true;
+      upsellBtn.classList.remove('is-steam-nudge');
+      upsellBtn.dataset.upsellOffer = '';
+      if (!isAutoPlaytestRunning && gameState.coins >= 600 && Array.isArray(gameState.ownedSkins) && gameState.ownedSkins.length === 1) {
+        upsellBtn.hidden = false;
+        upsellBtn.classList.add('is-steam-nudge');
+        upsellBtn.dataset.upsellOffer = 'steam_train_600';
+        if (upsellIcon) upsellIcon.textContent = '🚄';
+        if (upsellLbl) upsellLbl.textContent = t('victoryNudgeSteam');
+      } else if (!isAutoPlaytestRunning && !gameState.starterPackClaimed && !gameState.isVip && currentLevel && currentLevel.id >= 2 && currentLevel.id <= 5) {
+        upsellBtn.hidden = false;
+        upsellBtn.dataset.upsellOffer = 'starter_pack';
+        if (upsellIcon) upsellIcon.textContent = '🎁';
+        if (upsellLbl) upsellLbl.textContent = t('victoryNudgeStarter');
+      }
+    }
+
     const nextLabel = document.getElementById('btn-victory-next-label');
     if (completedWasEndless) {
       nextLabel.textContent = tf('victoryNextWaveFmt', { wave: endlessWaveNumber + 1 });
@@ -7648,6 +7801,13 @@
         lang: (gameState && gameState.lang) || 'ar',
         skin: getEffectiveSkinId()
       });
+      if (currentLevel.id >= 1 && currentLevel.id <= 3 && typeof window.__trackDemoFunnel === 'function') {
+        window.__trackDemoFunnel('demo_level_complete', {
+          level_id: currentLevel.id,
+          stars: starsEarned,
+          lang: (gameState && gameState.lang) || 'en'
+        });
+      }
     }
 
     // Post-Reward Happy-Moment In-App Review (100% Google Play Policy Compliant: triggered 1.5s after Boss 3-Star Victory & unconditional +100 🪙 Boss Gift — timing unchanged per founder directive)
@@ -7910,6 +8070,13 @@
     gameState.loginStreak = nextDay;
     gameState.lastLoginDate = todayStr;
     saveState();
+    trackAnalyticsEvent('daily_login_claimed', {
+      day: nextDay,
+      multiplier,
+      coins_won: coinsWon,
+      hints_won: hintsWon,
+      lang: (gameState && gameState.lang) || 'en'
+    });
     updateGlobalTopBar();
 
     closeModalById('modal-daily-login');
@@ -8030,6 +8197,31 @@
     if (shopPrivLbl) shopPrivLbl.textContent = t('btnShopPrivacy');
 
     // Sync Starter Pack & Radar Hint Rows inside openShopModal() for all 8 languages!
+    const shopCard = modal ? modal.querySelector('.shop-modal-card') : null;
+    const vipCard = document.getElementById('shop-vip-card');
+    const starterCard = document.getElementById('shop-starter-card');
+    const starterBtn = document.getElementById('btn-buy-starter-pack');
+    if (starterCard && vipCard && shopCard) {
+      if (gameState.starterPackClaimed) {
+        starterCard.hidden = true;
+        starterCard.classList.remove('is-featured-offer');
+        if (starterBtn) starterBtn.disabled = true;
+      } else if (!gameState.isVip) {
+        starterCard.hidden = false;
+        starterCard.classList.add('is-featured-offer');
+        if (starterBtn) starterBtn.disabled = false;
+        if (typeof shopCard.insertBefore === 'function') {
+          shopCard.insertBefore(starterCard, vipCard);
+        }
+      } else {
+        starterCard.hidden = false;
+        starterCard.classList.remove('is-featured-offer');
+        if (starterBtn) starterBtn.disabled = false;
+        if (typeof vipCard.insertAdjacentElement === 'function') {
+          vipCard.insertAdjacentElement('afterend', starterCard);
+        }
+      }
+    }
     const stBadgeTop = document.getElementById('starter-badge-top') || document.querySelector('#shop-starter-card .starter-badge-top');
     const stPackTitle = document.getElementById('starter-pack-title');
     const stPackDesc = document.getElementById('starter-pack-desc');
@@ -8357,14 +8549,18 @@
   window.openPrivacyPolicyModal = openPrivacyPolicyModal;
 
   function applyLanguage(lang) {
-    const normLang = String(lang || 'ar').toLowerCase();
-    gameState.lang = SUPPORTED_LANGS.indexOf(normLang) >= 0 ? normLang : 'ar';
+    const fallbackLang = detectInitialLanguage();
+    const normLang = normalizeLangCode(lang) || fallbackLang;
+    gameState.lang = SUPPORTED_LANGS.indexOf(normLang) >= 0 ? normLang : 'en';
     saveState();
 
     const docEl = document.documentElement;
     if (docEl) {
       docEl.setAttribute('lang', gameState.lang);
       docEl.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
+    }
+    if (typeof window.__onDemoLanguageChange === 'function') {
+      try { window.__onDemoLanguageChange(gameState.lang); } catch (_) {}
     }
 
     const langLabelEl = document.getElementById('ui-lang-label');
@@ -8412,6 +8608,10 @@
     syncSettingsModalLabels();
     const bootSubEl = document.getElementById('boot-loader-subtitle');
     if (bootSubEl) bootSubEl.textContent = t('bootLoaderSub');
+    const bootStatusEl = document.getElementById('boot-loader-status');
+    if (bootStatusEl) bootStatusEl.textContent = t('bootLoaderStatus');
+    const vicRateLbl = document.getElementById('btn-victory-rate-label');
+    if (vicRateLbl) vicRateLbl.textContent = t('victoryRateBtn');
     const starRoadTitleEl = document.getElementById('star-road-title');
     if (starRoadTitleEl) starRoadTitleEl.textContent = t('starRoadTitle');
     const tutHandLbl = document.getElementById('tutorial-hand-label');
@@ -8697,10 +8897,6 @@
             window.GameAudio.playButtonTap();
           }
           updateLiveDispatchBar(isTrainRunning, tier);
-          if (currentLevel && currentLevel.id === 1 && tutorialStep === 3) {
-            tutorialStep = 4;
-            updateLevel1TutorialPointer();
-          }
           showToast(tf('toastSpeedSetFmt', { tier }));
         });
       }
@@ -8900,10 +9096,6 @@
           showToast(t('toastChaseOff'));
         }
         updateLiveDispatchBar(isTrainRunning);
-        if (currentLevel && currentLevel.id === 1 && tutorialStep === 2) {
-          tutorialStep = 3;
-          updateLevel1TutorialPointer();
-        }
       });
     }
 
@@ -9268,11 +9460,18 @@
       }
     });
 
-    // V12.0: 4-Step Interactive Spotlight Coach Buttons & Dedicated Settings Modal
+    // V12.5.5: 2-Step Interactive Spotlight Coach Buttons & Dedicated Settings Modal
     const tutSkipBtn = document.getElementById('btn-tutorial-skip');
     if (tutSkipBtn) {
       tutSkipBtn.addEventListener('click', () => {
         if (window.GameAudio) window.GameAudio.playButtonTap();
+        trackAnalyticsEvent('tutorial_step', {
+          step: tutorialStep === 4 ? 2 : 1,
+          raw_step: tutorialStep || 1,
+          skipped: 1,
+          moves_used: movesSpentInLevel,
+          lang: (gameState && gameState.lang) || 'en'
+        });
         completeMission1Tutorial();
       });
     }
@@ -9280,8 +9479,7 @@
     if (tutNextBtn) {
       tutNextBtn.addEventListener('click', () => {
         if (window.GameAudio) window.GameAudio.playButtonTap();
-        if (tutorialStep === 2) tutorialStep = 3;
-        else if (tutorialStep === 3) tutorialStep = 4;
+        tutorialStep = isPathComplete ? 4 : 1;
         updateLevel1TutorialPointer();
       });
     }
@@ -9387,6 +9585,38 @@
         if (window.GameAudio) window.GameAudio.playButtonTap();
         closeModalById('modal-settings');
         openPrivacyPolicyModal();
+      });
+    }
+    const settingsRateBtn = document.getElementById('btn-settings-rate');
+    if (settingsRateBtn) {
+      settingsRateBtn.addEventListener('click', () => {
+        triggerVoluntaryStoreReview('settings');
+      });
+    }
+    const victoryRateBtn = document.getElementById('btn-victory-rate');
+    if (victoryRateBtn) {
+      victoryRateBtn.addEventListener('click', () => {
+        triggerVoluntaryStoreReview('victory');
+      });
+    }
+    const victoryUpsellBtn = document.getElementById('btn-victory-upsell-chip');
+    if (victoryUpsellBtn) {
+      victoryUpsellBtn.addEventListener('click', () => {
+        if (window.GameAudio) window.GameAudio.playButtonTap();
+        const offer = victoryUpsellBtn.dataset.upsellOffer || 'shop';
+        trackAnalyticsEvent('victory_upsell_clicked', {
+          offer,
+          level_id: currentLevel ? currentLevel.id : 0
+        });
+        openShopModal();
+        if (offer === 'steam_train_600') {
+          const skinsSection = document.getElementById('shop-skins-list');
+          if (skinsSection && typeof skinsSection.scrollIntoView === 'function') {
+            setTimeout(() => {
+              try { skinsSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+            }, 60);
+          }
+        }
       });
     }
 
@@ -9523,6 +9753,12 @@
         gameState.hints += 10;
       }
       saveState();
+      trackAnalyticsEvent('iap_vip_granted', {
+        product_id: 'vip_no_ads_pack',
+        restored: isFirstActivation ? 0 : 1,
+        level_id: currentLevel ? currentLevel.id : (gameState.unlockedLevel || 1),
+        lang: (gameState && gameState.lang) || 'en'
+      });
       if (isFirstActivation && window.GameAudio) window.GameAudio.playVictoryFanfare();
       applyEquippedSkinTo3D();
       updateGlobalTopBar();
@@ -9569,11 +9805,11 @@
       updateStationEmpireUI();
       const shopModal = document.getElementById('modal-shop');
       if (shopModal && !shopModal.hidden) openShopModal();
-      if (window.AndroidFirebase && typeof window.AndroidFirebase.logEvent === 'function') {
-        try {
-          window.AndroidFirebase.logEvent('iap_coins_granted', JSON.stringify({ productId: productId || 'coins_pack', amount: safeAmount, starterBonusHints }));
-        } catch (_) {}
-      }
+      trackAnalyticsEvent('iap_coins_granted', {
+        product_id: productId || 'coins_pack',
+        amount: safeAmount,
+        starter_bonus_hints: starterBonusHints
+      });
       showToast(starterBonusHints > 0
         ? tf('toastStarterGrantedFmt', { amount: safeAmount.toLocaleString() })
         : tf('toastCoinsGrantedFmt', { amount: safeAmount.toLocaleString() }));
@@ -9588,6 +9824,12 @@
       buyStarterBtn.addEventListener('click', () => {
         if (gameState.starterPackClaimed) return;
         if (window.GameAudio) window.GameAudio.playButtonTap();
+        trackAnalyticsEvent('iap_initiated', {
+          product_id: 'starter_conductor_pack',
+          level_id: currentLevel ? currentLevel.id : (gameState.unlockedLevel || 1),
+          coins: Number(gameState.coins || 0),
+          lang: (gameState && gameState.lang) || 'en'
+        });
         pendingStarterPackBonus = true;
         if (window.AndroidIAP && typeof window.AndroidIAP.purchaseStarterPack === 'function') {
           try {
@@ -9615,6 +9857,12 @@
     if (buyCoinsSmallBtn) {
       buyCoinsSmallBtn.addEventListener('click', () => {
         if (window.GameAudio) window.GameAudio.playButtonTap();
+        trackAnalyticsEvent('iap_initiated', {
+          product_id: 'coins_pack_small',
+          level_id: currentLevel ? currentLevel.id : (gameState.unlockedLevel || 1),
+          coins: Number(gameState.coins || 0),
+          lang: (gameState && gameState.lang) || 'en'
+        });
         pendingStarterPackBonus = false;
         if (window.AndroidIAP && typeof window.AndroidIAP.purchaseCoinsSmall === 'function') {
           try {
@@ -9634,6 +9882,12 @@
     if (buyCoinsMegaBtn) {
       buyCoinsMegaBtn.addEventListener('click', () => {
         if (window.GameAudio) window.GameAudio.playButtonTap();
+        trackAnalyticsEvent('iap_initiated', {
+          product_id: 'coins_pack_mega',
+          level_id: currentLevel ? currentLevel.id : (gameState.unlockedLevel || 1),
+          coins: Number(gameState.coins || 0),
+          lang: (gameState && gameState.lang) || 'en'
+        });
         pendingStarterPackBonus = false;
         if (window.AndroidIAP && typeof window.AndroidIAP.purchaseCoinsMega === 'function') {
           try {
@@ -9659,6 +9913,12 @@
 
     document.getElementById('btn-buy-vip-pack').addEventListener('click', () => {
       if (gameState.isVip) return;
+      trackAnalyticsEvent('iap_initiated', {
+        product_id: 'vip_no_ads_pack',
+        level_id: currentLevel ? currentLevel.id : (gameState.unlockedLevel || 1),
+        coins: Number(gameState.coins || 0),
+        lang: (gameState && gameState.lang) || 'en'
+      });
       if (window.AndroidIAP && typeof window.AndroidIAP.purchaseVipPass === 'function') {
         try {
           window.AndroidIAP.purchaseVipPass();
@@ -10240,7 +10500,7 @@
     }
 
     bindEvents();
-    applyLanguage(gameState.lang || 'ar');
+    applyLanguage(getQueryLangOverride() || gameState.lang || detectInitialLanguage());
     readNativeStorePrices();
     applyLiveStorePricesToShopLabels();
     if (window.GameAudio && typeof window.GameAudio.syncNativeAdAudio === 'function') {
@@ -10250,7 +10510,51 @@
     renderMainMenu();
     trainAnimator.startLoop();
 
-    // Service worker registration intentionally disabled in /play/ web demo so it never intercepts / or emits 404s.
+    const logBootReadyOnce = () => {
+      if (bootReadyLogged) return;
+      bootReadyLogged = true;
+      const bootMs = Math.max(
+        0,
+        Number(window.__BOOT_COMPLETED_MS !== undefined
+          ? window.__BOOT_COMPLETED_MS
+          : (Date.now() - (window.__BOOT_START_MS || Date.now())))
+      );
+      trackAnalyticsEvent('boot_ready', {
+        boot_ms: bootMs,
+        lang: (gameState && gameState.lang) || 'en',
+        is_first_session: isFreshInstallSession ? 1 : 0,
+        webgl_enabled: (window.TrainEngine3D && window.TrainEngine3D.enabled) ? 1 : 0,
+        quality_tier: (window.TrainEngine3D && window.TrainEngine3D.quality && window.TrainEngine3D.quality.activeTier) || 'UNKNOWN'
+      });
+      if (!window.__demoStartTracked && typeof window.__trackDemoFunnel === 'function') {
+        window.__demoStartTracked = true;
+        window.__trackDemoFunnel('demo_start', {
+          lang: (gameState && gameState.lang) || 'en',
+          source_query_lang: getQueryLangOverride() || '',
+          level_id: 1
+        });
+      }
+    };
+    window.__onBootLoaderDismissed = logBootReadyOnce;
+    if (window.__BOOT_COMPLETED_MS !== undefined) {
+      logBootReadyOnce();
+    }
+    if (isFreshInstallSession) {
+      trackAnalyticsEvent('game_first_open', {
+        lang: (gameState && gameState.lang) || 'en',
+        detected_locale: detectDeviceLocale(),
+        has_query_lang: getQueryLangOverride() ? 1 : 0
+      });
+    }
+
+    const isFreshSession0 = Boolean(
+      !gameState.tutorialCompleted &&
+      !gameState.tutorialSeen &&
+      Number(gameState.unlockedLevel || 1) <= 1
+    );
+
+    // /play/ web demo runs without ./sw.js so zero 404s occur on GitHub Pages.
+
     // Strict Production Lockdown: Only allow test/debug URL query parameters in Owner Build or Headless CI Harness!
     if (IS_OWNER_TEST_BUILD || window.__HEADLESS_CI_TEST === true) {
       try {
@@ -10361,7 +10665,7 @@
         } else if (!qLevel && !qScreen && params.get('nomodal') !== '1' && !isAutoPlaytestRunning) {
           if (gameState.activeSession && gameState.activeSession.levelId) {
             startLevel(gameState.activeSession.levelId, false, Boolean(gameState.activeSession.isDailyChallenge), true);
-          } else if (gameState.lastLoginDate !== getTodayDateString()) {
+          } else if (!isFreshSession0 && gameState.lastLoginDate !== getTodayDateString()) {
             setTimeout(() => {
               const appShell = document.getElementById('app-shell');
               const activeScreen = appShell ? appShell.getAttribute('data-active-screen') : 'screen-menu';
@@ -10375,7 +10679,7 @@
     } else if (!isAutoPlaytestRunning && window.__HEADLESS_CI_TEST !== true) {
       if (gameState.activeSession && gameState.activeSession.levelId) {
         startLevel(gameState.activeSession.levelId, false, Boolean(gameState.activeSession.isDailyChallenge), true);
-      } else if (gameState.lastLoginDate !== getTodayDateString()) {
+      } else if (!isFreshSession0 && gameState.lastLoginDate !== getTodayDateString()) {
         setTimeout(() => {
           const appShell = document.getElementById('app-shell');
           const activeScreen = appShell ? appShell.getAttribute('data-active-screen') : 'screen-menu';
@@ -10446,6 +10750,8 @@
     if (langSetBtn) langSetBtn.textContent = t('settingsLangBtn');
     if (doneLbl) doneLbl.textContent = t('settingsDoneBtn');
     if (privBtn) privBtn.textContent = t('settingsPrivBtn');
+    const settingsRateLbl = document.getElementById('settings-rate-label');
+    if (settingsRateLbl) settingsRateLbl.textContent = t('settingsRateBtn');
 
     const sfxPct = Math.round(((window.GameAudio && typeof window.GameAudio.sfxVolume === 'number') ? window.GameAudio.sfxVolume : 1.0) * 100);
     const bgmPct = Math.round(((window.GameAudio && typeof window.GameAudio.bgmVolume === 'number') ? window.GameAudio.bgmVolume : 0.42) * 100);

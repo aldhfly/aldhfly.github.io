@@ -2226,6 +2226,47 @@ html.has-native-admob #admob-banner-slot {
   gap: 8px;
 }
 
+.victory-upsell-chip {
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-radius: 12px;
+  border: 1.5px solid rgba(52, 211, 153, 0.72);
+  background: linear-gradient(135deg, rgba(6, 95, 70, 0.72), rgba(14, 116, 144, 0.72));
+  color: #ECFDF5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.victory-upsell-chip[hidden],
+.btn-rate-voluntary[hidden] {
+  display: none !important;
+}
+
+.victory-upsell-chip.is-steam-nudge {
+  border-color: rgba(250, 204, 21, 0.75);
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.78), rgba(30, 41, 59, 0.90));
+  color: #FEF9C3;
+}
+
+.btn-rate-voluntary {
+  border-color: rgba(250, 204, 21, 0.42) !important;
+  color: #FEF08A !important;
+  background: rgba(250, 204, 21, 0.08) !important;
+}
+
+.btn-settings-rate {
+  margin-top: 8px;
+}
+
+#modal-shop {
+  z-index: 55;
+}
+
 /* Shop Modal */
 .shop-modal-card {
   text-align: start;
@@ -3305,6 +3346,14 @@ html[dir="ltr"] .ad-banner-copy {
   border: 1.5px solid rgba(52, 211, 153, 0.72);
   box-shadow: 0 6px 18px rgba(16, 185, 129, 0.20);
 }
+.shop-starter-card[hidden] {
+  display: none !important;
+}
+.shop-starter-card.is-featured-offer {
+  border: 2px solid #34D399;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+  margin-top: 2px;
+}
 .starter-badge-top {
   display: inline-block;
   font-size: 0.68rem;
@@ -3811,5 +3860,268 @@ html[lang="ko"] body {
 #app-shell[data-active-screen="screen-game"] .ui-toast {
   bottom: 148px;
 }
+
+/* ============================================================================
+   V12.5.2 RESPONSIVE SCREEN FIT & NATIVE ADMOB SAFE-AREA POLISH
+   Eliminates clipping on compact phones, narrow 360px screens, and landscape
+   viewports when a native AdMob Adaptive Banner is active at the bottom.
+   ============================================================================ */
+
+/* Prevent double top inset when native MainActivity already pads displayCutout/statusBars */
+html.has-native-admob .app-shell {
+  padding-top: 4px;
+}
+
+/* Fix tight Arabic/LTR bottom action button labels ("رادار التوجيه") on 360px phones */
+@media (max-width: 390px) {
+  .game-action-bar.glass-floating-dock {
+    grid-template-columns: 0.62fr 0.64fr 1.28fr 1.16fr;
+    gap: 4px;
+    padding: 5px 5px;
+  }
+  .btn-action {
+    padding: 0 5px;
+    gap: 3px;
+  }
+  .btn-undo {
+    min-width: 0;
+    padding: 4px 5px !important;
+  }
+  .action-label {
+    font-size: 0.70rem;
+  }
+  .action-icon {
+    font-size: 0.92rem;
+  }
+}
+
+/* Compact vertical screens (e.g., 360x540 WebView above native AdMob Banner + 3-button nav) */
+@media (max-height: 620px) {
+  #screen-menu {
+    padding: 5px 8px 6px;
+  }
+  .menu-hero-card {
+    padding: 10px 12px 10px;
+    gap: 6px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .menu-hero-card::-webkit-scrollbar {
+    display: none;
+  }
+  .menu-logo-badge {
+    gap: 3px;
+    margin-top: 0;
+  }
+  .logo-modern-emblem {
+    padding: 3px 10px;
+  }
+  .game-title {
+    font-size: 1.72rem;
+    line-height: 1.08;
+  }
+  .conductor-rank-pill {
+    margin: 2px auto 0;
+    padding: 2px 10px;
+    font-size: 0.68rem;
+  }
+  .game-subtitle {
+    font-size: 0.74rem;
+    padding: 2px 10px;
+  }
+  .menu-studio-credit {
+    font-size: 0.62rem;
+    padding: 1px 8px;
+  }
+  .menu-actions {
+    gap: 5px;
+  }
+  .menu-secondary-row,
+  .menu-daily-row {
+    gap: 5px;
+  }
+  .menu-global-modes-row {
+    margin-top: 0;
+  }
+  .btn.btn-glass-hero,
+  .btn-glass-hero {
+    padding: 7px 10px;
+    min-height: 44px;
+    border-radius: 16px;
+  }
+  .btn-hero-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 1.1rem;
+  }
+  .btn.btn-glass-secondary,
+  .btn-glass-secondary {
+    padding: 5px 7px;
+    min-height: 38px;
+    height: auto;
+    border-radius: 14px;
+    font-size: 0.72rem;
+    line-height: 1.15;
+  }
+  .btn-sec-label {
+    font-size: 0.71rem;
+    line-height: 1.15;
+  }
+  .btn-sec-icon {
+    font-size: 1.0rem;
+  }
+  .modal-card {
+    max-height: calc(100dvh - 16px);
+    padding: 14px 13px;
+  }
+}
+
+/* Landscape mobile phones (e.g., 800x330 WebView above native AdMob Banner) */
+@media (max-height: 460px) {
+  .app-shell {
+    max-width: min(100%, 640px);
+  }
+  .global-topbar {
+    min-height: 34px;
+    padding: 2px 8px;
+  }
+  .screen {
+    padding: 3px 8px;
+    gap: 3px;
+  }
+  #screen-menu {
+    padding: 3px 8px 4px;
+  }
+  .menu-hero-card {
+    padding: 6px 10px;
+    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .menu-logo-badge {
+    flex: 0 0 36%;
+    gap: 3px;
+  }
+  .game-subtitle,
+  .menu-studio-credit {
+    display: none;
+  }
+  .game-title {
+    font-size: 1.35rem;
+  }
+  .menu-actions {
+    flex: 1 1 60%;
+    gap: 4px;
+  }
+  .btn.btn-glass-hero,
+  .btn-glass-hero {
+    padding: 5px 10px;
+    min-height: 36px;
+  }
+  .btn-hero-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    font-size: 0.95rem;
+  }
+  .btn-main-label {
+    font-size: 0.78rem;
+  }
+  .btn-sub-label {
+    font-size: 0.62rem;
+  }
+  .btn.btn-glass-secondary,
+  .btn-glass-secondary {
+    padding: 4px 6px;
+    min-height: 30px;
+    height: auto;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    line-height: 1.1;
+  }
+  .btn-sec-label {
+    font-size: 0.66rem;
+    line-height: 1.1;
+  }
+  .btn-sec-icon {
+    font-size: 0.92rem;
+  }
+  .game-hud {
+    padding: 2px 6px;
+    min-height: 30px;
+  }
+  .floating-side-controls {
+    min-block-size: 22px;
+  }
+  .btn-circle-float {
+    min-block-size: 20px;
+    padding: 1px 5px;
+  }
+  .board-frame {
+    min-height: 110px;
+    padding: 2px;
+    border-radius: 14px;
+  }
+  .live-dispatch-bar {
+    bottom: 3px;
+    padding: 2px 7px;
+    gap: 4px;
+  }
+  .dispatch-pill-btn {
+    padding: 2px 7px;
+    font-size: 0.66rem;
+  }
+  .game-action-bar.glass-floating-dock {
+    padding: 3px 6px;
+    gap: 5px;
+    border-radius: 12px;
+  }
+  .btn-action {
+    height: 32px;
+    border-radius: 10px;
+  }
+  .modal-backdrop {
+    padding: 6px;
+  }
+  .modal-card {
+    max-width: min(94vw, 480px);
+    max-height: calc(100dvh - 12px);
+    padding: 10px 14px;
+    border-radius: 16px;
+  }
+  .ad-sim-top {
+    margin-bottom: 6px;
+  }
+  .ad-sim-stage {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .ad-sim-train-icon {
+    font-size: 1.45rem;
+    margin-bottom: 2px;
+  }
+  .ad-sim-stage h4 {
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+  }
+  .ad-sim-stage p {
+    font-size: 0.70rem;
+    margin-bottom: 6px;
+  }
+  .ad-sim-footer {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .ad-sim-footer .btn {
+    flex: 1;
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 0.74rem;
+  }
+}
+
 
 

@@ -14,10 +14,30 @@
   <link rel="preload" href="assets/fonts/Cairo-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/Cairo-Black.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="../assets/app-icon-512.png" />
-  <link rel="stylesheet" href="css/style.css?v=12.5.4" charset="UTF-8" />
+  <link rel="canonical" href="https://aldhfly.github.io/play/" />
+  <link rel="stylesheet" href="css/style.css?v=12.5.5" charset="UTF-8" />
+  <script>
+    window.GA4_MEASUREMENT_ID = 'G-0QDTXGE9QY';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    if (/^G-[A-Z0-9]+$/.test(window.GA4_MEASUREMENT_ID)) {
+      window.gtag('js', new Date());
+      window.gtag('config', window.GA4_MEASUREMENT_ID);
+    }
+    window.__trackDemoFunnel = function (eventName, params) {
+      try {
+        if (!eventName) return;
+        var payload = (params && typeof params === 'object') ? Object.assign({}, params) : {};
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', String(eventName), payload);
+        }
+      } catch (_) {}
+    };
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0QDTXGE9QY"></script>
   <style>
     html, body { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
-    .play-gp-cta-bar { flex-shrink: 0; width: 100%; min-height: 44px; padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: linear-gradient(90deg, #061024 0%, #0b1e3d 55%, #061024 100%); border-bottom: 1px solid rgba(251, 191, 36, 0.38); z-index: 40; direction: ltr; }
+    .play-gp-cta-bar { flex-shrink: 0; width: 100%; min-height: 44px; padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: linear-gradient(90deg, #061024 0%, #0b1e3d 55%, #061024 100%); border-bottom: 1px solid rgba(251, 191, 36, 0.38); z-index: 40; }
     .play-portal-back-link { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(148, 163, 184, 0.35); color: #f8fafc; font-size: 0.78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .play-gp-cta-btn { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(90deg, #10b981, #059669); border: 1px solid #6ee7b7; color: #ffffff; font-size: 0.8rem; font-weight: 800; text-decoration: none; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
     .app-shell { flex: 1 1 auto; min-height: 0; height: auto !important; }
@@ -52,18 +72,76 @@
           if (changed) localStorage.setItem(keys[i], JSON.stringify(parsed));
         } catch (_) {}
       }
-      try { if (window.AndroidAdMob) document.documentElement.classList.add("has-native-admob"); } catch (_) {}
     })();
   </script>
-  <link rel="canonical" href="https://aldhfly.github.io/play/">
+  <script>
+    try { if (window.AndroidAdMob) document.documentElement.classList.add('has-native-admob'); } catch (_) {}
+  </script>
+  <script>
+    (function () {
+      window.__BOOT_START_MS = Date.now();
+      var SUP = ['ar', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt'];
+      function norm(v) {
+        var b = String(v || '').trim().toLowerCase().split(/[-_]/)[0];
+        return SUP.indexOf(b) >= 0 ? b : '';
+      }
+      var qLang = '';
+      try {
+        var rawQ = window.location.search || (window.location.hash || '').replace(/^#/, '?');
+        qLang = norm(new URLSearchParams(rawQ).get('lang'));
+      } catch (_) {}
+      var savedLang = '';
+      if (!qLang) {
+        try {
+          var raw = localStorage.getItem('dream_express_save_v123_public') || localStorage.getItem('dream_express_save_v123_owner');
+          if (raw) savedLang = norm(JSON.parse(raw).lang);
+        } catch (_) {}
+      }
+      var navLang = '';
+      if (!qLang && !savedLang) {
+        try {
+          var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || 'en'];
+          for (var i = 0; i < list.length; i++) {
+            navLang = norm(list[i]);
+            if (navLang) break;
+          }
+        } catch (_) {}
+      }
+      var lg = qLang || savedLang || navLang || 'en';
+      window.__BOOT_DETECTED_LANG = lg;
+      document.documentElement.setAttribute('lang', lg);
+      document.documentElement.setAttribute('dir', lg === 'ar' ? 'rtl' : 'ltr');
+    })();
+  </script>
 </head>
 <body>
   <nav id="play-gp-cta-bar" class="play-gp-cta-bar" aria-label="Google Play Full Game Bar">
-    <a id="play-portal-back-link" class="play-portal-back-link" href="../">← Portal</a>
+    <a id="play-portal-back-link" class="play-portal-back-link" href="../en/">← Portal</a>
     <a id="play-gp-cta-link" class="play-gp-cta-btn" href="https://play.google.com/store/apps/details?id=com.dreamexpress.puzzletracks" target="_blank" rel="noopener">
       🚄 Download Full 100-Level Android Game on Google Play
     </a>
   </nav>
+  <script>
+    (function () {
+      var MAP = {
+        ar: ['rtl', '→ البوابة', '../ar/', '🚄 حمّل اللعبة الكاملة (100 مرحلة) مجاناً على Google Play'],
+        en: ['ltr', '← Portal', '../en/', '🚄 Download Full 100-Level Android Game on Google Play'],
+        ja: ['ltr', '← ポータル', '../ja/', '🚄 Google Playで全100ステージの完全版を無料ダウンロード'],
+        ko: ['ltr', '← 포털', '../ko/', '🚄 Google Play에서 100스테이지 정식 버전 무료 다운로드'],
+        de: ['ltr', '← Portal', '../de/', '🚄 Vollversion (100 Level) kostenlos bei Google Play laden'],
+        fr: ['ltr', '← Portail', '../fr/', '🚄 Télécharger le jeu complet (100 niveaux) sur Google Play'],
+        es: ['ltr', '← Portal', '../es/', '🚄 Descarga el juego completo (100 niveles) gratis en Google Play'],
+        pt: ['ltr', '← Portal', '../pt/', '🚄 Baixe o jogo completo (100 fases) grátis no Google Play']
+      };
+      var row = MAP[window.__BOOT_DETECTED_LANG || 'en'] || MAP.en;
+      var bar = document.getElementById('play-gp-cta-bar');
+      var back = document.getElementById('play-portal-back-link');
+      var cta = document.getElementById('play-gp-cta-link');
+      if (bar) bar.setAttribute('dir', row[0]);
+      if (back) { back.textContent = row[1]; back.setAttribute('href', row[2]); }
+      if (cta) cta.textContent = row[3];
+    })();
+  </script>
   <div id="app-shell" class="app-shell" data-active-screen="screen-menu" data-sector-theme="1">
 
     <!-- ==================== V7.0: 3D ENGINE BOOT LOADER (WITH MANDATORY 3.5s FAILSAFE) ==================== -->
@@ -80,7 +158,7 @@
         </div>
         <div class="boot-loader-meta">
           <span id="boot-loader-status">تهيئة المسارات ثلاثية الأبعاد...</span>
-          <strong id="boot-loader-pct">14%</strong>
+          <strong id="boot-loader-pct" dir="ltr">14%</strong>
         </div>
         <div class="boot-studio-badge">⚡ ALDHFLY GAMES STUDIO</div>
       </div>
@@ -88,9 +166,32 @@
     <script>
       (function () {
         var dismissed = false;
+        var BOOT_LOCALE = {
+          ar: ['قطار الأحلام 3D', 'جاري تشغيل المحرك الثلاثي الأبعاد وتحميل القاطرات...', 'تهيئة المسارات ثلاثية الأبعاد...'],
+          en: ['Dream Express 3D', 'Initializing 3D Engine & Loading Locomotives...', 'Calibrating 3D Railway Tracks...'],
+          ja: ['ドリーム・エクスプレス 3D', '3Dエンジン起動＆機関車モデル読込中...', '3D線路グリッドを初期化中...'],
+          ko: ['드림 익스프레스 3D', '3D 엔진 초기화 및 기관차 로딩 중...', '3D 선로 그리드 준비 중...'],
+          de: ['Dream Express 3D', '3D-Engine & Lokomotiven werden geladen...', '3D-Schienennetz wird kalibriert...'],
+          fr: ['Dream Express 3D', 'Initialisation du moteur 3D & des locomotives...', 'Calibrage des voies ferrées 3D...'],
+          es: ['Dream Express 3D', 'Iniciando motor 3D y cargando locomotoras...', 'Calibrando vías ferroviarias 3D...'],
+          pt: ['Dream Express 3D', 'Inicializando motor 3D e carregando locomotivas...', 'Calibrando trilhos ferroviários 3D...']
+        };
+        try {
+          var bl = BOOT_LOCALE[window.__BOOT_DETECTED_LANG || 'en'] || BOOT_LOCALE.en;
+          var btEl = document.getElementById('boot-loader-title');
+          var bsEl = document.getElementById('boot-loader-subtitle');
+          var stEl = document.getElementById('boot-loader-status');
+          if (btEl) btEl.textContent = bl[0];
+          if (bsEl) bsEl.textContent = bl[1];
+          if (stEl) stEl.textContent = bl[2];
+        } catch (_) {}
         window.__dismissBootLoader = function () {
           if (dismissed) return;
           dismissed = true;
+          window.__BOOT_COMPLETED_MS = Date.now() - (window.__BOOT_START_MS || Date.now());
+          if (typeof window.__onBootLoaderDismissed === 'function') {
+            try { window.__onBootLoaderDismissed(); } catch (_) {}
+          }
           var overlay = document.getElementById('boot-loader-overlay');
           var fill = document.getElementById('boot-loader-fill');
           var pct = document.getElementById('boot-loader-pct');
@@ -472,7 +573,7 @@
         <div id="tutorial-spotlight-ring" class="tutorial-spotlight-ring"></div>
         <div id="tutorial-coach-card" class="tutorial-coach-card">
           <div class="tutorial-coach-top">
-            <span id="tutorial-step-badge" class="tutorial-step-badge">1 / 4</span>
+            <span id="tutorial-step-badge" class="tutorial-step-badge">1 / 2</span>
             <strong id="tutorial-coach-title" class="tutorial-coach-title">تدوير السكة</strong>
             <button id="btn-tutorial-skip" class="btn-tutorial-skip" type="button">تخطي ⏭️</button>
           </div>
@@ -630,6 +731,11 @@
           </button>
         </div>
 
+        <button id="btn-victory-upsell-chip" class="btn victory-upsell-chip" type="button" hidden>
+          <span id="btn-victory-upsell-icon">🎁</span>
+          <span id="btn-victory-upsell-label"></span>
+        </button>
+
         <div class="modal-actions-col">
           <button id="btn-watch-ad-double" class="btn btn-gold pulse-btn">
             <span>🎬</span>
@@ -639,6 +745,11 @@
           <button id="btn-victory-share" class="btn btn-secondary btn-share-victory">
             <span>📤</span>
             <span id="btn-victory-share-label">شارك انتصارك وتحدَّ صديقك (&#x2066;+100&#x2069; 🪙)</span>
+          </button>
+
+          <button id="btn-victory-rate" class="btn btn-secondary btn-sm btn-rate-voluntary" type="button" hidden>
+            <span>⭐</span>
+            <span id="btn-victory-rate-label">قيّم اللعبة</span>
           </button>
 
           <div class="victory-bottom-row">
@@ -965,6 +1076,9 @@
             <button id="btn-settings-lang" class="btn btn-secondary btn-sm" type="button">🌍 اللغة / Language</button>
             <button id="btn-settings-privacy" class="btn btn-secondary btn-sm" type="button">🔒 الخصوصية</button>
           </div>
+          <button id="btn-settings-rate" class="btn btn-secondary btn-block btn-sm btn-rate-voluntary btn-settings-rate" type="button">
+            <span id="settings-rate-label">⭐ قيّم اللعبة</span>
+          </button>
         </div>
 
         <button class="btn btn-primary btn-block" style="margin-top: 10px;" data-close-modal="modal-settings">
@@ -998,26 +1112,26 @@
   </div>
 
   <!-- 1. Art Assets -->
-  <script charset="UTF-8" src="assets/svg_portraits.js?v=12.5.4" onerror="window.__svgPortraitsMissing = true;"></script>
+  <script charset="UTF-8" src="assets/svg_portraits.js?v=12.5.5" onerror="window.__svgPortraitsMissing = true;"></script>
   <!-- 2. Three.js r128 WebGL Core, Post-Processing & Real 3D Asset Loaders (GLTF, RGBE HDR, Draco, SkeletonUtils) -->
-  <script charset="UTF-8" src="js/three.min.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/three_postprocessing.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/GLTFLoader.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/RGBELoader.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/DRACOLoader.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/KTX2Loader.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/SkeletonUtils.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/BufferGeometryUtils.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/RoomEnvironment.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="js/gsap.min.js?v=12.5.4"></script>
-  <!-- 3. V12.3 Master Studio Authentic 9-Tier Locomotive Acoustics & Spatial Foley -->
-  <script charset="UTF-8" src="js/audio.js?v=12.5.4"></script>
+  <script charset="UTF-8" src="js/three.min.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/three_postprocessing.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/GLTFLoader.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/RGBELoader.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/DRACOLoader.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/KTX2Loader.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/SkeletonUtils.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/BufferGeometryUtils.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/RoomEnvironment.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="js/gsap.min.js?v=12.5.5"></script>
+  <!-- 3. V12.5.5 Master Studio Authentic 9-Tier Locomotive Acoustics & Spatial Foley -->
+  <script charset="UTF-8" src="js/audio.js?v=12.5.5"></script>
   <!-- 4. 100 Offline-Compiled Multi-Solution Full-Map Labyrinth Levels & 10 Sectors Campaign -->
-  <script charset="UTF-8" src="js/levels.js?v=12.5.4"></script>
-  <!-- 5. V12.3 Master 3D Engine (100% Compiled .GLB Pipeline, Dual-Train & 14 Obstacle Props, 60 FPS) -->
-  <script charset="UTF-8" src="js/engine3d.js?v=12.5.4"></script>
+  <script charset="UTF-8" src="js/levels.js?v=12.5.5"></script>
+  <!-- 5. V12.5.5 Master 3D Engine (100% Compiled .GLB Pipeline, Dual-Train & 14 Obstacle Props, 60 FPS) -->
+  <script charset="UTF-8" src="js/engine3d.js?v=12.5.5"></script>
   <!-- 6. Core Game Engine & Full 8-Language Localized Glassmorphic UI Controller -->
-  <script charset="UTF-8" src="js/game.js?v=12.5.4"></script>
-  <script charset="UTF-8" src="demo_gate.js?v=12.5.4"></script>
+  <script charset="UTF-8" src="js/game.js?v=12.5.5"></script>
+  <script charset="UTF-8" src="demo_gate.js?v=12.5.5"></script>
 </body>
 </html>
