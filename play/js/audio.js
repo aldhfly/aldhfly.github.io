@@ -684,7 +684,7 @@
       const keys = Object.keys(SAMPLE_MANIFEST);
       this.samplesTotalCount = keys.length;
 
-      const tasks = keys.map((key) =>
+      const loadOneSample = (key) =>
         this.fetchBinaryResilient(SAMPLE_MANIFEST[key])
           .then((ab) => new Promise((res, rej) => {
             try {
@@ -710,10 +710,18 @@
               });
             }
           })
-          .catch(() => {})
-      );
+          .catch(() => {});
 
-      this._samplesReadyPromise = Promise.all(tasks).then(() => this.sampleBank);
+      const CONCURRENCY = 4;
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(CONCURRENCY, keys.length) }, async () => {
+        while (cursor < keys.length) {
+          const idx = cursor++;
+          await loadOneSample(keys[idx]);
+        }
+      });
+
+      this._samplesReadyPromise = Promise.all(workers).then(() => this.sampleBank);
       return this._samplesReadyPromise;
     }
 
