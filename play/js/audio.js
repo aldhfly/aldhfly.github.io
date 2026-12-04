@@ -333,7 +333,7 @@
       if (typeof window !== 'undefined' && window.__HEADLESS_CI_TEST !== true) {
         setTimeout(() => {
           try { this.preloadSampleBank(); } catch (_) {}
-        }, 10);
+        }, 250);
       }
     }
 
@@ -651,6 +651,11 @@
           return;
         }
 
+        const scheduleXhrFallback = () => {
+          const delayMs = 120 + Math.floor(Math.random() * 60);
+          setTimeout(tryXhr, delayMs);
+        };
+
         fetch(url)
           .then((r) => {
             if (r.ok || r.status === 0) return r.arrayBuffer();
@@ -658,9 +663,9 @@
           })
           .then((ab) => {
             if (ab && ab.byteLength > 44) resolve(ab);
-            else tryXhr();
+            else scheduleXhrFallback();
           })
-          .catch(() => tryXhr());
+          .catch(() => scheduleXhrFallback());
       });
     }
 
@@ -712,7 +717,7 @@
           })
           .catch(() => {});
 
-      const CONCURRENCY = 4;
+      const CONCURRENCY = 2;
       let cursor = 0;
       const workers = Array.from({ length: Math.min(CONCURRENCY, keys.length) }, async () => {
         while (cursor < keys.length) {

@@ -1030,6 +1030,13 @@
       this.loadedCount = 0;
       this.totalCount = 0;
       this.onReadyCallbacks = [];
+      this._networkQueue = [];
+      this._activeNetworkTasks = 0;
+      this._maxNetworkConcurrency = 3;
+      this._drainingQueue = false;
+      this._readyFailsafeTimer = null;
+      this._initialNetworkSettledPromise = null;
+      this._resolveInitialNetworkSettled = null;
 
       this.maxAnisotropy = renderer ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8;
       this.textureLoader = new THREE.TextureLoader();
@@ -1063,6 +1070,47 @@
       else this.onReadyCallbacks.push(cb);
     }
 
+    _enqueueNetworkTask(runTask) {
+      this._networkQueue.push(runTask);
+      this._drainNetworkQueue();
+    }
+
+    _drainNetworkQueue() {
+      if (this._drainingQueue) return;
+      this._drainingQueue = true;
+      try {
+        while (this._activeNetworkTasks < this._maxNetworkConcurrency && this._networkQueue.length > 0) {
+          const nextTask = this._networkQueue.shift();
+          this._activeNetworkTasks++;
+          let released = false;
+          const release = () => {
+            if (released) return;
+            released = true;
+            this._activeNetworkTasks = Math.max(0, this._activeNetworkTasks - 1);
+            this._drainNetworkQueue();
+          };
+          try {
+            nextTask(release);
+          } catch (err) {
+            console.warn('[AssetLoaderSystem3D] Queued task error:', err);
+            release();
+          }
+        }
+      } finally {
+        this._drainingQueue = false;
+      }
+    }
+
+    whenInitialNetworkSettled() {
+      if (this.renderer && this.renderer.isHeadlessStub) {
+        return Promise.resolve();
+      }
+      if (this._initialNetworkSettledPromise) {
+        return this._initialNetworkSettledPromise;
+      }
+      return Promise.resolve();
+    }
+
     /**
      * Loads the Core Bundle at boot (starting with 1K mip-streaming tier for fast startup,
      * then automatically upgrading hero textures to 2K when budget allows).
@@ -1074,8 +1122,39 @@
       this.totalCount = CORE_MODEL_MANIFEST.length + CORE_KTX2_TEXTURES.length;
       this.loadedCount = 0;
 
+      let initialTasksRemaining = this.totalCount + 1;
+      let initialSettled = false;
+      let networkSafetyTimer = null;
+      const resolveInitialNetwork = () => {
+        if (initialSettled) return;
+        initialSettled = true;
+        if (networkSafetyTimer) {
+          clearTimeout(networkSafetyTimer);
+          networkSafetyTimer = null;
+        }
+        this.applyPbrMapsToAllLoadedModels();
+        if (this._resolveInitialNetworkSettled) {
+          this._resolveInitialNetworkSettled();
+          this._resolveInitialNetworkSettled = null;
+        }
+      };
+      this._initialNetworkSettledPromise = new Promise((resolve) => {
+        this._resolveInitialNetworkSettled = resolve;
+      });
+      networkSafetyTimer = setTimeout(resolveInitialNetwork, 15000);
+      const markInitialTaskSettled = () => {
+        initialTasksRemaining--;
+        if (initialTasksRemaining <= 0) {
+          resolveInitialNetwork();
+        }
+      };
+
       const finishAll = () => {
         if (this.isReady) return;
+        if (this._readyFailsafeTimer) {
+          clearTimeout(this._readyFailsafeTimer);
+          this._readyFailsafeTimer = null;
+        }
         this.applyPbrMapsToAllLoadedModels();
         this.isReady = true;
         this.isLoading = false;
@@ -1100,56 +1179,80 @@
       };
 
       // Mandatory 3.4s failsafe so asset readiness and boot loader never stall on any device
-      setTimeout(() => {
+      this._readyFailsafeTimer = setTimeout(() => {
         if (!this.isReady) {
           finishAll();
         }
       }, 3400);
 
-      // 1. Load KTX2 GPU-compressed textures (hero textures immediately at mip tier 0 = full crispness!)
+      // 1. Load KTX2 GPU-compressed textures via shared bounded concurrency pool
       CORE_KTX2_TEXTURES.forEach(item => {
-        this._loadKtx2OrFallback(item, item.hero ? 0 : 0, () => markStep());
+        this._loadKtx2OrFallback(item, item.hero ? 0 : 0, () => {
+          markStep();
+          markInitialTaskSettled();
+        });
       });
 
-      // 2. Load Core 3D Models (.glb)
+      // 2. Load Core 3D Models (.glb) via shared bounded concurrency pool
       CORE_MODEL_MANIFEST.forEach(item => {
-        this._loadSingleModel(item.key, item.url, true, () => markStep());
+        this._loadSingleModel(item.key, item.url, true, () => {
+          markStep();
+          markInitialTaskSettled();
+        });
       });
 
-      // 3. Stream Region 1 (Pine Valley) immediately alongside core bundle
-      this.streamRegionAssets(1);
+      // 3. Stream Region 1 (Pine Valley) via shared pool (dedupes shared core models)
+      this.streamRegionAssets(1, () => markInitialTaskSettled());
     }
 
     _loadKtx2OrFallback(item, mipTier, onDone) {
-      const applyTexProps = (tex) => {
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        tex.anisotropy = this.maxAnisotropy;
-        if (tex.mipmaps && tex.mipmaps.length > 1) {
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-        }
-        tex.magFilter = THREE.LinearFilter;
-        if (item.srgb) tex.encoding = THREE.sRGBEncoding;
-        this.pbrTextures[item.key] = tex;
-        if (this.memoryBudget) {
-          this.memoryBudget.registerTexture(item.key, tex, item.hero);
-        }
-        if (onDone) onDone(tex);
-      };
+      this._enqueueNetworkTask((release) => {
+        let settled = false;
+        const finishTex = (tex) => {
+          if (settled) return;
+          settled = true;
+          try {
+            if (onDone) onDone(tex);
+          } finally {
+            release();
+          }
+        };
 
-      if (this.ktx2Loader && item.ktx2) {
-        this.ktx2Loader.load(
-          item.ktx2,
-          (tex) => applyTexProps(tex),
-          undefined,
-          () => {
-            this.textureLoader.load(item.jpg, (tex) => applyTexProps(tex), undefined, () => { if (onDone) onDone(null); });
-          },
-          mipTier
-        );
-      } else {
-        this.textureLoader.load(item.jpg, (tex) => applyTexProps(tex), undefined, () => { if (onDone) onDone(null); });
-      }
+        const applyTexProps = (tex) => {
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.anisotropy = this.maxAnisotropy;
+          if (tex.mipmaps && tex.mipmaps.length > 1) {
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+          }
+          tex.magFilter = THREE.LinearFilter;
+          if (item.srgb) tex.encoding = THREE.sRGBEncoding;
+          this.pbrTextures[item.key] = tex;
+          if (this.memoryBudget) {
+            this.memoryBudget.registerTexture(item.key, tex, item.hero);
+          }
+          finishTex(tex);
+        };
+
+        try {
+          if (this.ktx2Loader && item.ktx2) {
+            this.ktx2Loader.load(
+              item.ktx2,
+              (tex) => applyTexProps(tex),
+              undefined,
+              () => {
+                this.textureLoader.load(item.jpg, (tex) => applyTexProps(tex), undefined, () => finishTex(null));
+              },
+              mipTier
+            );
+          } else {
+            this.textureLoader.load(item.jpg, (tex) => applyTexProps(tex), undefined, () => finishTex(null));
+          }
+        } catch (err) {
+          console.warn('[AssetLoaderSystem3D] Texture load error:', item.key, err);
+          finishTex(null);
+        }
+      });
     }
 
     upgradeHeroTexturesToFullRes() {
@@ -1198,60 +1301,81 @@
           try { list[i](val); } catch (_) {}
         }
       };
-      this.gltfLoader.load(
-        url,
-        (gltf) => {
-          this._optimizeAndBrightenStaticModel(key, gltf.scene);
-          if (this.pbrTextures && Object.keys(this.pbrTextures).length > 0) {
-            this.applyPbrMapsToModel(key, gltf.scene);
+      this._enqueueNetworkTask((release) => {
+        let settled = false;
+        const finishModel = (val) => {
+          if (settled) return;
+          settled = true;
+          try {
+            flushModelCbs(val);
+          } finally {
+            release();
           }
-          gltf.scene.traverse(node => {
-            if (node.isMesh) {
-              node.castShadow = true;
-              node.receiveShadow = true;
-              if (node.material) {
-                if (node.material.transmission) node.material.transmission = 0;
-                node.material.anisotropy = this.maxAnisotropy;
-              }
-            }
-          });
-          this.models[key] = gltf;
-          this._registerBaseModelMaterials(gltf.scene);
-          if (!isCore) {
-            this.loadedRegionModels.add(key);
-            if (this.activeRegionId) {
-              const curBiome = BIOME_CONFIGS[this.activeRegionId];
-              const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
-              const stillNeeded = (curBiome && (curBiome.regionModels || []).includes(key)) ||
-                (preBiome && (preBiome.regionModels || []).includes(key));
-              if (!stillNeeded) {
-                this.disposePreviousRegion(this.activeRegionId);
-                flushModelCbs(null);
-                return;
-              }
-            }
-          }
-          if (this.memoryBudget) {
-            this.memoryBudget.registerGeometry(key, gltf.scene, isCore);
-          }
-          // V12.0 Guarantee: As soon as any rigged 3D character finishes loading, refresh station platforms if active!
-          if (key === 'ReadyPlayerMe' || key === 'HVGirl' || key === 'CesiumMan' || key === 'Soldier' || key === 'Michelle') {
-            if (typeof window !== 'undefined' && window.TrainEngine3D && window.TrainEngine3D.currentLevel && !window.TrainEngine3D.isMenuShowcase) {
-              clearTimeout(window.TrainEngine3D._charRebuildTimer);
-              window.TrainEngine3D._charRebuildTimer = setTimeout(() => {
-                if (window.TrainEngine3D && window.TrainEngine3D.currentLevel && !window.TrainEngine3D.runState && !window.TrainEngine3D.isMenuShowcase) {
-                  window.TrainEngine3D.buildStationPlatformsAndHumans3D(window.TrainEngine3D.currentLevel);
-                }
-              }, 45);
-            }
-          }
-          flushModelCbs(gltf);
-        },
-        undefined,
-        () => {
-          flushModelCbs(null);
+        };
+        if (this.models[key]) {
+          finishModel(this.models[key]);
+          return;
         }
-      );
+        try {
+          this.gltfLoader.load(
+            url,
+            (gltf) => {
+              this._optimizeAndBrightenStaticModel(key, gltf.scene);
+              if (this.pbrTextures && Object.keys(this.pbrTextures).length > 0) {
+                this.applyPbrMapsToModel(key, gltf.scene);
+              }
+              gltf.scene.traverse(node => {
+                if (node.isMesh) {
+                  node.castShadow = true;
+                  node.receiveShadow = true;
+                  if (node.material) {
+                    if (node.material.transmission) node.material.transmission = 0;
+                    node.material.anisotropy = this.maxAnisotropy;
+                  }
+                }
+              });
+              this.models[key] = gltf;
+              this._registerBaseModelMaterials(gltf.scene);
+              if (!isCore) {
+                this.loadedRegionModels.add(key);
+                if (this.activeRegionId) {
+                  const curBiome = BIOME_CONFIGS[this.activeRegionId];
+                  const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
+                  const stillNeeded = (curBiome && (curBiome.regionModels || []).includes(key)) ||
+                    (preBiome && (preBiome.regionModels || []).includes(key));
+                  if (!stillNeeded) {
+                    this.disposePreviousRegion(this.activeRegionId);
+                    finishModel(null);
+                    return;
+                  }
+                }
+              }
+              if (this.memoryBudget) {
+                this.memoryBudget.registerGeometry(key, gltf.scene, isCore);
+              }
+              // V12.0 Guarantee: As soon as any rigged 3D character finishes loading, refresh station platforms if active!
+              if (key === 'ReadyPlayerMe' || key === 'HVGirl' || key === 'CesiumMan' || key === 'Soldier' || key === 'Michelle') {
+                if (typeof window !== 'undefined' && window.TrainEngine3D && window.TrainEngine3D.currentLevel && !window.TrainEngine3D.isMenuShowcase) {
+                  clearTimeout(window.TrainEngine3D._charRebuildTimer);
+                  window.TrainEngine3D._charRebuildTimer = setTimeout(() => {
+                    if (window.TrainEngine3D && window.TrainEngine3D.currentLevel && !window.TrainEngine3D.runState && !window.TrainEngine3D.isMenuShowcase) {
+                      window.TrainEngine3D.buildStationPlatformsAndHumans3D(window.TrainEngine3D.currentLevel);
+                    }
+                  }, 45);
+                }
+              }
+              finishModel(gltf);
+            },
+            undefined,
+            () => {
+              finishModel(null);
+            }
+          );
+        } catch (err) {
+          console.warn('[AssetLoaderSystem3D] Model load error:', key, err);
+          finishModel(null);
+        }
+      });
     }
 
     /**
@@ -1475,40 +1599,61 @@
               try { list[i](); } catch (_) {}
             }
           };
-          const storeOrDisposeEnvMap = (envMap) => {
-            const activeBiome = BIOME_CONFIGS[this.activeRegionId];
-            const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
-            const keep = (activeBiome && activeBiome.name === biome.name) || (preBiome && preBiome.name === biome.name);
-            if (!keep) {
-              if (envMap && typeof envMap.dispose === 'function') envMap.dispose();
-              flushPmrem();
+          this._enqueueNetworkTask((release) => {
+            let pmremSettled = false;
+            const finishPmrem = () => {
+              if (pmremSettled) return;
+              pmremSettled = true;
+              try {
+                flushPmrem();
+              } finally {
+                release();
+              }
+            };
+            if (this.hdrMaps[biome.name]) {
+              finishPmrem();
               return;
             }
-            this.hdrMaps[biome.name] = envMap;
-            this.hdrMaps[biome.hdr] = envMap;
-            if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.name, envMap, true);
-            flushPmrem();
-          };
-          if (this.ktx2Loader && biome.pmremKtx2) {
-            this.ktx2Loader.load(
-              biome.pmremKtx2,
-              (ktxTex) => {
-                ktxTex.mapping = THREE.EquirectangularReflectionMapping;
-                const envMap = this.pmremGenerator
-                  ? this.pmremGenerator.fromEquirectangular(ktxTex).texture
-                  : ktxTex;
-                if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
-                  ktxTex.dispose();
-                }
-                storeOrDisposeEnvMap(envMap);
-              },
-              undefined,
-              () => this._loadFallbackHdr(biome, flushPmrem, storeOrDisposeEnvMap),
-              0
-            );
-          } else {
-            this._loadFallbackHdr(biome, flushPmrem, storeOrDisposeEnvMap);
-          }
+            const storeOrDisposeEnvMap = (envMap) => {
+              const activeBiome = BIOME_CONFIGS[this.activeRegionId];
+              const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
+              const keep = (activeBiome && activeBiome.name === biome.name) || (preBiome && preBiome.name === biome.name);
+              if (!keep) {
+                if (envMap && typeof envMap.dispose === 'function') envMap.dispose();
+                finishPmrem();
+                return;
+              }
+              this.hdrMaps[biome.name] = envMap;
+              this.hdrMaps[biome.hdr] = envMap;
+              if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.name, envMap, true);
+              finishPmrem();
+            };
+            try {
+              if (this.ktx2Loader && biome.pmremKtx2) {
+                this.ktx2Loader.load(
+                  biome.pmremKtx2,
+                  (ktxTex) => {
+                    ktxTex.mapping = THREE.EquirectangularReflectionMapping;
+                    const envMap = this.pmremGenerator
+                      ? this.pmremGenerator.fromEquirectangular(ktxTex).texture
+                      : ktxTex;
+                    if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
+                      ktxTex.dispose();
+                    }
+                    storeOrDisposeEnvMap(envMap);
+                  },
+                  undefined,
+                  () => this._loadFallbackHdr(biome, finishPmrem, storeOrDisposeEnvMap),
+                  0
+                );
+              } else {
+                this._loadFallbackHdr(biome, finishPmrem, storeOrDisposeEnvMap);
+              }
+            } catch (err) {
+              console.warn('[AssetLoaderSystem3D] Region PMREM error:', biome.name, err);
+              finishPmrem();
+            }
+          });
         }
       }
 
@@ -1545,15 +1690,32 @@
       if (!biome) return;
       this.preloadingRegionId = nextStationId;
       if (!this.hdrMaps[biome.name] && this.ktx2Loader && biome.pmremKtx2 && !(this._inFlightPmremCbs && this._inFlightPmremCbs.has(biome.name))) {
-        this.ktx2Loader.load(biome.pmremKtx2, (ktxTex) => {
-          ktxTex.mapping = THREE.EquirectangularReflectionMapping;
-          const envMap = this.pmremGenerator ? this.pmremGenerator.fromEquirectangular(ktxTex).texture : ktxTex;
-          if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
-            ktxTex.dispose();
+        this._enqueueNetworkTask((release) => {
+          let settled = false;
+          const donePre = () => {
+            if (settled) return;
+            settled = true;
+            release();
+          };
+          if (this.hdrMaps[biome.name]) {
+            donePre();
+            return;
           }
-          this.hdrMaps[biome.name] = envMap;
-          this.hdrMaps[biome.hdr] = envMap;
-        }, undefined, () => {}, 1);
+          try {
+            this.ktx2Loader.load(biome.pmremKtx2, (ktxTex) => {
+              ktxTex.mapping = THREE.EquirectangularReflectionMapping;
+              const envMap = this.pmremGenerator ? this.pmremGenerator.fromEquirectangular(ktxTex).texture : ktxTex;
+              if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
+                ktxTex.dispose();
+              }
+              this.hdrMaps[biome.name] = envMap;
+              this.hdrMaps[biome.hdr] = envMap;
+              donePre();
+            }, undefined, () => donePre(), 1);
+          } catch (_) {
+            donePre();
+          }
+        });
       }
       (biome.regionModels || []).slice(0, 3).forEach(k => {
         if (!this.models[k] && OPTIONAL_MODEL_URLS[k]) {
