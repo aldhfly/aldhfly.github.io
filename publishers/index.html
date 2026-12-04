@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../assets/app-icon-512.png">
+  <title>Dream Express: 3D Train Puzzle — Publisher &amp; HTML5 Licensing Hub | ALDHFLY GAMES</title>
+  <meta name="description" content="Partner &amp; Publisher Dossier for Dream Express: 3D Train Puzzle by ALDHFLY GAMES. Full 100-level WebGL playable evaluation build, live Google Play KPIs, HTML5 portal licensing, and mobile UA publishing details.">
+  <style>
+:root {
+  --bg-deep: #050b18;
+  --bg-card: rgba(15, 23, 42, 0.9);
+  --border-subtle: rgba(148, 163, 184, 0.24);
+  --gold: #fbbf24;
+  --emerald: #10b981;
+  --cyan: #38bdf8;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+  background: radial-gradient(circle at 50% 0%, #102a4c 0%, var(--bg-deep) 58%, #030712 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+a { color: var(--cyan); }
+header.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(5, 11, 24, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 1.25rem;
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  color: var(--text-main); text-decoration: none; font-weight: 800;
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+}
+.brand img { border-radius: 10px; aspect-ratio: 1 / 1; }
+.nav-links { list-style: none; display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none; font-weight: 600;
+  font-size: 0.9rem; padding: 0.35rem 0.65rem; border-radius: 8px;
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); background: rgba(255,255,255,0.06); }
+main { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.hero {
+  background: var(--bg-card); border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 22px; padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem; align-items: center; margin-bottom: 2rem;
+}
+.badge {
+  display: inline-block; padding: 0.3rem 0.75rem; border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold); font-size: 0.82rem; font-weight: 800; margin-bottom: 0.85rem;
+}
+h1 {
+  font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.65rem);
+  line-height: 1.22; margin-bottom: 0.85rem; color: #ffffff;
+}
+h2 {
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.85rem);
+  line-height: 1.3; margin-bottom: 0.85rem; color: var(--gold);
+}
+h3 {
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  margin-bottom: 0.45rem; color: #ffffff;
+}
+.lead { color: var(--text-muted); font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.12rem); margin-bottom: 1.25rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 46px; padding: 0.7rem 1.25rem; border-radius: 12px;
+  font-weight: 800; text-decoration: none; font-size: 0.95rem;
+  border: 1px solid transparent; transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(90deg, #10b981, #059669); color: #ffffff; border-color: #6ee7b7; }
+.btn-gold { background: linear-gradient(90deg, #f59e0b, #d97706); color: #050b18; border-color: #fde68a; }
+.btn-outline { background: rgba(255,255,255,0.06); color: #f8fafc; border-color: var(--border-subtle); }
+.hero-media img {
+  width: 100%; height: auto; border-radius: 16px;
+  aspect-ratio: 16 / 9; object-fit: cover;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.section-card {
+  container-type: inline-size;
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: 18px; padding: clamp(1.15rem, 1rem + 1vw, 1.85rem);
+  margin-bottom: 1.5rem;
+}
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem; margin-top: 0.75rem;
+}
+.kpi {
+  background: rgba(5, 11, 24, 0.65); border: 1px solid var(--border-subtle);
+  border-radius: 14px; padding: 1rem;
+}
+.kpi-val { display: block; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.7rem); font-weight: 900; color: var(--gold); }
+.kpi-lbl { font-size: 0.86rem; color: var(--text-muted); }
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem; margin-top: 0.75rem;
+}
+.info-card {
+  background: rgba(5, 11, 24, 0.65); border: 1px solid var(--border-subtle);
+  border-radius: 14px; padding: 1.15rem;
+}
+.info-card ul { padding-inline-start: 1.2rem; margin-top: 0.5rem; color: var(--text-muted); }
+.info-card li { margin-bottom: 0.35rem; }
+.table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td {
+  padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border-subtle);
+  text-align: start; vertical-align: top;
+}
+th { color: var(--gold); background: rgba(5, 11, 24, 0.75); font-weight: 800; }
+.faq-list details {
+  background: rgba(5, 11, 24, 0.65); border: 1px solid var(--border-subtle);
+  border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem;
+}
+.faq-list summary { cursor: pointer; font-weight: 800; color: #ffffff; }
+.faq-list p { margin-top: 0.65rem; color: var(--text-muted); }
+footer.site-footer {
+  max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.88rem;
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Publisher Hub Navigation">
+      <a class="brand" href="../en/">
+        <img src="../assets/app-icon-512.png" alt="Dream Express 3D Icon" width="36" height="36">
+        <span>ALDHFLY GAMES — Partner Hub</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../play/eval.html?lang=en">Full 100-Level Build</a></li>
+        <li><a href="#deals">Deal Tracks</a></li>
+        <li><a href="#metrics">Live KPIs</a></li>
+        <li><a href="../press/">Press Kit</a></li>
+        <li><a href="mailto:aldhfly@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Game Overview">
+      <div>
+        <span class="badge">PUBLISHERS &amp; HTML5 WEB PORTALS DOSSIER</span>
+        <h1>Dream Express: 3D Train Puzzle</h1>
+        <p class="lead">
+          A complete <strong>100-level, 100% pure Three.js / WebGL 3D railway puzzle game</strong> with
+          <strong>9 unlockable 3D locomotives</strong>, <strong>10 handcrafted PBR biomes</strong>,
+          <strong>dual-train zero-collision routing</strong>, <strong>8 in-game auto-detected languages</strong>,
+          and <strong>19 localized store listings</strong>. Ready today for both <strong>HTML5 Web Portal Rev-Share / Licensing</strong>
+          and <strong>Mobile UA Publishing / CPI Scaling</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="../play/eval.html?lang=en" target="_blank" rel="noopener">
+            ▶ Play Full 100-Level Build (All 9 Trains Unlocked)
+          </a>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.dreamexpress.puzzletracks" target="_blank" rel="noopener">
+            Google Play Live Store
+          </a>
+          <a class="btn btn-outline" href="https://github.com/aldhfly/aldhfly.github.io/releases/tag/v12.5.8-code39" target="_blank" rel="noopener">
+            Universal Signed APK (114 MB)
+          </a>
+          <a class="btn btn-outline" href="https://www.youtube.com/watch?v=bqbhpj02LqA" target="_blank" rel="noopener">
+            1080p Official Trailer
+          </a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="../assets/og-dream-express.jpg" alt="Dream Express 3D Train Puzzle gameplay across vibrant 3D viaducts and switches" width="1200" height="630" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="metrics" class="section-card">
+      <h2>Verified Technical &amp; Live Store Metrics (V12.5.8 — Code 39)</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><span class="kpi-val">100 Levels</span><span class="kpi-lbl">10 handcrafted 3D PBR biomes + 33 dual-train puzzles</span></div>
+        <div class="kpi"><span class="kpi-val">60–144 FPS</span><span class="kpi-lbl">0% crash rate on Firebase Crashlytics (Zero-OOM)</span></div>
+        <div class="kpi"><span class="kpi-val">6.89% CVR</span><span class="kpi-lbl">11.6K Play Store impressions, organic growth accelerating</span></div>
+        <div class="kpi"><span class="kpi-val">3m 28s</span><span class="kpi-lbl">Average active engagement time (GA4 verified)</span></div>
+        <div class="kpi"><span class="kpi-val">19 Locales</span><span class="kpi-lbl">8 auto-detected in-game languages (AR, EN, JA, KO, DE, FR, ES, PT)</span></div>
+        <div class="kpi"><span class="kpi-val">Pure WebGL</span><span class="kpi-lbl">Zero Unity WASM overhead — fast cold boot &amp; easy SDK adapter</span></div>
+      </div>
+    </section>
+
+    <section id="deals" class="section-card">
+      <h2>Two Immediate Commercial Partnership Tracks</h2>
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>Track A — HTML5 Web Portals &amp; Instant Games</h3>
+          <p class="lead">Built natively in Three.js / HTML5 (not a heavy Unity export), making integration with <strong>Poki, CrazyGames, Coolmath Games, GameDistribution, Playgama, Yandex Games, Lagged, Armor Games, Softgames, or MarketJS</strong> fast and lightweight.</p>
+          <ul>
+            <li><strong>Deal models open:</strong> Web-exclusive rev-share (keeping mobile/Android separate), non-exclusive licensing, or multi-portal distribution.</li>
+            <li><strong>Family-friendly non-violent logic puzzle:</strong> 100% suitable for school-safe &amp; casual web portals.</li>
+            <li><strong>Instant SDK readiness:</strong> Clean ad hooks (interstitial + rewarded hints/resets) ready to wrap any portal SDK in &lt;24 hours.</li>
+            <li><strong>Full build available now:</strong> Test all 100 levels &amp; 9 locomotives immediately via <a href="../play/eval.html?lang=en">our evaluation build</a>.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Track B — Mobile UA Scaling &amp; Hybrid-Casual Publishing</h3>
+          <p class="lead">Ideal for mobile publishers seeking a polished, crash-free 3D puzzle game ready for immediate <strong>CPI / Marketability testing and funded UA scaling</strong>.</p>
+          <ul>
+            <li><strong>Monetization already live:</strong> Hybrid AdMob (Banner, Interstitial, 10 Rewarded placements) + Play Billing v8 (4 SKUs: Starter Pack, VIP No-Ads, Coin Packs) + UMP v3.1 GDPR consent.</li>
+            <li><strong>Analytics funnel live:</strong> 14+ Firebase GA4 events tracking tutorial, level start/win/fail, rescue usage, ad completion, and shop conversion.</li>
+            <li><strong>15 Pre-rendered 9:16 CPI Creatives ready:</strong> High-CTR dual-train near-miss, "99% fail" logic traps, and ASMR 3D railway hooks ready for immediate TikTok/Meta/AppLovin tests (<a href="https://drive.google.com/drive/folders/1FwBWSjxGYmC4d1RAFjziXgNmVBu8EmcP" target="_blank" rel="noopener">View 15-Creative Pack</a>).</li>
+            <li><strong>Fast iteration:</strong> Solo technical founder able to integrate publisher SDKs (AppLovin MAX, Adjust, AppsFlyer, Tenjin) within 48 hours.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Direct Evaluation Assets &amp; Founder Contact</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Asset</th><th scope="col">Direct Link</th><th scope="col">Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Full 100-Level WebGL Evaluator</td><td><a href="../play/eval.html?lang=en">aldhfly.github.io/play/eval.html</a></td><td>All 100 levels &amp; 9 trains unlocked for instant testing</td></tr>
+            <tr><td>Google Play Store (Production)</td><td><a href="https://play.google.com/store/apps/details?id=com.dreamexpress.puzzletracks" target="_blank" rel="noopener">com.dreamexpress.puzzletracks</a></td><td>Live V12.5.8 (Code 39), 19 localized listings</td></tr>
+            <tr><td>Universal Google-Signed APK</td><td><a href="https://github.com/aldhfly/aldhfly.github.io/releases/tag/v12.5.8-code39" target="_blank" rel="noopener">GitHub Release v12.5.8-code39</a></td><td>114.11 MB, SHA-256 verified</td></tr>
+            <tr><td>15 Vertical Ad Creatives (9:16)</td><td><a href="https://drive.google.com/drive/folders/1FwBWSjxGYmC4d1RAFjziXgNmVBu8EmcP" target="_blank" rel="noopener">Google Drive Creative Folder</a></td><td>1080x1920 MP4, ready for CPI testing</td></tr>
+            <tr><td>Direct Business Contact</td><td><a href="mailto:aldhfly@gmail.com">aldhfly@gmail.com</a></td><td>ALDHFLY GAMES — Abdulrahman Alshamrani (Founder)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 ALDHFLY GAMES — Dream Express: 3D Train Puzzle</span>
+    <span><a href="../press/">Press Kit</a> · <a href="../privacy_policy.html">Privacy Policy</a> · <a href="mailto:aldhfly@gmail.com">aldhfly@gmail.com</a></span>
+  </footer>
+</body>
+</html>
