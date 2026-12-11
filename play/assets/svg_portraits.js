@@ -1045,11 +1045,194 @@
       <rect x="0" y="252" width="800" height="68" fill="#090D16" stroke="#38BDF8" stroke-width="3.5"/>
       <line x1="0" y1="256" x2="800" y2="256" stroke="#FACC15" stroke-width="5"/>
       <line x1="0" y1="266" x2="800" y2="266" stroke="#38BDF8" stroke-width="4"/>
+    </svg>`,
+
+    /**
+     * البيئة 11 (`station11` - المراحل 101-110): مرتفعات الساكورا الوردية ومعابد الجرس الميكانيكي (Sakura Blossom Highlands)
+     */
+    station11: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="st11_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3B0764"/>
+          <stop offset="45%" stop-color="#9D174D"/>
+          <stop offset="82%" stop-color="#F472B6"/>
+          <stop offset="100%" stop-color="#FCE7F3"/>
+        </linearGradient>
+        <linearGradient id="st11_mtn" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#831843"/>
+          <stop offset="100%" stop-color="#1E1B4B"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="320" fill="url(#st11_sky)"/>
+      <circle cx="595" cy="92" r="54" fill="#FFF1F2" opacity="0.92"/>
+      <!-- قمة جبل فوجي الثلجية وتلال المرتفعات -->
+      <polygon points="110,255 320,76 530,255" fill="url(#st11_mtn)"/>
+      <polygon points="262,125 320,76 378,125 352,135 320,121 288,135" fill="#FFF1F2"/>
+      <path d="M0 255 Q190 182 410 236 T800 205 L800 320 L0 320 Z" fill="#064E3B" opacity="0.88"/>
+      <!-- معبد الباغودا الياباني متعدد الطوابق -->
+      <g transform="translate(620, 118)" fill="#881337" stroke="#FDE047" stroke-width="2">
+        <rect x="-26" y="72" width="52" height="58" fill="#4C0519"/>
+        <polygon points="-52,74 52,74 36,56 -36,56"/>
+        <rect x="-20" y="34" width="40" height="24" fill="#4C0519"/>
+        <polygon points="-44,36 44,36 28,20 -28,20"/>
+        <polygon points="-32,8 32,8 0,-18"/>
+        <line x1="0" y1="-18" x2="0" y2="-34" stroke="#FACC15" stroke-width="3"/>
+      </g>
+      <!-- أشجار وبتلات الساكورا المتطايرة -->
+      <g fill="#F9A8D4" opacity="0.92">
+        <circle cx="96" cy="182" r="46"/>
+        <circle cx="136" cy="166" r="38" fill="#FBCFE8"/>
+        <circle cx="725" cy="176" r="42"/>
+        <circle cx="215" cy="78" r="4.5"/>
+        <circle cx="445" cy="64" r="3.8"/>
+        <circle cx="515" cy="112" r="4.2"/>
+        <circle cx="685" cy="70" r="3.6"/>
+      </g>
+      <!-- جسر السكك المعلق فوق مرتفعات الساكورا -->
+      <rect x="0" y="250" width="800" height="70" fill="#1F122B" stroke="#F472B6" stroke-width="3.5"/>
+      <line x1="0" y1="256" x2="800" y2="256" stroke="#FBCFE8" stroke-width="5"/>
+      <line x1="0" y1="266" x2="800" y2="266" stroke="#F472B6" stroke-width="4"/>
+    </svg>`,
+
+    /**
+     * البيئة 12 (`station12` - المراحل 111-120): أطلال أطلانتس الغارقة والقباب الزجاجية (Sunken Ruins of Atlantis)
+     */
+    station12: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="st12_sea" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#022C22"/>
+          <stop offset="40%" stop-color="#083344"/>
+          <stop offset="85%" stop-color="#0E7490"/>
+          <stop offset="100%" stop-color="#2DD4BF"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="320" fill="url(#st12_sea)"/>
+      <!-- أشعة الضوء المائية المتسللة من سطح المحيط -->
+      <polygon points="140,0 230,0 320,260 190,260" fill="#5EEAD4" opacity="0.14"/>
+      <polygon points="470,0 565,0 650,260 510,260" fill="#67E8F9" opacity="0.14"/>
+      <!-- القبة الزجاجية العملاقة وأعمدة أطلانتس الذهبية -->
+      <path d="M210 252 A190 155 0 0 1 590 252 Z" fill="#155E75" fill-opacity="0.38" stroke="#5EEAD4" stroke-width="4"/>
+      <g fill="#E2E8F0" stroke="#2DD4BF" stroke-width="2">
+        <rect x="278" y="148" width="22" height="104"/>
+        <rect x="348" y="132" width="22" height="120"/>
+        <rect x="430" y="132" width="22" height="120"/>
+        <rect x="500" y="148" width="22" height="104"/>
+        <polygon points="262,148 538,148 400,98" fill="#0F766E" stroke="#FACC15" stroke-width="3"/>
+      </g>
+      <!-- بلورات الطاقة المرجانية المتوهجة -->
+      <polygon points="95,252 115,178 135,252" fill="#2DD4BF"/>
+      <polygon points="122,252 145,196 162,252" fill="#38BDF8"/>
+      <polygon points="652,252 676,174 698,252" fill="#2DD4BF"/>
+      <!-- نفق القطار الزجاجي تحت الماء -->
+      <rect x="0" y="252" width="800" height="68" fill="#042F2E" stroke="#2DD4BF" stroke-width="3.5"/>
+      <line x1="0" y1="256" x2="800" y2="256" stroke="#99F6E4" stroke-width="5"/>
+      <line x1="0" y1="266" x2="800" y2="266" stroke="#06B6D4" stroke-width="4"/>
+    </svg>`,
+
+    /**
+     * البيئة 13 (`station13` - المراحل 121-130): وادي السراب الشمسي الذهبي ومصفوفات المرايا (Solar Golden Mirage Valley)
+     */
+    station13: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="st13_sun" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#451A03"/>
+          <stop offset="48%" stop-color="#B45309"/>
+          <stop offset="85%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#FEF08A"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="320" fill="url(#st13_sun)"/>
+      <!-- قرص الشمس العملاق وبرج المفاعل الشمسي المركزي -->
+      <circle cx="400" cy="108" r="68" fill="#FEF08A" opacity="0.88"/>
+      <path d="M0 242 Q210 170 420 226 T800 188 L800 320 L0 320 Z" fill="#92400E"/>
+      <path d="M0 256 Q290 202 560 245 T800 220 L800 320 L0 320 Z" fill="#78350F"/>
+      <!-- برج التركيز الشمسي ومصفوفات المرايا الذهبية -->
+      <polygon points="376,252 390,94 410,94 424,252" fill="#1C1917" stroke="#FACC15" stroke-width="3"/>
+      <circle cx="400" cy="84" r="18" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4"/>
+      <g stroke="#FDE047" stroke-width="3" fill="#38BDF8" fill-opacity="0.55">
+        <polygon points="150,240 205,222 212,244 157,252"/>
+        <polygon points="240,242 295,224 302,246 247,252"/>
+        <polygon points="498,246 553,224 560,242 505,252"/>
+        <polygon points="588,244 643,222 650,240 595,252"/>
+      </g>
+      <!-- قنطرة القوافل الشمسية الذهبية -->
+      <rect x="0" y="252" width="800" height="68" fill="#1C1308" stroke="#FBBF24" stroke-width="3.5"/>
+      <line x1="0" y1="256" x2="800" y2="256" stroke="#FEF08A" stroke-width="5"/>
+      <line x1="0" y1="266" x2="800" y2="266" stroke="#F59E0B" stroke-width="4"/>
+    </svg>`,
+
+    /**
+     * البيئة 14 (`station14` - المراحل 131-140): قمة تسلا الكهرومغناطيسية وأبراج البلازما (Quantum Tesla Spire)
+     */
+    station14: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="st14_volt" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#020617"/>
+          <stop offset="50%" stop-color="#172554"/>
+          <stop offset="88%" stop-color="#1D4ED8"/>
+          <stop offset="100%" stop-color="#60A5FA"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="320" fill="url(#st14_volt)"/>
+      <!-- برجا ملفات تسلا العملاقان وحلقات التفريغ -->
+      <g stroke="#93C5FD" stroke-width="3" fill="#0F172A">
+        <polygon points="165,252 192,102 222,102 249,252"/>
+        <ellipse cx="207" cy="96" rx="42" ry="13" fill="#1E3A8A" stroke="#38BDF8" stroke-width="3.5"/>
+        <polygon points="551,252 578,102 608,102 635,252"/>
+        <ellipse cx="593" cy="96" rx="42" ry="13" fill="#1E3A8A" stroke="#38BDF8" stroke-width="3.5"/>
+      </g>
+      <!-- نواة البلازما المركزية وأقواس البرق الكهرومغناطيسي -->
+      <circle cx="400" cy="126" r="34" fill="#38BDF8" opacity="0.35"/>
+      <circle cx="400" cy="126" r="18" fill="#E0F2FE" stroke="#60A5FA" stroke-width="4"/>
+      <polyline points="248,96 305,74 338,118 382,124" fill="none" stroke="#E0F2FE" stroke-width="3.5"/>
+      <polyline points="552,96 496,76 458,120 418,124" fill="none" stroke="#E0F2FE" stroke-width="3.5"/>
+      <!-- سكة المغناطيس الفائق -->
+      <rect x="0" y="252" width="800" height="68" fill="#090F24" stroke="#60A5FA" stroke-width="3.5"/>
+      <line x1="0" y1="256" x2="800" y2="256" stroke="#E0F2FE" stroke-width="5"/>
+      <line x1="0" y1="266" x2="800" y2="266" stroke="#3B82F6" stroke-width="4"/>
+    </svg>`,
+
+    /**
+     * البيئة 15 (`station15` - المراحل 141-150): قلعة النجوم السماوية العظمى والختام الإمبراطوري (Celestial Starlight Citadel)
+     */
+    station15: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="st15_nebula" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#090314"/>
+          <stop offset="45%" stop-color="#3B0764"/>
+          <stop offset="78%" stop-color="#6D28D9"/>
+          <stop offset="100%" stop-color="#CA8A04"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="320" fill="url(#st15_nebula)"/>
+      <!-- سديم مجري ذهبي وبنفسجي ونجوم لامعة -->
+      <ellipse cx="400" cy="118" rx="285" ry="64" fill="#C084FC" opacity="0.16"/>
+      <ellipse cx="400" cy="118" rx="195" ry="42" fill="none" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="10 7"/>
+      <g fill="#FEF08A">
+        <circle cx="95" cy="48" r="2.6"/>
+        <circle cx="215" cy="34" r="3"/>
+        <circle cx="605" cy="38" r="2.8"/>
+        <circle cx="718" cy="64" r="2.5"/>
+      </g>
+      <!-- أبراج قلعة النجوم السماوية العظمى -->
+      <g fill="#1E1038" stroke="#FACC15" stroke-width="3">
+        <rect x="308" y="138" width="44" height="114"/>
+        <polygon points="302,138 358,138 330,86" fill="#581C87"/>
+        <rect x="448" y="138" width="44" height="114"/>
+        <polygon points="442,138 498,138 470,86" fill="#581C87"/>
+        <rect x="358" y="102" width="84" height="150" fill="#2E1065"/>
+        <polygon points="348,102 452,102 400,36" fill="#FACC15"/>
+      </g>
+      <circle cx="400" cy="146" r="20" fill="#FEF08A" stroke="#C084FC" stroke-width="4"/>
+      <!-- جسر العرش السماوي للمرحلة 150 -->
+      <rect x="0" y="252" width="800" height="68" fill="#120726" stroke="#FACC15" stroke-width="3.5"/>
+      <line x1="0" y1="256" x2="800" y2="256" stroke="#FEF08A" stroke-width="5"/>
+      <line x1="0" y1="266" x2="800" y2="266" stroke="#C084FC" stroke-width="4"/>
     </svg>`
   };
 
-  // مفاتيح بديلة لجميع البيئات العشر (1..10, sector1..sector10, biome1..biome10)
-  for (let i = 1; i <= 10; i++) {
+  // مفاتيح بديلة لجميع البيئات الخمس عشرة (1..15, sector1..sector15, biome1..biome15)
+  for (let i = 1; i <= 15; i++) {
     STATIONS[i] = STATIONS['station' + i];
     STATIONS['sector' + i] = STATIONS['station' + i];
     STATIONS['biome' + i] = STATIONS['station' + i];

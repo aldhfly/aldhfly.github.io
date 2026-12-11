@@ -432,7 +432,7 @@
           const scr = shell ? shell.getAttribute('data-active-screen') : null;
           if (scr && scr !== 'screen-game') return 'menu';
           if (scr === 'screen-game') {
-            return (typeof this.currentSector === 'number' && this.currentSector >= 1 && this.currentSector <= 10)
+            return (typeof this.currentSector === 'number' && this.currentSector >= 1 && this.currentSector <= 15)
               ? this.currentSector
               : 1;
           }
@@ -484,7 +484,7 @@
     }
 
     setLevelProgression(levelId) {
-      const n = Math.max(1, Math.min(100, Number(levelId) || 1));
+      const n = Math.max(1, Math.min(150, Number(levelId) || 1));
       this.currentLevelId = n;
       this.sectorIndexIn10 = (n - 1) % 10;
       if (this.sectorIndexIn10 === 9) {
@@ -595,7 +595,6 @@
     }
 
     triggerHaptic(pattern = 12) {
-      if (this.muted) return;
       try {
         if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
           navigator.vibrate(pattern);
@@ -1731,6 +1730,119 @@
             698.46, 880.00, 1046.50, 0, 987.77, 880.00, 783.99, 659.25,
             783.99, 0, 659.25, 587.33, 523.25, 0, 523.25, 0
           ]
+        },
+        11: { // Sector 11: Sakura Bamboo Highlands (Pentatonic Koto/Harp & Celesta Breeze — 32 steps)
+          stepSec: 0.46,
+          meter: 8,
+          style: 'ice_celesta',
+          counterStyle: 'crystal_handpan',
+          bassGain: 0.032,
+          leadGain: 0.038,
+          perc: 'forest_shaker',
+          chords: [
+            [146.83, 220.00, 293.66, 369.99], // Dmaj7
+            [123.47, 185.00, 246.94, 329.63], // Bm7
+            [196.00, 293.66, 369.99, 440.00], // Gmaj9
+            [110.00, 164.81, 220.00, 329.63]  // Asus4
+          ],
+          melody: [
+            587.33, 0, 659.25, 739.99, 880.00, 0, 739.99, 659.25,
+            587.33, 493.88, 587.33, 0, 659.25, 739.99, 587.33, 0,
+            739.99, 0, 880.00, 987.77, 1174.66, 987.77, 880.00, 0,
+            739.99, 659.25, 587.33, 493.88, 587.33, 0, 587.33, 0
+          ]
+        },
+        12: { // Sector 12: Sunken Atlantis Tunnels (Subsea Glass Handpan & Deep Horn — 32 steps)
+          stepSec: 0.48,
+          meter: 8,
+          style: 'crystal_handpan',
+          counterStyle: 'harbor_horn',
+          bassGain: 0.034,
+          leadGain: 0.038,
+          perc: 'harbor_bell',
+          chords: [
+            [130.81, 196.00, 246.94, 311.13], // Cm9
+            [103.83, 155.56, 207.65, 261.63], // Abmaj7
+            [116.54, 174.61, 233.08, 293.66], // Bb6
+            [196.00, 246.94, 293.66, 392.00]  // Gsus/m
+          ],
+          melody: [
+            523.25, 0, 622.25, 698.46, 783.99, 0, 698.46, 622.25,
+            523.25, 587.33, 466.16, 0, 523.25, 466.16, 392.00, 0,
+            622.25, 0, 783.99, 932.33, 1046.50, 932.33, 783.99, 0,
+            698.46, 622.25, 587.33, 523.25, 523.25, 0, 523.25, 0
+          ]
+        },
+        13: { // Sector 13: Golden Solar Oasis (Radiant Desert Caravan & Warm Brass — 32 steps)
+          stepSec: 0.43,
+          meter: 8,
+          style: 'harbor_horn',
+          counterStyle: 'crystal_handpan',
+          bassGain: 0.038,
+          leadGain: 0.038,
+          perc: 'desert_drum',
+          chords: [
+            [146.83, 220.00, 293.66, 349.23], // Dm
+            [130.81, 196.00, 261.63, 329.63], // C
+            [116.54, 174.61, 233.08, 293.66], // Bb
+            [110.00, 164.81, 220.00, 277.18]  // A7
+          ],
+          melody: [
+            587.33, 0, 659.25, 698.46, 880.00, 0, 783.99, 698.46,
+            659.25, 698.46, 587.33, 0, 554.37, 587.33, 440.00, 0,
+            698.46, 0, 783.99, 880.00, 932.33, 880.00, 783.99, 0,
+            698.46, 659.25, 554.37, 587.33, 587.33, 0, 587.33, 0
+          ]
+        },
+        14: { // Sector 14: Quantum Tesla Foundry (Precision Electro-Clockwork Pulse — 32 steps)
+          stepSec: 0.41,
+          meter: 8,
+          style: 'space_cosmic',
+          counterStyle: 'ice_celesta',
+          bassGain: 0.040,
+          leadGain: 0.038,
+          perc: 'clock_tick',
+          chords: [
+            [164.81, 246.94, 329.63, 392.00], // Em7
+            [130.81, 196.00, 261.63, 369.99], // Cmaj7#11
+            [146.83, 220.00, 293.66, 369.99], // D
+            [123.47, 185.00, 246.94, 329.63]  // Bm7
+          ],
+          melody: [
+            659.25, 0, 783.99, 739.99, 659.25, 0, 587.33, 493.88,
+            523.25, 587.33, 659.25, 0, 739.99, 783.99, 880.00, 0,
+            987.77, 0, 880.00, 783.99, 739.99, 659.25, 587.33, 0,
+            659.25, 739.99, 587.33, 493.88, 659.25, 0, 659.25, 0
+          ]
+        },
+        15: { // Sector 15: Celestial Starlight Citadel (64-Step Imperial Starlight Finale!)
+          stepSec: 0.50,
+          meter: 8,
+          style: 'space_cosmic',
+          counterStyle: 'ice_celesta',
+          bassGain: 0.038,
+          leadGain: 0.040,
+          perc: null,
+          chords: [
+            [196.00, 293.66, 392.00, 493.88], // Gmaj7
+            [220.00, 329.63, 415.30, 493.88], // A6/9
+            [164.81, 246.94, 329.63, 392.00], // Em9
+            [130.81, 196.00, 261.63, 369.99], // Cmaj9#11
+            [146.83, 220.00, 293.66, 369.99], // Dmaj7
+            [185.00, 277.18, 369.99, 440.00], // F#m7
+            [130.81, 196.00, 293.66, 392.00], // Cadd9
+            [196.00, 293.66, 392.00, 587.33]  // G Imperial Crown
+          ],
+          melody: [
+            587.33, 0, 739.99, 880.00, 1174.66, 0, 987.77, 880.00,
+            783.99, 0, 880.00, 987.77, 880.00, 739.99, 587.33, 0,
+            659.25, 0, 783.99, 987.77, 880.00, 0, 739.99, 659.25,
+            587.33, 739.99, 880.00, 0, 783.99, 659.25, 587.33, 0,
+            783.99, 0, 987.77, 1174.66, 1318.51, 0, 1174.66, 987.77,
+            880.00, 0, 987.77, 1108.73, 1174.66, 1108.73, 880.00, 0,
+            783.99, 987.77, 1174.66, 0, 1108.73, 987.77, 880.00, 739.99,
+            880.00, 0, 739.99, 659.25, 587.33, 0, 587.33, 0
+          ]
         }
       };
       return THEMES[sectorId] || THEMES[1];
@@ -1831,7 +1943,7 @@
     startBGM(sectorOrMode = 'menu', levelId = null) {
       const normalized = (sectorOrMode === 'menu' || sectorOrMode === 0 || sectorOrMode === null)
         ? 'menu'
-        : Math.max(1, Math.min(10, Number(sectorOrMode) || 1));
+        : Math.max(1, Math.min(15, Number(sectorOrMode) || 1));
 
       if (levelId !== null && levelId !== undefined) {
         this.setLevelProgression(levelId);
@@ -1918,8 +2030,10 @@
       }
       if (sectorId === 'menu' || !bus) return;
       try {
-        const isOcean = (sectorId === 3 || sectorId === 7);
-        const isForest = (sectorId === 1 || sectorId === 6);
+        const isOcean = (sectorId === 3 || sectorId === 7 || sectorId === 12);
+        const isForest = (sectorId === 1 || sectorId === 6 || sectorId === 11);
+        const isOutdoorBirds = (sectorId === 1 || sectorId === 2 || sectorId === 4 || sectorId === 6 || sectorId === 11 || sectorId === 13);
+        const isCavernOrSubsea = (sectorId === 8 || sectorId === 12);
         const scheduleNextAmbient = () => {
           const delayMs = Math.round(6000 + Math.random() * 3000);
           this.birdTimer = setTimeout(() => {
@@ -1929,9 +2043,9 @@
                 this.playSpatialSongbird(bus, revSend);
               } else if (isOcean && Math.random() < 0.45) {
                 this.playDistantHarborHorn(bus, revSend);
-              } else if (sectorId === 8 && Math.random() < 0.55) {
+              } else if (isCavernOrSubsea && Math.random() < 0.55) {
                 this.playCavernDroplet(bus, revSend);
-              } else if (Math.random() < 0.38) {
+              } else if (isOutdoorBirds && Math.random() < 0.35) {
                 this.playSpatialSongbird(bus, revSend);
               }
             }

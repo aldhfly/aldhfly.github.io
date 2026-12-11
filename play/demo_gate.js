@@ -1,20 +1,23 @@
-﻿(function () {
+﻿/* ALDHFLY GAMES — 8-Language 3-Level Interactive WebGL Demo Gate (aldhfly.github.io/play/ & itch.io) */
+(function () {
   'use strict';
 
   var GP_URL = 'https://play.google.com/store/apps/details?id=com.dreamexpress.puzzletracks';
+  var PORTAL_HOME_URL = 'https://aldhfly.github.io/';
   var SAVE_KEY = 'dream_express_save_v123_public';
   var SUPPORTED = ['ar', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt'];
+  var IS_STANDALONE_EMBED = window.__DEMO_PORTAL_MODE === 'itch';
 
   var DEMO_I18N = {
     ar: {
       dir: 'rtl',
       backLabel: '→ البوابة',
       backHref: '../ar/',
-      topCta: '🚄 حمّل اللعبة الكاملة (100 مرحلة) مجاناً على Google Play',
+      topCta: '🚄 حمّل اللعبة الكاملة (150 مرحلة) مجاناً على Google Play',
       titleDone: 'أكملت النسخة التجريبية! (3 مراحل)',
       titleLevelFmt: 'المرحلة #{n} في النسخة الكاملة على Google Play',
-      descHtml: 'حمّل اللعبة الكاملة مجاناً الآن على <strong>Google Play</strong> واستمتع بـ <strong>100 مرحلة ثلاثية الأبعاد</strong> عبر <strong>10 عوالم</strong> و<strong>9 قاطرات مطوّرة</strong> ومهمات القطارين بدون إنترنت!',
-      downloadBtn: '📲 حمّل النسخة الكاملة (100 مرحلة) مجاناً',
+      descHtml: 'حمّل اللعبة الكاملة مجاناً الآن على <strong>Google Play</strong> واستمتع بـ <strong>150 مرحلة ثلاثية الأبعاد</strong> عبر <strong>15 عالماً</strong> و<strong>9 قاطرات مطوّرة</strong> ومحطة الأحلام المركزية 3D ومهمات القطارين بدون إنترنت!',
+      downloadBtn: '📲 حمّل النسخة الكاملة (150 مرحلة) مجاناً',
       replayBtn: 'إعادة لعب المراحل التجريبية (1–3)',
       lockedAriaFmt: 'المرحلة {n} — افتح النسخة الكاملة على Google Play'
     },
@@ -22,11 +25,11 @@
       dir: 'ltr',
       backLabel: '← Portal',
       backHref: '../en/',
-      topCta: '🚄 Download Full 100-Level Android Game on Google Play',
+      topCta: '🚄 Download Full 150-Level Android Game on Google Play',
       titleDone: '3-Level Demo Complete!',
       titleLevelFmt: 'Level #{n} — Full Game on Google Play',
-      descHtml: 'Unlock <strong>Levels 4–100</strong> across <strong>10 3D Biomes</strong>, Dual-Train signal missions, Daily Challenges, and <strong>9 upgradeable locomotives</strong> — 100% Free &amp; Offline on Google Play!',
-      downloadBtn: '📲 Download Full 100-Level Game on Google Play',
+      descHtml: 'Unlock <strong>Levels 4–150</strong> across <strong>15 3D Biomes</strong>, Clockwork Gears &amp; Laser Gates, Dual-Train missions, 3D Grand Central Station Hub, and <strong>9 upgradeable locomotives</strong> — 100% Free &amp; Offline on Google Play!',
+      downloadBtn: '📲 Download Full 150-Level Game on Google Play',
       replayBtn: 'Replay Demo Levels (1–3)',
       lockedAriaFmt: 'Level {n} — Unlock in full game on Google Play'
     },
@@ -34,11 +37,11 @@
       dir: 'ltr',
       backLabel: '← ポータル',
       backHref: '../ja/',
-      topCta: '🚄 Google Playで全100ステージの完全版を無料ダウンロード',
+      topCta: '🚄 Google Playで全150ステージの完全版を無料ダウンロード',
       titleDone: '3ステージ体験版クリア！',
       titleLevelFmt: 'ステージ #{n} — 完全版でプレイ',
-      descHtml: '<strong>Google Play</strong>で完全版を無料ダウンロードして、<strong>全100ステージ</strong>・<strong>10の3Dワールド</strong>・2編成同時運行ミッション・<strong>9種の機関車</strong>をオフラインで楽しもう！',
-      downloadBtn: '📲 Google Playで完全版（全100ステージ）を入手',
+      descHtml: '<strong>Google Play</strong>で完全版を無料ダウンロードして、<strong>全150ステージ</strong>・<strong>15の3Dワールド</strong>・2編成同時運行ミッション・<strong>9種の機関車</strong>をオフラインで楽しもう！',
+      downloadBtn: '📲 Google Playで完全版（全150ステージ）を入手',
       replayBtn: '体験版（1〜3）をもう一度遊ぶ',
       lockedAriaFmt: 'ステージ {n} — Google Play完全版でアンロック'
     },
@@ -46,11 +49,11 @@
       dir: 'ltr',
       backLabel: '← 포털',
       backHref: '../ko/',
-      topCta: '🚄 Google Play에서 100스테이지 정식 버전 무료 다운로드',
+      topCta: '🚄 Google Play에서 150스테이지 정식 버전 무료 다운로드',
       titleDone: '3스테이지 체험판 완료!',
       titleLevelFmt: '스테이지 #{n} — 정식 버전 전용',
-      descHtml: '<strong>Google Play</strong>에서 무료 정식 버전을 다운로드하고 <strong>100개 3D 스테이지</strong>, <strong>10개 바이옴</strong>, 2대 열차 동시 미션, <strong>9종 기관차</strong>를 오프라인으로 즐기세요!',
-      downloadBtn: '📲 Google Play에서 100스테이지 정식 버전 받기',
+      descHtml: '<strong>Google Play</strong>에서 무료 정식 버전을 다운로드하고 <strong>150개 3D 스테이지</strong>, <strong>15개 바이옴</strong>, 2대 열차 동시 미션, <strong>9종 기관차</strong>를 오프라인으로 즐기세요!',
+      downloadBtn: '📲 Google Play에서 150스테이지 정식 버전 받기',
       replayBtn: '체험판 다시 플레이 (1–3)',
       lockedAriaFmt: '스테이지 {n} — Google Play 정식 버전에서 잠금 해제'
     },
@@ -58,11 +61,11 @@
       dir: 'ltr',
       backLabel: '← Portal',
       backHref: '../de/',
-      topCta: '🚄 Vollversion (100 Level) kostenlos bei Google Play laden',
+      topCta: '🚄 Vollversion (150 Level) kostenlos bei Google Play laden',
       titleDone: '3-Level-Demo abgeschlossen!',
       titleLevelFmt: 'Level #{n} — Vollversion bei Google Play',
-      descHtml: 'Schalte <strong>Level 4–100</strong> in <strong>10 3D-Welten</strong>, Doppelzug-Missionen und <strong>9 aufrüstbare Lokomotiven</strong> frei — 100 % kostenlos &amp; offline bei Google Play!',
-      downloadBtn: '📲 Vollversion (100 Level) bei Google Play laden',
+      descHtml: 'Schalte <strong>Level 4–150</strong> in <strong>15 3D-Welten</strong>, Doppelzug-Missionen, 3D-Hauptbahnhof und <strong>9 aufrüstbare Lokomotiven</strong> frei — 100 % kostenlos &amp; offline bei Google Play!',
+      downloadBtn: '📲 Vollversion (150 Level) bei Google Play laden',
       replayBtn: 'Demo-Level (1–3) erneut spielen',
       lockedAriaFmt: 'Level {n} — In der Vollversion bei Google Play freischalten'
     },
@@ -70,11 +73,11 @@
       dir: 'ltr',
       backLabel: '← Portail',
       backHref: '../fr/',
-      topCta: '🚄 Télécharger le jeu complet (100 niveaux) sur Google Play',
+      topCta: '🚄 Télécharger le jeu complet (150 niveaux) sur Google Play',
       titleDone: 'Démo 3 niveaux terminée !',
       titleLevelFmt: 'Niveau #{n} — Jeu complet sur Google Play',
-      descHtml: 'Débloquez les <strong>niveaux 4 à 100</strong> à travers <strong>10 mondes 3D</strong>, les défis à deux trains et <strong>9 locomotives évolutives</strong> gratuitement et hors ligne sur Google Play !',
-      downloadBtn: '📲 Télécharger la version complète sur Google Play',
+      descHtml: 'Débloquez les <strong>niveaux 4 à 150</strong> à travers <strong>15 mondes 3D</strong>, les défis à deux trains, la Gare Centrale 3D et <strong>9 locomotives évolutives</strong> gratuitement et hors ligne sur Google Play !',
+      downloadBtn: '📲 Télécharger la version complète (150 niveaux)',
       replayBtn: 'Rejouer la démo (1–3)',
       lockedAriaFmt: 'Niveau {n} — Débloquer dans le jeu complet sur Google Play'
     },
@@ -82,11 +85,11 @@
       dir: 'ltr',
       backLabel: '← Portal',
       backHref: '../es/',
-      topCta: '🚄 Descarga el juego completo (100 niveles) gratis en Google Play',
+      topCta: '🚄 Descarga el juego completo (150 niveles) gratis en Google Play',
       titleDone: '¡Demo de 3 niveles completada!',
       titleLevelFmt: 'Nivel #{n} — Juego completo en Google Play',
-      descHtml: 'Desbloquea los <strong>niveles 4–100</strong> en <strong>10 mundos 3D</strong>, misiones con dos trenes y <strong>9 locomotoras mejorables</strong> gratis y sin conexión en Google Play.',
-      downloadBtn: '📲 Descargar juego completo (100 niveles) en Google Play',
+      descHtml: 'Desbloquea los <strong>niveles 4–150</strong> en <strong>15 mundos 3D</strong>, misiones con dos trenes, la Estación Central 3D y <strong>9 locomotoras mejorables</strong> gratis y sin conexión en Google Play.',
+      downloadBtn: '📲 Descargar juego completo (150 niveles) en Google Play',
       replayBtn: 'Volver a jugar la demo (1–3)',
       lockedAriaFmt: 'Nivel {n} — Desbloquear en el juego completo en Google Play'
     },
@@ -94,11 +97,11 @@
       dir: 'ltr',
       backLabel: '← Portal',
       backHref: '../pt/',
-      topCta: '🚄 Baixe o jogo completo (100 fases) grátis no Google Play',
+      topCta: '🚄 Baixe o jogo completo (150 fases) grátis no Google Play',
       titleDone: 'Demo de 3 fases concluída!',
       titleLevelFmt: 'Fase #{n} — Jogo completo no Google Play',
-      descHtml: 'Desbloqueie as <strong>fases 4–100</strong> em <strong>10 biomas 3D</strong>, missões com dois trens e <strong>9 locomotivas evoluíveis</strong> grátis e offline no Google Play!',
-      downloadBtn: '📲 Baixar jogo completo (100 fases) no Google Play',
+      descHtml: 'Desbloqueie as <strong>fases 4–150</strong> em <strong>15 biomas 3D</strong>, missões com dois trens, a Estação Central 3D e <strong>9 locomotivas evoluíveis</strong> grátis e offline no Google Play!',
+      downloadBtn: '📲 Baixar jogo completo (150 fases) no Google Play',
       replayBtn: 'Jogar novamente a demo (1–3)',
       lockedAriaFmt: 'Fase {n} — Desbloquear no jogo completo no Google Play'
     }
@@ -140,7 +143,13 @@
     var backLink = document.getElementById('play-portal-back-link');
     if (backLink) {
       backLink.textContent = pack.backLabel;
-      backLink.setAttribute('href', pack.backHref);
+      if (IS_STANDALONE_EMBED) {
+        backLink.setAttribute('href', PORTAL_HOME_URL + lg + '/');
+        backLink.setAttribute('target', '_blank');
+        backLink.setAttribute('rel', 'noopener');
+      } else {
+        backLink.setAttribute('href', pack.backHref);
+      }
     }
     var ctaLink = document.getElementById('play-gp-cta-link');
     if (ctaLink) {
@@ -210,6 +219,8 @@
     }
     if (typeof window.syncEngine3DPauseState === 'function') {
       window.syncEngine3DPauseState();
+    } else if (window.TrainEngine3D && typeof window.TrainEngine3D.resumeRendering === 'function') {
+      try { window.TrainEngine3D.resumeRendering(); } catch (_) {}
     }
   }
 
@@ -324,6 +335,8 @@
     }
     if (typeof window.syncEngine3DPauseState === 'function') {
       window.syncEngine3DPauseState();
+    } else if (window.TrainEngine3D && typeof window.TrainEngine3D.pauseRendering === 'function') {
+      try { window.TrainEngine3D.pauseRendering(); } catch (_) {}
     }
   }
 
@@ -437,11 +450,11 @@
       }
     }
 
-    var dailyBtn = target.closest('#btn-daily-challenge, #btn-daily-challenge-confirm');
+    var dailyBtn = target.closest('#btn-daily-challenge, #btn-daily-challenge-confirm, #btn-endless-mode');
     if (dailyBtn) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      showDemoFullGameModal(41);
+      showDemoFullGameModal(dailyBtn.id === 'btn-endless-mode' ? 101 : 41);
       return;
     }
 
@@ -475,6 +488,19 @@
     });
     if (stationsList) obs.observe(stationsList, { childList: true, subtree: true });
     if (tabsBar) obs.observe(tabsBar, { childList: true, subtree: true });
+
+    // Sync top CTA bar, modal copy, and locked aria-labels whenever in-game language toggles <html lang="...">
+    var lastLang = getCurrentLang();
+    var langObs = new MutationObserver(function () {
+      var cur = getCurrentLang();
+      if (cur && cur !== lastLang) {
+        lastLang = cur;
+        applyDemoLocale(cur);
+      }
+    });
+    if (document.documentElement) {
+      langObs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
   }
 
   if (document.readyState === 'loading') {

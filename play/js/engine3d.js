@@ -535,6 +535,257 @@
       rockTint: 0x64748B,
       grassTint: 0,
       regionModels: ['PrimaryIonDrive', 'boulder_01_lod2']
+    },
+    11: {
+      name: 'sakura_highlands',
+      hdr: 'royal_esplanade_1k',
+      pmremKtx2: 'assets/hdr/pmrem/pine_valley_pmrem.ktx2',
+      ground: 0x3E7B5E,
+      dirt: 0x8D6E63,
+      rock: 0x788696,
+      snow: 0xFCE7F3,
+      tilePrimaryTex: 'grass_diffuse',
+      tilePrimaryNormal: 'grass_normal',
+      tilePrimaryColor: 0x68A377,
+      tilePrimaryRough: 0.76,
+      tilePrimaryMetal: 0.04,
+      tileFixedTex: 'hardwood_diffuse',
+      tileFixedColor: 0xD4A373,
+      rimInnerColor: 0x8D6E63,
+      rimOuterColor: 0xF472B6,
+      rimEmissive: 0xEC4899,
+      rimEmissiveInt: 0.10,
+      surfaceMode: 0,
+      foamColor: 0xFDF2F8,
+      waterShallow: 0x14B8A6,
+      waterDeep: 0x0F5257,
+      skyZenith: 0x1D4ED8,
+      skyHorizon: 0xFBCFE8,
+      starIntensity: 0.0,
+      sunColor: 0xFFF1F2,
+      hemiSky: 0xFCE7F3,
+      hemiGround: 0x4D7C5F,
+      sunDir: [0.50, 0.72, 0.48],
+      rim: 0xF9A8D4,
+      fogColor: 0xF5D0FE,
+      fogDensity: 0.0028,
+      windVec: [0.88, 0.36],
+      weather: 'leaves',
+      snowAmount: 0.0,
+      wetness: 0.08,
+      strataStrength: 0.16,
+      lutTint: [1.03, 1.00, 1.02],
+      islandModel: 'sandy_island_mound',
+      islandTint: 0x52B788,
+      treeModel: 'tree_small_02_lod2',
+      treeTint: 0xF472B6,
+      secondaryTreeModel: 'pine_tree_highpoly',
+      secondaryTreeTint: 0xF9A8D4,
+      rockModel: 'boulder_01_lod2',
+      rockTint: 0x94A3B8,
+      shrubModel: 'shrub_01_lod2',
+      grassTint: 0x52B788,
+      regionModels: ['tree_small_02_lod2', 'boulder_01_lod2', 'shrub_01_lod2']
+    },
+    12: {
+      name: 'sunken_atlantis',
+      hdr: 'quarry_01_1k',
+      pmremKtx2: 'assets/hdr/pmrem/storm_isles_pmrem.ktx2',
+      ground: 0x155E75,
+      dirt: 0x164E63,
+      rock: 0x38BDF8,
+      snow: 0xCCFBF1,
+      tilePrimaryTex: 'rock_diffuse',
+      tilePrimaryNormal: 'rock_normal',
+      tilePrimaryColor: 0x4E8D9C,
+      tilePrimaryRough: 0.38,
+      tilePrimaryMetal: 0.22,
+      tileFixedTex: 'metal_diffuse',
+      tileFixedColor: 0x67E8F9,
+      rimInnerColor: 0x155E75,
+      rimOuterColor: 0x14B8A6,
+      rimEmissive: 0x06B6D4,
+      rimEmissiveInt: 0.24,
+      surfaceMode: 0,
+      foamColor: 0x5EEAD4,
+      waterShallow: 0x06B6D4,
+      waterDeep: 0x082F49,
+      skyZenith: 0x042F2E,
+      skyHorizon: 0x0E7490,
+      starIntensity: 0.25,
+      sunColor: 0xE0F2FE,
+      hemiSky: 0x99F6E4,
+      hemiGround: 0x164E63,
+      sunDir: [0.42, 0.78, 0.46],
+      rim: 0x2DD4BF,
+      fogColor: 0x083344,
+      fogDensity: 0.0034,
+      windVec: [0.50, 0.25],
+      weather: 'fireflies',
+      snowAmount: 0.0,
+      wetness: 0.32,
+      strataStrength: 0.20,
+      lutTint: [0.97, 1.03, 1.05],
+      islandModel: 'smooth_island_rock',
+      islandTint: 0x1E6B7B,
+      treeModel: 'prop_coral',
+      treeTint: 0x2DD4BF,
+      secondaryTreeModel: 'prop_crystal_cluster',
+      secondaryTreeTint: 0x38BDF8,
+      rockModel: 'boulder_01_lod2',
+      rockTint: 0x3898A8,
+      grassTint: 0,
+      regionModels: ['boulder_01_lod2', 'coastal_cliff_01_lod2']
+    },
+    13: {
+      name: 'solar_oasis',
+      hdr: 'venice_sunset_1k',
+      pmremKtx2: 'assets/hdr/pmrem/red_canyon_pmrem.ktx2',
+      ground: 0xD99B4E,
+      dirt: 0xB4722E,
+      rock: 0xC68B45,
+      snow: 0xFEF9C3,
+      tilePrimaryTex: 'rock_diffuse',
+      tilePrimaryNormal: 'rock_normal',
+      tilePrimaryColor: 0xE5B46E,
+      tilePrimaryRough: 0.64,
+      tilePrimaryMetal: 0.12,
+      tileFixedTex: 'brick_diffuse',
+      tileFixedColor: 0xF59E0B,
+      rimInnerColor: 0x92400E,
+      rimOuterColor: 0xFBBF24,
+      rimEmissive: 0xD97706,
+      rimEmissiveInt: 0.14,
+      surfaceMode: 0,
+      foamColor: 0xFEF08A,
+      waterShallow: 0x10B981,
+      waterDeep: 0x065F46,
+      skyZenith: 0x0369A1,
+      skyHorizon: 0xFDE68A,
+      starIntensity: 0.0,
+      sunColor: 0xFFFBEB,
+      hemiSky: 0xFEF3C7,
+      hemiGround: 0xB45309,
+      sunDir: [0.54, 0.74, 0.42],
+      rim: 0xFDE047,
+      fogColor: 0xF6D89E,
+      fogDensity: 0.0028,
+      windVec: [0.95, 0.35],
+      weather: 'fireflies',
+      snowAmount: 0.0,
+      wetness: 0.06,
+      strataStrength: 0.24,
+      lutTint: [1.04, 1.02, 0.96],
+      islandModel: 'sandy_island_mound',
+      islandTint: 0xE7BC7B,
+      treeModel: 'prop_windmill',
+      treeTint: 0xFBBF24,
+      secondaryTreeModel: 'prop_desert_cactus',
+      secondaryTreeTint: 0x10B981,
+      rockModel: 'boulder_01_lod2',
+      rockTint: 0xD49B58,
+      grassTint: 0x34D399,
+      regionModels: ['boulder_01_lod2']
+    },
+    14: {
+      name: 'quantum_foundry',
+      hdr: 'moonless_night_1k',
+      pmremKtx2: 'assets/hdr/pmrem/neon_city_pmrem.ktx2',
+      ground: 0x1E293B,
+      dirt: 0x334155,
+      rock: 0x475569,
+      snow: 0xE0F2FE,
+      tilePrimaryTex: 'metal_diffuse',
+      tilePrimaryNormal: 'metal_normal',
+      tilePrimaryColor: 0x5B6E84,
+      tilePrimaryRough: 0.30,
+      tilePrimaryMetal: 0.54,
+      tileFixedTex: 'metal_diffuse',
+      tileFixedColor: 0xF59E0B,
+      rimInnerColor: 0x1E293B,
+      rimOuterColor: 0x38BDF8,
+      rimEmissive: 0x0284C7,
+      rimEmissiveInt: 0.26,
+      surfaceMode: 6,
+      foamColor: 0x38BDF8,
+      waterShallow: 0x0F172A,
+      waterDeep: 0x020617,
+      skyZenith: 0x091326,
+      skyHorizon: 0x1E3A5F,
+      starIntensity: 0.55,
+      sunColor: 0xF8FAFC,
+      hemiSky: 0x7DD3FC,
+      hemiGround: 0x475569,
+      sunDir: [0.46, 0.76, 0.48],
+      rim: 0x38BDF8,
+      fogColor: 0x11223B,
+      fogDensity: 0.0026,
+      windVec: [0.60, 0.22],
+      weather: 'starlight',
+      snowAmount: 0.0,
+      wetness: 0.14,
+      strataStrength: 0.18,
+      lutTint: [0.99, 1.02, 1.06],
+      islandModel: null,
+      islandTint: 0x334155,
+      treeModel: 'prop_neon_tower',
+      treeTint: 0x38BDF8,
+      secondaryTreeModel: 'prop_clockwork_gear',
+      secondaryTreeTint: 0xFBBF24,
+      rockModel: 'boulder_01_lod2',
+      rockTint: 0x475569,
+      grassTint: 0,
+      regionModels: ['PrimaryIonDrive', 'street_lamp_01_lod2', 'boulder_01_lod2']
+    },
+    15: {
+      name: 'celestial_citadel',
+      hdr: 'royal_esplanade_1k',
+      pmremKtx2: 'assets/hdr/pmrem/orbital_terminus_pmrem.ktx2',
+      ground: 0x3B2D5E,
+      dirt: 0xC4B5FD,
+      rock: 0x6D5A9E,
+      snow: 0xFEF9C3,
+      tilePrimaryTex: 'metal_diffuse',
+      tilePrimaryNormal: 'metal_normal',
+      tilePrimaryColor: 0x6E5B9B,
+      tilePrimaryRough: 0.28,
+      tilePrimaryMetal: 0.56,
+      tileFixedTex: 'metal_diffuse',
+      tileFixedColor: 0xFDE047,
+      rimInnerColor: 0x312E81,
+      rimOuterColor: 0xFACC15,
+      rimEmissive: 0xA855F7,
+      rimEmissiveInt: 0.28,
+      surfaceMode: 3,
+      foamColor: 0xE879F9,
+      waterShallow: 0x4C1D95,
+      waterDeep: 0x090418,
+      skyZenith: 0x060314,
+      skyHorizon: 0x2E1065,
+      starIntensity: 1.0,
+      sunColor: 0xFFFBEB,
+      hemiSky: 0xE9D5FF,
+      hemiGround: 0x4C1D95,
+      sunDir: [0.48, 0.78, 0.44],
+      rim: 0xF0ABFC,
+      fogColor: 0x13072E,
+      fogDensity: 0.0014,
+      windVec: [0.35, 0.15],
+      weather: 'starlight',
+      snowAmount: 0.0,
+      wetness: 0.05,
+      strataStrength: 0.22,
+      lutTint: [1.03, 1.01, 1.06],
+      islandModel: null,
+      islandTint: 0x4C1D95,
+      treeModel: 'prop_space_satellite',
+      treeTint: 0xFDE047,
+      secondaryTreeModel: 'prop_crystal_cluster',
+      secondaryTreeTint: 0xE879F9,
+      rockModel: 'boulder_01_lod2',
+      rockTint: 0x7E6BA8,
+      grassTint: 0,
+      regionModels: ['PrimaryIonDrive', 'boulder_01_lod2']
     }
   };
 
@@ -960,31 +1211,19 @@
     { key: 'shrub_01_lod2',       url: 'assets/models/shrub_01_lod2.glb' },
     { key: 'street_lamp_01_lod2', url: 'assets/models/street_lamp_01_lod2.glb' },
     { key: 'ReadyPlayerMe',       url: 'assets/models/ReadyPlayerMe_Avatar_FacialMorphs.glb' },
-    { key: 'HVGirl',              url: 'assets/models/HVGirl_Stylized_Heroine.glb' },
-    { key: 'CesiumMan',           url: 'assets/models/CesiumMan_Rigged.glb' },
-    { key: 'Soldier',             url: 'assets/models/Soldier.glb' },
-    { key: 'Michelle',            url: 'assets/models/Michelle.glb' }
+    { key: 'HVGirl',              url: 'assets/models/HVGirl_Stylized_Heroine.glb' }
   ];
 
   const OPTIONAL_MODEL_URLS = {
-    tree_small_02_lod0:     'assets/models/tree_small_02_lod0.glb',
-    tree_small_02_lod1:     'assets/models/tree_small_02_lod1.glb',
+    CesiumMan:              'assets/models/CesiumMan_Rigged.glb',
+    Soldier:                'assets/models/Soldier.glb',
+    Michelle:               'assets/models/Michelle.glb',
     tree_small_02_lod2:     'assets/models/tree_small_02_lod2.glb',
-    tree_small_02_impostor: 'assets/models/tree_small_02_impostor.glb',
-    coastal_cliff_01_lod0:  'assets/models/coastal_cliff_01_lod0.glb',
-    coastal_cliff_01_lod1:  'assets/models/coastal_cliff_01_lod1.glb',
     coastal_cliff_01_lod2:  'assets/models/coastal_cliff_01_lod2.glb',
-    shrub_01_lod0:          'assets/models/shrub_01_lod0.glb',
-    shrub_01_lod1:          'assets/models/shrub_01_lod1.glb',
     shrub_01_lod2:          'assets/models/shrub_01_lod2.glb',
-    boulder_01_lod0:        'assets/models/boulder_01_lod0.glb',
-    boulder_01_lod1:        'assets/models/boulder_01_lod1.glb',
     boulder_01_lod2:        'assets/models/boulder_01_lod2.glb',
-    street_lamp_01_lod0:    'assets/models/street_lamp_01_lod0.glb',
-    street_lamp_01_lod1:    'assets/models/street_lamp_01_lod1.glb',
     street_lamp_01_lod2:    'assets/models/street_lamp_01_lod2.glb',
     PrimaryIonDrive:        'assets/models/PrimaryIonDrive.glb',
-    CesiumMilkTruck:        'assets/models/CesiumMilkTruck.glb',
     Flamingo:               'assets/models/Flamingo.glb',
     Parrot:                 'assets/models/Parrot.glb',
     Stork:                  'assets/models/Stork.glb',
@@ -1020,6 +1259,7 @@
       this.models = {};
       this.coreModelKeys = new Set(CORE_MODEL_MANIFEST.map(m => m.key));
       this.hdrMaps = {};
+      this._pmremRenderTargets = new WeakMap();
       this.pbrTextures = {};
       this.activeRegionId = null;
       this.loadedRegionModels = new Set();
@@ -1043,12 +1283,18 @@
       this.ktx2Loader = (typeof THREE.KTX2Loader !== 'undefined' && renderer && !renderer.isHeadlessStub)
         ? new THREE.KTX2Loader().detectSupport(renderer)
         : null;
+      if (this.ktx2Loader && typeof this.ktx2Loader.setWorkerLimit === 'function') {
+        this.ktx2Loader.setWorkerLimit(1);
+      }
 
       this.gltfLoader = (typeof THREE.GLTFLoader !== 'undefined') ? new THREE.GLTFLoader() : null;
       this.dracoLoader = null;
       if (this.gltfLoader && typeof THREE.DRACOLoader !== 'undefined') {
         const dracoLoader = new THREE.DRACOLoader();
         dracoLoader.setDecoderPath('js/draco/');
+        if (typeof dracoLoader.setWorkerLimit === 'function') {
+          dracoLoader.setWorkerLimit(1);
+        }
         this.gltfLoader.setDRACOLoader(dracoLoader);
         this.dracoLoader = dracoLoader;
       }
@@ -1133,6 +1379,9 @@
           networkSafetyTimer = null;
         }
         this.applyPbrMapsToAllLoadedModels();
+        if (this.dracoLoader && typeof this.dracoLoader.dispose === 'function') {
+          try { this.dracoLoader.dispose(); } catch (_) {}
+        }
         if (this._resolveInitialNetworkSettled) {
           this._resolveInitialNetworkSettled();
           this._resolveInitialNetworkSettled = null;
@@ -1617,15 +1866,20 @@
             const storeOrDisposeEnvMap = (envMap) => {
               const activeBiome = BIOME_CONFIGS[this.activeRegionId];
               const preBiome = this.preloadingRegionId ? BIOME_CONFIGS[this.preloadingRegionId] : null;
-              const keep = (activeBiome && activeBiome.name === biome.name) || (preBiome && preBiome.name === biome.name);
-              if (!keep) {
-                if (envMap && typeof envMap.dispose === 'function') envMap.dispose();
+              const keep = (activeBiome && (activeBiome.name === biome.name || activeBiome.hdr === biome.hdr)) ||
+                (preBiome && (preBiome.name === biome.name || preBiome.hdr === biome.hdr));
+              if (!keep || (this.hdrMaps[biome.name] && this.hdrMaps[biome.name] !== envMap)) {
+                this._disposeEnvMap(envMap);
                 finishPmrem();
                 return;
               }
+              const prevByHdr = this.hdrMaps[biome.hdr];
               this.hdrMaps[biome.name] = envMap;
               this.hdrMaps[biome.hdr] = envMap;
-              if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.name, envMap, true);
+              if (prevByHdr && prevByHdr !== envMap && !Object.values(this.hdrMaps).includes(prevByHdr)) {
+                this._disposeEnvMap(prevByHdr);
+              }
+              if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.hdr, envMap, true);
               finishPmrem();
             };
             try {
@@ -1635,7 +1889,7 @@
                   (ktxTex) => {
                     ktxTex.mapping = THREE.EquirectangularReflectionMapping;
                     const envMap = this.pmremGenerator
-                      ? this.pmremGenerator.fromEquirectangular(ktxTex).texture
+                      ? this._createPmremFromEquirectangular(ktxTex)
                       : ktxTex;
                     if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
                       ktxTex.dispose();
@@ -1662,6 +1916,29 @@
       });
     }
 
+    _createPmremFromEquirectangular(srcTex) {
+      if (!this.pmremGenerator) return srcTex;
+      const rt = this.pmremGenerator.fromEquirectangular(srcTex);
+      const envMap = rt.texture;
+      if (this._pmremRenderTargets && envMap) {
+        this._pmremRenderTargets.set(envMap, rt);
+      }
+      return envMap;
+    }
+
+    _disposeEnvMap(envMap) {
+      if (!envMap) return;
+      const rt = this._pmremRenderTargets ? this._pmremRenderTargets.get(envMap) : null;
+      if (rt) {
+        this._pmremRenderTargets.delete(envMap);
+        if (typeof rt.dispose === 'function') {
+          try { rt.dispose(); } catch (_) {}
+        }
+      } else if (typeof envMap.dispose === 'function') {
+        try { envMap.dispose(); } catch (_) {}
+      }
+    }
+
     _loadFallbackHdr(biome, cb, onEnvReady = null) {
       if (!this.rgbeLoader || !this.pmremGenerator) {
         cb();
@@ -1670,13 +1947,21 @@
       this.rgbeLoader.load(
         `assets/hdr/${biome.hdr}.hdr`,
         (hdrTex) => {
-          const envMap = this.pmremGenerator.fromEquirectangular(hdrTex).texture;
+          const envMap = this._createPmremFromEquirectangular(hdrTex);
           hdrTex.dispose();
           if (onEnvReady) {
             onEnvReady(envMap);
           } else {
-            this.hdrMaps[biome.name] = envMap;
-            this.hdrMaps[biome.hdr] = envMap;
+            if (this.hdrMaps[biome.name] && this.hdrMaps[biome.name] !== envMap) {
+              this._disposeEnvMap(envMap);
+            } else {
+              const prevByHdr = this.hdrMaps[biome.hdr];
+              this.hdrMaps[biome.name] = envMap;
+              this.hdrMaps[biome.hdr] = envMap;
+              if (prevByHdr && prevByHdr !== envMap && !Object.values(this.hdrMaps).includes(prevByHdr)) {
+                this._disposeEnvMap(prevByHdr);
+              }
+            }
             cb();
           }
         },
@@ -1704,12 +1989,22 @@
           try {
             this.ktx2Loader.load(biome.pmremKtx2, (ktxTex) => {
               ktxTex.mapping = THREE.EquirectangularReflectionMapping;
-              const envMap = this.pmremGenerator ? this.pmremGenerator.fromEquirectangular(ktxTex).texture : ktxTex;
+              const envMap = this.pmremGenerator ? this._createPmremFromEquirectangular(ktxTex) : ktxTex;
               if (this.pmremGenerator && ktxTex && typeof ktxTex.dispose === 'function') {
                 ktxTex.dispose();
               }
+              if (this.hdrMaps[biome.name] && this.hdrMaps[biome.name] !== envMap) {
+                this._disposeEnvMap(envMap);
+                donePre();
+                return;
+              }
+              const prevByHdr = this.hdrMaps[biome.hdr];
               this.hdrMaps[biome.name] = envMap;
               this.hdrMaps[biome.hdr] = envMap;
+              if (prevByHdr && prevByHdr !== envMap && !Object.values(this.hdrMaps).includes(prevByHdr)) {
+                this._disposeEnvMap(prevByHdr);
+              }
+              if (this.memoryBudget) this.memoryBudget.registerTexture('pmrem_' + biome.hdr, envMap, true);
               donePre();
             }, undefined, () => donePre(), 1);
           } catch (_) {
@@ -1731,22 +2026,29 @@
         ...(keepBiome.regionModels || []),
         ...(preBiome ? (preBiome.regionModels || []).slice(0, 3) : [])
       ]);
-      // Evict stale biome PMREM render targets so GPU texture count stays bounded across all 10 sectors
+      // Evict stale biome PMREM render targets safely (protecting shared HDR textures across sectors!)
       if (this.hdrMaps) {
         const keepHdrKeys = new Set([keepBiome.name, keepBiome.hdr]);
         if (preBiome) {
           keepHdrKeys.add(preBiome.name);
           keepHdrKeys.add(preBiome.hdr);
         }
+        const keepTexObjects = new Set();
+        keepHdrKeys.forEach((k) => {
+          if (this.hdrMaps[k]) keepTexObjects.add(this.hdrMaps[k]);
+        });
         const disposedSet = new Set();
         for (const hKey of Object.keys(this.hdrMaps)) {
           if (keepHdrKeys.has(hKey)) continue;
           const tex = this.hdrMaps[hKey];
-          if (tex && !disposedSet.has(tex) && typeof tex.dispose === 'function') {
-            disposedSet.add(tex);
-            tex.dispose();
-          }
           delete this.hdrMaps[hKey];
+          if (this.memoryBudget) {
+            this.memoryBudget.unregisterTexture('pmrem_' + hKey);
+          }
+          if (tex && !keepTexObjects.has(tex) && !disposedSet.has(tex)) {
+            disposedSet.add(tex);
+            this._disposeEnvMap(tex);
+          }
         }
       }
       const sharedTexSet = new Set(Object.values(this.pbrTextures || {}).filter(Boolean));
@@ -3755,12 +4057,17 @@
         }
         this.assetSystem.onReady(() => {
           this.bindPbrNormalMapsToSharedMaterials();
+          if (this.isStationHubShowcase) {
+            this.enterStationHub3D(this._lastHubDistricts || {}, this.currentSkinConfig);
+            return;
+          }
           if (this.pendingSceneArgs) {
             const prevCamMode = this.cameraMode;
             const prevRunState = this.runState;
             const prevConnSet = this.lastConnectedSet;
             const prevComplete = this.lastIsComplete;
             const prevSecSet = this.lastSecondarySet;
+            const prevUnlockedSigs = this.lastUnlockedSignalsSet;
             const { level, boardGrid, skinConfig, isShowcase } = this.pendingSceneArgs;
             this.buildLevelScene(level, boardGrid, skinConfig, isShowcase);
             this.cameraMode = prevCamMode;
@@ -3770,7 +4077,7 @@
               this.runMenuDemoLoop();
             } else {
               if (prevConnSet) {
-                this.updateConduitHighlights(prevConnSet, Boolean(prevComplete), prevSecSet);
+                this.updateConduitHighlights(prevConnSet, Boolean(prevComplete), prevSecSet, prevUnlockedSigs);
               }
               if (prevRunState) {
                 this.runState = prevRunState;
@@ -4033,6 +4340,9 @@
       if (!menuStage || !this.scene) return;
 
       this.isMenuShowcase = true;
+      this.isStationHubShowcase = false;
+      this.hubFocusOffset = null;
+      this.hubDistrictGroups = {};
       this.mountTo(menuStage);
 
       // Closed 8-tile oval railway loop so the Main Menu locomotive & carriages ride 100% centered on the rails forever
@@ -4105,6 +4415,229 @@
       this.startJourney(this.menuDemoSteps, 1.45, null, null, true);
     }
 
+    /**
+     * V13.0 Interactive 3D Grand Central Station Hub Diorama:
+     * Transforms the live 3D WebGL stage into a bustling 6x6 Grand Central Plaza
+     * with an active oval train loop, animated 3D passengers, and 6 upgradable 3D District Landmarks!
+     */
+    enterStationHub3D(hubDistricts = {}, skinConfig = null) {
+      const menuStage = document.getElementById('menu-3d-stage');
+      if (!menuStage || !this.scene) return;
+
+      this.isMenuShowcase = true;
+      this.isStationHubShowcase = true;
+      this._lastHubDistricts = hubDistricts || {};
+      this.hubFocusOffset = { x: 0, z: 0 };
+      this.hubDistrictGroups = {};
+      this.mountTo(menuStage);
+
+      const hubLoopPath = [
+        { r: 1, c: 1, type: 'CURVE',    initRot: 90,  solRot: 90,  enterDir: 'S', exitDir: 'E' },
+        { r: 1, c: 2, type: 'STRAIGHT', initRot: 90,  solRot: 90,  enterDir: 'W', exitDir: 'E' },
+        { r: 1, c: 3, type: 'STRAIGHT', initRot: 90,  solRot: 90,  enterDir: 'W', exitDir: 'E' },
+        { r: 1, c: 4, type: 'CURVE',    initRot: 180, solRot: 180, enterDir: 'W', exitDir: 'S' },
+        { r: 2, c: 4, type: 'STRAIGHT', initRot: 0,   solRot: 0,   enterDir: 'N', exitDir: 'S' },
+        { r: 3, c: 4, type: 'STRAIGHT', initRot: 0,   solRot: 0,   enterDir: 'N', exitDir: 'S' },
+        { r: 4, c: 4, type: 'CURVE',    initRot: 270, solRot: 270, enterDir: 'N', exitDir: 'W' },
+        { r: 4, c: 3, type: 'STRAIGHT', initRot: 90,  solRot: 90,  enterDir: 'E', exitDir: 'W' },
+        { r: 4, c: 2, type: 'STRAIGHT', initRot: 90,  solRot: 90,  enterDir: 'E', exitDir: 'W' },
+        { r: 4, c: 1, type: 'CURVE',    initRot: 0,   solRot: 0,   enterDir: 'E', exitDir: 'N' },
+        { r: 3, c: 1, type: 'STRAIGHT', initRot: 0,   solRot: 0,   enterDir: 'S', exitDir: 'N' },
+        { r: 2, c: 1, type: 'STRAIGHT', initRot: 0,   solRot: 0,   enterDir: 'S', exitDir: 'N' }
+      ];
+
+      const hubLevel = {
+        id: 0,
+        stationId: 11,
+        rows: 6,
+        cols: 6,
+        carriagesCount: 2,
+        trainSpeed: 1.55,
+        hasCrossTraffic: false,
+        solutionPath: hubLoopPath
+      };
+
+      const hubGrid = Array.from({ length: 6 }, (_, r) =>
+        Array.from({ length: 6 }, (_, c) => ({
+          r, c,
+          type: 'FIXED_STRAIGHT',
+          rot: 90,
+          visualRot: 90,
+          solRot: 90,
+          rotatable: false,
+          hasSpark: false,
+          isHubPlazaTile: true
+        }))
+      );
+      hubLoopPath.forEach(sp => {
+        hubGrid[sp.r][sp.c] = {
+          r: sp.r, c: sp.c,
+          type: sp.type,
+          rot: sp.solRot,
+          visualRot: sp.solRot,
+          solRot: sp.solRot,
+          rotatable: false,
+          hasSpark: false
+        };
+      });
+
+      this.menuDemoSteps = hubLoopPath.map(s => ({
+        r: s.r, c: s.c, type: s.type, enterDir: s.enterDir, exitDir: s.exitDir
+      }));
+
+      this.buildLevelScene(hubLevel, hubGrid, skinConfig || this.currentSkinConfig, true);
+      // Clear non-loop rail meshes on decorative plaza tiles so only the 12-tile oval track has rails!
+      const loopSet = new Set(hubLoopPath.map(s => `${s.r},${s.c}`));
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 6; c++) {
+          if (!loopSet.has(`${r},${c}`) && this.tileEntries[r] && this.tileEntries[r][c]) {
+            this.clearGroup(this.tileEntries[r][c].trackGroup);
+            this.tileEntries[r][c].railMeshes = [];
+          }
+        }
+      }
+
+      this.populateStationHubLandmarks3D(hubDistricts);
+      this.zoomFactor = 0.88;
+      this.orbitElevation = 0.62;
+      this.updateCameraFramingForGrid(true);
+      this.updateConduitHighlights(loopSet, true);
+      this.runMenuDemoLoop();
+    }
+
+    populateStationHubLandmarks3D(hubDistricts = {}) {
+      if (!this.assetSystem || !this.boardGroup) return;
+      const DISTRICTS_3D = [
+        { id: 'concourse', model: 'station_terminal',    secModel: 'street_lamp_01_lod2', wx: 0.0,   wz: -2.02, baseSize: 1.48, rotY: 0 },
+        { id: 'clockwork', model: 'prop_clockwork_gear', secModel: 'prop_bell',           wx: -2.02, wz: -2.02, baseSize: 1.05, rotY: 0.35, anim: 'gear' },
+        { id: 'cargo',     model: 'prop_harbor_crane',   secModel: 'prop_anchor',         wx: 2.02,  wz: -2.02, baseSize: 1.26, rotY: -0.45 },
+        { id: 'fountain',  model: 'prop_fountain',       secModel: 'street_lamp_01_lod2', wx: 0.0,   wz: 0.0,   baseSize: 1.32, rotY: 0,    anim: 'fountain_jet', animChild: 'FountainJet' },
+        { id: 'radar',     model: 'prop_neon_tower',     secModel: 'prop_windmill',       wx: -2.02, wz: 2.02,  baseSize: 1.24, rotY: 0.40 },
+        { id: 'reactor',   model: 'prop_crystal_cluster',secModel: 'tunnel_arch',         wx: 2.02,  wz: 2.02,  baseSize: 1.12, rotY: -0.35 }
+      ];
+
+      if (Array.isArray(this.animatedProps)) {
+        this.animatedProps = this.animatedProps.filter(p => !p || !p._isHubProp);
+      }
+      Object.values(this.hubDistrictGroups || {}).forEach(g => {
+        if (g && g.parent) {
+          this.disposeObjectTree(g);
+          g.parent.remove(g);
+        }
+      });
+      this.hubDistrictGroups = {};
+
+      DISTRICTS_3D.forEach((spec) => {
+        const lv = Math.max(0, Math.min(5, Number((hubDistricts && hubDistricts[spec.id]) || 0)));
+        const dGroup = new THREE.Group();
+        dGroup.position.set(spec.wx, 0.08, spec.wz);
+
+        const scaleMult = (lv === 0) ? 0.56 : (0.84 + lv * 0.075);
+        const mainGlb = this.assetSystem.cloneStaticModel(spec.model, lv === 0, spec.baseSize * scaleMult, true);
+        if (mainGlb) {
+          mainGlb.rotation.y = spec.rotY;
+          if (lv === 0) {
+            mainGlb.traverse(node => {
+              if (node.isMesh && node.material && node.material.color) {
+                node.material.color.setHex(0x64748B).convertSRGBToLinear();
+                node.material.roughness = 0.88;
+              }
+            });
+          }
+          dGroup.add(mainGlb);
+          if (lv >= 1 && spec.anim) {
+            const animNode = spec.animChild ? (mainGlb.getObjectByName(spec.animChild) || mainGlb) : mainGlb;
+            this.animatedProps.push({ type: spec.anim, mesh: animNode, phase: spec.wx, _isHubProp: true });
+          }
+        }
+
+        if (lv >= 2 && spec.secModel && this.assetSystem.models[spec.secModel]) {
+          const secGlb = this.assetSystem.cloneStaticModel(spec.secModel, false, 0.58 + lv * 0.05, true);
+          if (secGlb) {
+            secGlb.position.set(spec.wx >= 0 ? -0.46 : 0.46, 0, 0.34);
+            dGroup.add(secGlb);
+          }
+        }
+
+        if (lv >= 4 && this.assetSystem.models.energy_crystal_coin) {
+          const crownStar = this.assetSystem.cloneStaticModel('energy_crystal_coin', false, 0.38, true);
+          if (crownStar) {
+            crownStar.traverse(node => {
+              if (node.isMesh && this.sharedMaterials && this.sharedMaterials.goldenStar) {
+                node.material = this.sharedMaterials.goldenStar;
+              }
+            });
+            crownStar.position.set(0, spec.baseSize * scaleMult + 0.22, 0);
+            dGroup.add(crownStar);
+            this.animatedProps.push({ type: 'gear', mesh: crownStar, phase: 0, _isHubProp: true });
+          }
+        }
+
+        if (!(this.renderer && this.renderer.isHeadlessStub)) {
+          try {
+            const badgeTxt = lv > 0 ? `★${lv}` : '🔒';
+            const bgCol = lv >= 5 ? '#D97706' : (lv > 0 ? '#0284C7' : '#334155');
+            const tex = this.getOrCreateBadgeTexture(badgeTxt, bgCol, '#FEF08A');
+            if (tex && typeof THREE.SpriteMaterial !== 'undefined') {
+              const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+              sp.position.set(0, (spec.baseSize * scaleMult) + 0.42, 0);
+              sp.scale.set(0.42, 0.42, 1);
+              sp.renderOrder = 30;
+              dGroup.add(sp);
+            }
+          } catch (_) {}
+        }
+
+        this.boardGroup.add(dGroup);
+        this.hubDistrictGroups[spec.id] = dGroup;
+      });
+
+      // Spawn celebratory 3D passengers in the Grand Central Concourse & Fountain Plaza using properly scaled Skeletal Rigging!
+      this.uncacheRiggedActors();
+      this.clearGroup(this.charactersGroup);
+      this.riggedActors = [];
+      const humanSlots = [
+        { key: 'ReadyPlayerMe', x: -0.48, z: -1.52, yaw: 0.15 },
+        { key: 'HVGirl',        x: 0.48,  z: -1.52, yaw: -0.20 },
+        { key: 'Michelle',      x: -0.58, z: 0.48,  yaw: 0.65 },
+        { key: 'Soldier',       x: 0.58,  z: 0.48,  yaw: -0.65 }
+      ];
+      humanSlots.forEach((hs) => {
+        const actor = this.spawnRiggedHuman3D(hs.key, 'passenger', 0.48);
+        if (!actor || !actor.root) return;
+        actor.root.position.set(hs.x, 0.09, hs.z);
+        actor.root.rotation.y = hs.yaw;
+        actor.baseYaw = hs.yaw;
+        actor.baseY = 0.09;
+        actor.celebratingArrival = true;
+        this.charactersGroup.add(actor.root);
+      });
+      this.requestShadowUpdate(3);
+    }
+
+    focusHubDistrict3D(districtId, triggerBurst = false) {
+      if (!this.isStationHubShowcase) return;
+      const g = this.hubDistrictGroups && this.hubDistrictGroups[districtId];
+      if (!g) {
+        this.hubFocusOffset = { x: 0, z: 0 };
+        return;
+      }
+      this.hubFocusOffset = { x: g.position.x * 0.42, z: g.position.z * 0.35 };
+      if (triggerBurst) {
+        this.spawn3DSparkBurst(g.position.x, 0.72, g.position.z, 0xFACC15, 22, false);
+        this.spawn3DSparkBurst(g.position.x, 0.95, g.position.z, 0x10B981, 14, false);
+        this.requestShadowUpdate(3);
+      }
+    }
+
+    exitStationHub3D(skinConfig = null) {
+      if (!this.isStationHubShowcase) return;
+      this.isStationHubShowcase = false;
+      this.hubFocusOffset = null;
+      this.hubDistrictGroups = {};
+      this.startMenuShowcase(skinConfig || this.currentSkinConfig);
+    }
+
     bindPbrNormalMapsToSharedMaterials(biome = null) {
       if (!this.assetSystem || !this.assetSystem.pbrTextures || !this.sharedMaterials) return;
       const pbrTextures = this.assetSystem.pbrTextures;
@@ -4116,26 +4649,42 @@
       const fixTexKey = b.tileFixedTex || 'rock_diffuse';
       const fixColHex = typeof b.tileFixedColor === 'number' ? b.tileFixedColor : 0xCBD5E1;
 
+      this._tiledTex2x2Cache = this._tiledTex2x2Cache || new Map();
+      const getTiled2x2 = (tex) => {
+        if (!tex) return null;
+        if (this._tiledTex2x2Cache.has(tex)) return this._tiledTex2x2Cache.get(tex);
+        const cloned = tex.clone();
+        cloned.wrapS = THREE.RepeatWrapping;
+        cloned.wrapT = THREE.RepeatWrapping;
+        cloned.repeat.set(2, 2);
+        cloned.needsUpdate = true;
+        this._tiledTex2x2Cache.set(tex, cloned);
+        return cloned;
+      };
+      const brickNormalOrBump = pbrTextures.brick_normal || pbrTextures.brick_bump;
+
       if (this.sharedMaterials.tileGrass) {
         const priTex = pbrTextures[priTexKey] || pbrTextures.grass_diffuse || pbrTextures.rock_diffuse;
         if (priTex) {
-          priTex.repeat.set(2, 2);
-          this.sharedMaterials.tileGrass.map = priTex;
+          this.sharedMaterials.tileGrass.map = getTiled2x2(priTex);
         }
         const priRoughMap = (priTexKey === 'metal_diffuse')
           ? pbrTextures.metal_roughness
-          : (priTexKey === 'brick_diffuse' ? pbrTextures.brick_roughness : pbrTextures.rock_roughness);
+          : (priTexKey === 'brick_diffuse'
+              ? pbrTextures.brick_roughness
+              : (priTexKey === 'hardwood_diffuse' ? pbrTextures.hardwood_roughness : pbrTextures.rock_roughness));
         if (priRoughMap) {
-          priRoughMap.repeat.set(2, 2);
-          this.sharedMaterials.tileGrass.roughnessMap = priRoughMap;
+          this.sharedMaterials.tileGrass.roughnessMap = getTiled2x2(priRoughMap);
         }
         this.sharedMaterials.tileGrass.color.setHex(priColHex).convertSRGBToLinear();
         this.sharedMaterials.tileGrass.roughness = typeof b.tilePrimaryRough === 'number' ? b.tilePrimaryRough : 0.82;
         this.sharedMaterials.tileGrass.metalness = typeof b.tilePrimaryMetal === 'number' ? b.tilePrimaryMetal : 0.04;
-        const priNor = pbrTextures[priNorKey] || pbrTextures.rock_normal || pbrTextures.grass_normal;
+        const priNor = pbrTextures[priNorKey] ||
+          (priTexKey === 'hardwood_diffuse' ? pbrTextures.hardwood_bump : null) ||
+          (priTexKey === 'brick_diffuse' ? brickNormalOrBump : null) ||
+          pbrTextures.rock_normal || pbrTextures.grass_normal;
         if (priNor) {
-          priNor.repeat.set(2, 2);
-          this.sharedMaterials.tileGrass.normalMap = priNor;
+          this.sharedMaterials.tileGrass.normalMap = getTiled2x2(priNor);
           this.sharedMaterials.tileGrass.normalScale = new THREE.Vector2(0.55, 0.55);
         }
         this.sharedMaterials.tileGrass.needsUpdate = true;
@@ -4143,25 +4692,26 @@
       if (this.sharedMaterials.tileStone) {
         const fixTex = pbrTextures[fixTexKey] || pbrTextures.rock_diffuse;
         if (fixTex) {
-          fixTex.repeat.set(2, 2);
-          this.sharedMaterials.tileStone.map = fixTex;
+          this.sharedMaterials.tileStone.map = getTiled2x2(fixTex);
         }
         const fixRoughMap = (fixTexKey === 'metal_diffuse')
           ? pbrTextures.metal_roughness
-          : (fixTexKey === 'brick_diffuse' ? pbrTextures.brick_roughness : pbrTextures.rock_roughness);
+          : (fixTexKey === 'brick_diffuse'
+              ? pbrTextures.brick_roughness
+              : (fixTexKey === 'hardwood_diffuse' ? pbrTextures.hardwood_roughness : pbrTextures.rock_roughness));
         if (fixRoughMap) {
-          fixRoughMap.repeat.set(2, 2);
-          this.sharedMaterials.tileStone.roughnessMap = fixRoughMap;
+          this.sharedMaterials.tileStone.roughnessMap = getTiled2x2(fixRoughMap);
         }
         this.sharedMaterials.tileStone.color.setHex(fixColHex).convertSRGBToLinear();
         this.sharedMaterials.tileStone.roughness = typeof b.tilePrimaryRough === 'number' ? Math.max(0.35, b.tilePrimaryRough - 0.08) : 0.72;
         this.sharedMaterials.tileStone.metalness = typeof b.tilePrimaryMetal === 'number' ? Math.min(0.45, b.tilePrimaryMetal + 0.06) : 0.08;
-        const fixNor = (fixTexKey === 'brick_diffuse' && pbrTextures.brick_normal)
-          ? pbrTextures.brick_normal
-          : ((fixTexKey === 'metal_diffuse' && pbrTextures.metal_normal) ? pbrTextures.metal_normal : pbrTextures.rock_normal);
+        const fixNor = (fixTexKey === 'brick_diffuse' && brickNormalOrBump)
+          ? brickNormalOrBump
+          : ((fixTexKey === 'hardwood_diffuse' && pbrTextures.hardwood_bump)
+              ? pbrTextures.hardwood_bump
+              : ((fixTexKey === 'metal_diffuse' && pbrTextures.metal_normal) ? pbrTextures.metal_normal : pbrTextures.rock_normal));
         if (fixNor) {
-          fixNor.repeat.set(2, 2);
-          this.sharedMaterials.tileStone.normalMap = fixNor;
+          this.sharedMaterials.tileStone.normalMap = getTiled2x2(fixNor);
           this.sharedMaterials.tileStone.normalScale = new THREE.Vector2(0.55, 0.55);
         }
         this.sharedMaterials.tileStone.needsUpdate = true;
@@ -4194,8 +4744,8 @@
       }
       if (this.sharedMaterials.trackStonePier) {
         if (pbrTextures.brick_diffuse) this.sharedMaterials.trackStonePier.map = pbrTextures.brick_diffuse;
-        if (pbrTextures.brick_normal) {
-          this.sharedMaterials.trackStonePier.normalMap = pbrTextures.brick_normal;
+        if (brickNormalOrBump) {
+          this.sharedMaterials.trackStonePier.normalMap = brickNormalOrBump;
           this.sharedMaterials.trackStonePier.normalScale = new THREE.Vector2(0.55, 0.55);
         }
         if (pbrTextures.brick_roughness) this.sharedMaterials.trackStonePier.roughnessMap = pbrTextures.brick_roughness;
@@ -4396,11 +4946,8 @@
         const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
         if (dt > 550 || dist > 18) return;
 
-        let rect = this._cachedCanvasRect;
-        if (!rect || rect.width <= 0 || rect.height <= 0) {
-          rect = dom.getBoundingClientRect();
-          this._cachedCanvasRect = rect;
-        }
+        const rect = dom.getBoundingClientRect();
+        this._cachedCanvasRect = rect;
         if (rect.width <= 0 || rect.height <= 0) return;
 
         this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -4480,7 +5027,7 @@
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.applyDynamicResolution();
-      if (this.currentLevel && !this.isMenuShowcase && this.cameraMode !== 'CHASE_3D') {
+      if (this.currentLevel && !this.isMenuShowcase && this.cameraMode !== 'CHASE_3D' && this.cameraMode !== 'CAB_1ST') {
         this.updateCameraFramingForGrid(true);
       }
     }
@@ -4489,18 +5036,24 @@
       this.panOffsetX = 0;
       this.panOffsetZ = 0;
       this.zoomFactor = 1.00;
+      if (this.camera) this.camera.up.set(0, 1, 0);
       if (this.cameraMode === 'ISO_25D') {
         this.cameraMode = 'TOP_TACTICAL';
+      } else if (this.cameraMode === 'TOP_TACTICAL') {
+        this.cameraMode = 'CAB_1ST';
       } else {
         this.cameraMode = 'ISO_25D';
         this.orbitAzimuth = 0.22;
         this.orbitElevation = 0.72;
       }
-      this.updateCameraFramingForGrid();
+      if (this.cameraMode !== 'CAB_1ST') {
+        this.updateCameraFramingForGrid();
+      }
       return this.cameraMode;
     }
 
     toggleChaseCamera(forceState = null) {
+      if (this.camera) this.camera.up.set(0, 1, 0);
       if (forceState === true) {
         this.cameraMode = 'CHASE_3D';
       } else if (forceState === false) {
@@ -4517,6 +5070,99 @@
         this.updateCameraFramingForGrid();
       }
       return this.cameraMode === 'CHASE_3D';
+    }
+
+    toggleCabCamera(forceState = null) {
+      if (forceState === true) {
+        this.cameraMode = 'CAB_1ST';
+      } else if (forceState === false) {
+        if (this.cameraMode === 'CAB_1ST') this.cameraMode = 'ISO_25D';
+      } else {
+        this.cameraMode = (this.cameraMode === 'CAB_1ST') ? 'ISO_25D' : 'CAB_1ST';
+      }
+      if (this.cameraMode !== 'CAB_1ST') {
+        if (this.camera) this.camera.up.set(0, 1, 0);
+        this.panOffsetX = 0;
+        this.panOffsetZ = 0;
+        this.zoomFactor = 1.00;
+        this.orbitAzimuth = 0.22;
+        this.orbitElevation = 0.72;
+        this.updateCameraFramingForGrid();
+      }
+      return this.cameraMode === 'CAB_1ST';
+    }
+
+    getLiveCabTelemetry() {
+      const active = Boolean(!this.isMenuShowcase && this.cameraMode === 'CAB_1ST');
+      if (!active) {
+        this._smoothedCabKmh = 0;
+        return { active: false, kmh: 0, isRunning: false };
+      }
+      const rs = this.runState;
+      const skinId = (this.currentSkinConfig && this.currentSkinConfig.id) || 'crimson';
+      // Realistic 1x grid-network cruise speed per locomotive class (scales up smoothly at 2x / 3x)
+      const baseCruise1x =
+        skinId === 'gold_vip'          ? 188 :
+        skinId === 'maglev_600'        ? 178 :
+        skinId === 'bullet_shinkansen' ? 152 :
+        skinId === 'haramain_express'  ? 144 :
+        skinId === 'tgv_france'        ? 136 :
+        skinId === 'spring'            ? 118 :
+        skinId === 'crimson'           ? 108 :
+        skinId === 'orient_express'    ?  96 : 82;
+      if (!rs) {
+        this._smoothedCabKmh = 0;
+        return { active: true, kmh: 0, maxCruise: baseCruise1x, isRunning: false, isBraking: false };
+      }
+
+      const useSecLoco = Boolean(rs.primaryDone && this.secondaryLocomotiveMesh && this.secondaryLocomotiveMesh.visible);
+      const activeCurve = useSecLoco ? rs.secCurve : rs.curve;
+      const activeTotal = useSecLoco ? rs.secTotalLength : rs.totalLength;
+      const activeDist = useSecLoco ? rs.secArcDist : rs.arcDist;
+      const activeTail = useSecLoco ? (rs.secTailMargin || 0) : (rs.tailMargin || 0);
+      const activeStepsLen = useSecLoco ? (rs.secondarySteps ? rs.secondarySteps.length : 2) : (rs.steps ? rs.steps.length : 2);
+
+      const rawSpeedMult = Math.max(1.0, Number(this.liveSpeedMult || this.preferredSpeedMult || 1.0));
+      const speedTierScale = 1.0 + (rawSpeedMult - 1.0) * 0.56; // 1.00 at [1], 1.48 at [2], 1.98 at [3]
+
+      // 1) Smooth departure acceleration ramp over the first 2.2m out of the tunnel
+      const distFromStart = Math.max(0, activeDist - activeTail);
+      const accelRamp = Math.min(1.0, distFromStart / 2.2);
+      const accelFactor = 0.24 + 0.76 * (1 - Math.pow(1 - accelRamp, 2));
+
+      // 2) Smooth terminal approach braking over the final 1.8m into the station
+      const distToEnd = Math.max(0, activeTotal - activeDist);
+      const arrivalFactor = distToEnd < 1.8 ? Math.max(0.08, distToEnd / 1.8) : 1.0;
+
+      // 3) Live spline curvature sensing (eases down ~26% through tight 90-deg turns, accelerates on straights)
+      let curveFactor = 1.0;
+      if (activeCurve && activeTotal > 1.2) {
+        const d0 = Math.max(0, Math.min(activeTotal - 0.55, activeDist));
+        const d1 = Math.min(activeTotal - 0.02, d0 + 0.26);
+        const d2 = Math.min(activeTotal - 0.01, d0 + 0.54);
+        if (d2 > d1 + 0.08 && d1 > d0 + 0.08) {
+          const p0 = this.sampleSplineArcLength(activeCurve, activeStepsLen, d0 / activeTotal);
+          const p1 = this.sampleSplineArcLength(activeCurve, activeStepsLen, d1 / activeTotal);
+          const p2 = this.sampleSplineArcLength(activeCurve, activeStepsLen, d2 / activeTotal);
+          const v1x = p1.x - p0.x, v1z = p1.z - p0.z;
+          const v2x = p2.x - p1.x, v2z = p2.z - p1.z;
+          const l1 = Math.hypot(v1x, v1z) || 1e-4;
+          const l2 = Math.hypot(v2x, v2z) || 1e-4;
+          const dot = Math.max(-1, Math.min(1, (v1x * v2x + v1z * v2z) / (l1 * l2)));
+          // dot = 1 on straights -> 1.00; dot ~ 0.7..0.85 on tight curves -> ~0.74
+          const turnSeverity = Math.min(1, Math.max(0, (1 - dot) * 4.2));
+          curveFactor = 1.0 - 0.27 * turnSeverity;
+        }
+      }
+
+      const yieldFactor = useSecLoco ? Math.max(0, Math.min(1, rs.secSpeedFactor !== undefined ? rs.secSpeedFactor : 1)) : 1.0;
+      const brakeFactor = this.isBraking ? 0.45 : 1.0;
+      const targetKmh = baseCruise1x * speedTierScale * accelFactor * arrivalFactor * curveFactor * yieldFactor * brakeFactor;
+      const prevSmooth = Number(this._smoothedCabKmh) || targetKmh;
+      const nextSmooth = prevSmooth + (targetKmh - prevSmooth) * 0.34;
+      this._smoothedCabKmh = nextSmooth;
+      const kmh = Math.max(0, Math.min(420, Math.round(nextSmooth)));
+      return { active: true, kmh, maxCruise: Math.round(baseCruise1x * speedTierScale), isRunning: true, isBraking: Boolean(this.isBraking) };
     }
 
     solveBoardFramingDistance(dirX, dirY, dirZ, lookY, lookZ, hx, hz, yMin, yMax, tanHalfX, tanHalfY, targetWFrac, maxHFrac) {
@@ -4604,12 +5250,15 @@
         const elev = this.orbitElevation || 0.54;
         const y = Math.sin(elev) * radius;
         const horiz = Math.cos(elev) * radius;
+        const fx = (this.isStationHubShowcase && this.hubFocusOffset) ? this.hubFocusOffset.x : 0;
+        const fz = (this.isStationHubShowcase && this.hubFocusOffset) ? this.hubFocusOffset.z : 0;
+        const hubVerticalBiasZ = this.isStationHubShowcase ? 2.15 : 0.04;
         this.camTargetPos.set(
-          Math.sin(this.orbitAzimuth) * horiz,
+          fx + Math.sin(this.orbitAzimuth) * horiz,
           y,
-          Math.cos(this.orbitAzimuth) * horiz
+          fz + hubVerticalBiasZ + Math.cos(this.orbitAzimuth) * horiz
         );
-        this.camTargetLook.set(0, 0.10, 0.04);
+        this.camTargetLook.set(fx, 0.10, fz + hubVerticalBiasZ);
         if (this.renderer) this.renderer.toneMappingExposure = 1.12;
       } else if (this.cameraMode === 'TOP_TACTICAL') {
         const stretchZ = this.boardStretchZ || 1.0;
@@ -4706,6 +5355,8 @@
 
       if (!isShowcase) {
         this.isMenuShowcase = false;
+        this.isStationHubShowcase = false;
+        this.hubFocusOffset = null;
         this.zoomFactor = 1.00;
         this.panOffsetX = 0;
         this.panOffsetZ = 0;
@@ -4732,6 +5383,11 @@
       this.gridRows = level.rows;
       this.gridCols = level.cols;
       this.runState = null;
+      this._smoothedCabKmh = 0;
+      if (this.cameraMode === 'CAB_1ST') {
+        this.cameraMode = 'ISO_25D';
+        if (this.camera) this.camera.up.set(0, 1, 0);
+      }
       this.isBraking = false;
       this.isTurbo = false;
       this.hasCrossTraffic = false;
@@ -4940,7 +5596,14 @@
       }
     }
 
-    extractFirstGeometryAndMaterial(key) {
+    extractFirstGeometryAndMaterial(key, cloneMat = true) {
+      if (!cloneMat) {
+        if (!this.assetSystem || !this.assetSystem.models[key]) return null;
+        const gltf = this.assetSystem.models[key];
+        if (!gltf._cachedSubmeshes) this.extractAllSubmeshes(key);
+        const first = gltf._cachedSubmeshes && gltf._cachedSubmeshes[0];
+        return first ? { geometry: first.geometry, material: first.baseMaterial, name: first.name } : null;
+      }
       const all = this.extractAllSubmeshes(key);
       return (all && all.length > 0) ? all[0] : null;
     }
@@ -5035,7 +5698,7 @@
       }
 
       // 3. Photorealistic Cut-Stone Railway Embankment Seawall & Sloped Shoreline (board_table.glb)
-      const tableGlb = this.assetSystem.cloneStaticModel('board_table', true);
+      const tableGlb = this.assetSystem.cloneStaticModel('board_table', false);
       if (tableGlb) {
         tableGlb.scale.set(spanX, 1.0, spanZ);
         tableGlb.position.y = -0.02;
@@ -5065,8 +5728,9 @@
               node.material.envMapIntensity = 0.95;
             } else if (!isOuterRim) {
               if (pbr.brick_diffuse) node.material.map = pbr.brick_diffuse;
-              if (pbr.brick_normal) {
-                node.material.normalMap = pbr.brick_normal;
+              const bNorm = pbr.brick_normal || pbr.brick_bump;
+              if (bNorm) {
+                node.material.normalMap = bNorm;
                 node.material.normalScale = new THREE.Vector2(0.60, 0.60);
               }
               if (pbr.brick_roughness) node.material.roughnessMap = pbr.brick_roughness;
@@ -5475,7 +6139,7 @@
     // ========================================================================
     buildInstancedBoardTiles3D(boardGrid, rows, cols) {
       if (!this.assetSystem) return;
-      const gm = this.extractFirstGeometryAndMaterial('board_tile');
+      const gm = this.extractFirstGeometryAndMaterial('board_tile', false);
       if (!gm) return;
 
       // Soften dark bevel AO vertex colors once so adjacent grass tiles blend smoothly without dark grid cracks
@@ -5669,14 +6333,14 @@
       }
 
       // Helper for Floating 1:1 Dual-Train Route Badges ([1] Cyan <-> [1] Cyan, [2] Amber <-> [2] Amber) & Paired Portals
-      const attachFloatingRouteBadge = (label, bgHex, borderHex) => {
+      const attachFloatingRouteBadge = (label, bgHex, borderHex, offsetX = 0, offsetY = 0.88, offsetZ = 0) => {
         if (this.renderer && this.renderer.isHeadlessStub) return;
         try {
           const tex = this.getOrCreateBadgeTexture(label, bgHex, borderHex);
           if (tex && typeof THREE.SpriteMaterial !== 'undefined') {
             const spMat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
             const sp = new THREE.Sprite(spMat);
-            sp.position.set(0, 0.88, 0);
+            sp.position.set(offsetX, offsetY, offsetZ);
             sp.scale.set(0.38, 0.38, 1);
             sp.renderOrder = 25;
             trackGroup.add(sp);
@@ -5752,6 +6416,85 @@
         this.addObstacleModel3D(trackGroup, cell.kind, cell.r, cell.c, biome);
       }
 
+      // V13.0 Tactical Mechanics: Signal Gate Arch, Signal Sensor Crystal & Clockwork Linked Gear (100% real .glb models, off-rail gauge!)
+      const signalGateBeacons = [];
+      let signalGateSprite = null;
+      const hasMultiBadgeOnCell = Boolean((cell.signalGateColor || cell.signalTriggerColor) && cell.gearLinkId);
+      if (cell.signalGateColor && this.assetSystem) {
+        const lockedMat = (this.sharedMaterials && this.sharedMaterials.amberStationPortal) || null;
+        const isCurvedGate = (cell.type === 'CURVE' || cell.type === 'Y_SWITCH' || cell.type === 'SWITCH');
+        if (isCurvedGate) {
+          // Flanking twin crystal signal pylons on curved tiles — 100% clear of the 90° curved rail!
+          const pylonOffsets = [[-0.35, -0.35], [0.35, -0.35]];
+          pylonOffsets.forEach(([px, pz]) => {
+            const pylon = this.assetSystem.cloneStaticModel('prop_crystal_cluster', false, 0.30, true);
+            if (pylon) {
+              pylon.position.set(px, 0.02, pz);
+              if (lockedMat) {
+                pylon.traverse(node => {
+                  if (node.isMesh) {
+                    node.material = lockedMat;
+                    signalGateBeacons.push(node);
+                  }
+                });
+              }
+              trackGroup.add(pylon);
+            }
+          });
+        } else {
+          const sigGateGlb = this.assetSystem.cloneStaticModel('tunnel_arch', false);
+          if (sigGateGlb) {
+            sigGateGlb.scale.setScalar(0.90);
+            if (lockedMat) {
+              sigGateGlb.traverse(node => {
+                if (node.isMesh) {
+                  const mName = ((node.material && node.material.name) || node.name || '').toLowerCase();
+                  if (mName.includes('portalsignal') || mName.includes('signal') || mName.includes('beacon')) {
+                    node.material = lockedMat;
+                    signalGateBeacons.push(node);
+                  }
+                }
+              });
+            }
+            trackGroup.add(sigGateGlb);
+          }
+        }
+        const gateHex = (cell.signalGateColor === 'violet') ? '#7C3AED' : '#0284C7';
+        if (!(this.renderer && this.renderer.isHeadlessStub)) {
+          try {
+            const tex = this.getOrCreateBadgeTexture('🔒', '#B45309', gateHex);
+            if (tex && typeof THREE.SpriteMaterial !== 'undefined') {
+              signalGateSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+              signalGateSprite.position.set(hasMultiBadgeOnCell ? 0.22 : 0, hasMultiBadgeOnCell ? 0.94 : 0.86, hasMultiBadgeOnCell ? 0.22 : 0);
+              signalGateSprite.scale.set(0.36, 0.36, 1);
+              signalGateSprite.renderOrder = 26;
+              trackGroup.add(signalGateSprite);
+            }
+          } catch (_) {}
+        }
+      }
+
+      if (cell.signalTriggerColor && this.assetSystem) {
+        const sensorGlb = this.assetSystem.cloneStaticModel('prop_crystal_cluster', false, 0.24, true);
+        if (sensorGlb) {
+          sensorGlb.position.set(0.34, 0.02, 0.34);
+          group.add(sensorGlb);
+        }
+        const trigBg = (cell.signalTriggerColor === 'violet') ? '#7C3AED' : '#0891B2';
+        attachFloatingRouteBadge('⚡', trigBg, '#E0F2FE', hasMultiBadgeOnCell ? 0.22 : 0, hasMultiBadgeOnCell ? 0.94 : 0.88, hasMultiBadgeOnCell ? 0.22 : 0);
+      }
+
+      if (cell.gearLinkId && this.assetSystem) {
+        const gearGlb = this.assetSystem.cloneStaticModel('prop_clockwork_gear', false, 0.28, true);
+        if (gearGlb) {
+          gearGlb.position.set(-0.34, 0.02, -0.34);
+          group.add(gearGlb);
+          this.animatedProps.push({ type: 'gear', mesh: gearGlb, phase: cell.r + cell.c });
+        }
+        const gNum = String(cell.gearLinkId).replace('G', '') || '1';
+        attachFloatingRouteBadge(`⚙${gNum}`, '#B45309', '#FEF08A', hasMultiBadgeOnCell ? -0.22 : 0, hasMultiBadgeOnCell ? 0.76 : 0.88, hasMultiBadgeOnCell ? -0.22 : 0);
+      }
+
       // STRICT RULE: The ONLY objects allowed above the railway tracks are the 3 Golden Stars (sparkMesh)!
       let sparkMesh = null;
       if (cell.hasSpark && this.assetSystem) {
@@ -5781,6 +6524,9 @@
         sparkBaseScale: sparkMesh ? sparkMesh.scale.clone() : null,
         sparkOnActivePath: false,
         startBeaconMeshes,
+        signalGateBeacons,
+        signalGateSprite,
+        signalGateColor: cell.signalGateColor || null,
         baseGateMat,
         cellType: cell.type,
         endBeaconMesh,
@@ -5812,6 +6558,9 @@
         } else if (stationId === 6) {
           modelKey = this.assetSystem.models.tree_small_02_lod2 ? 'tree_small_02_lod2' : 'pine_tree_highpoly';
           tintHex = 0xE8883C;
+        } else if (stationId === 11) {
+          modelKey = this.assetSystem.models.tree_small_02_lod2 ? 'tree_small_02_lod2' : 'pine_tree_highpoly';
+          tintHex = 0xF472B6;
         } else {
           modelKey = ((r + c) % 2 === 0 || !this.assetSystem.models.tree_small_02_lod2)
             ? 'pine_tree_highpoly'
@@ -5827,6 +6576,10 @@
         else if (stationId === 7) tintHex = 0x64748B;
         else if (stationId === 8) tintHex = 0x6D5A88;
         else if (stationId === 9) tintHex = 0x3A3436;
+        else if (stationId === 12) tintHex = 0x3898A8;
+        else if (stationId === 13) tintHex = 0xD49B58;
+        else if (stationId === 14) tintHex = 0x475569;
+        else if (stationId === 15) tintHex = 0x8B5CF6;
         else tintHex = 0x94A3B8;
         rotY = (r * 1.7 + c * 2.3);
       } else if (k === 'windmill') {
@@ -5866,8 +6619,11 @@
         modelKey = 'prop_clockwork_gear';
         targetMaxDim = 0.84;
         animType = 'gear';
-        if (stationId === 5 || stationId === 10) {
+        if (stationId === 5 || stationId === 10 || stationId === 14) {
           tintHex = 0x22D3EE;
+          selectiveTintMat = ['amberglow'];
+        } else if (stationId === 15) {
+          tintHex = 0xFBBF24;
           selectiveTintMat = ['amberglow'];
         }
       } else if (k === 'bell') {
@@ -5880,7 +6636,7 @@
         targetMaxDim = 0.86;
         animChildName = 'PendulumArm';
         animType = 'pendulum_arm';
-        if (stationId === 5) {
+        if (stationId === 5 || stationId === 14) {
           tintHex = 0x22D3EE;
           selectiveTintMat = ['amberglow'];
         }
@@ -5896,8 +6652,11 @@
       } else if (k === 'lava') {
         modelKey = 'prop_lava_vent';
         targetMaxDim = 0.84;
-        if (stationId === 10) {
+        if (stationId === 10 || stationId === 14) {
           tintHex = 0x38BDF8;
+          selectiveTintMat = ['lavamagma'];
+        } else if (stationId === 15) {
+          tintHex = 0xFBBF24;
           selectiveTintMat = ['lavamagma'];
         }
       }
@@ -6209,7 +6968,7 @@
 
       const loco = new THREE.Group();
       loco.rotation.order = 'YXZ';
-      const locoGlb = this.assetSystem ? this.assetSystem.cloneStaticModel(locoModelKey, true) : null;
+      const locoGlb = this.assetSystem ? this.assetSystem.cloneStaticModel(locoModelKey, false) : null;
       if (locoGlb) {
         locoGlb.rotation.y = Math.PI * 0.5;
         locoGlb.position.y = hoverY;
@@ -6220,7 +6979,7 @@
       }
 
       // V6.9 Ultra: Volumetric Golden/Cyan Headlight Rail Pool ahead of locomotive nose (Zero Primitives — uses blob_shadow_decal.glb)
-      const beamDecal = this.assetSystem ? this.assetSystem.cloneStaticModel('blob_shadow_decal', true) : null;
+      const beamDecal = this.assetSystem ? this.assetSystem.cloneStaticModel('blob_shadow_decal', false) : null;
       if (beamDecal) {
         const beamTint = isMaglev ? coreColor.clone().lerp(warmWindowColor, 0.45) : warmWindowColor.clone();
         const beamMat = new THREE.ShaderMaterial({
@@ -6273,7 +7032,7 @@
       for (let cIdx = 0; cIdx < carriagesCount; cIdx++) {
         const car = new THREE.Group();
         car.rotation.order = 'YXZ';
-        const carGlb = this.assetSystem ? this.assetSystem.cloneStaticModel(carModelKey, true) : null;
+        const carGlb = this.assetSystem ? this.assetSystem.cloneStaticModel(carModelKey, false) : null;
         if (carGlb) {
           carGlb.rotation.y = Math.PI * 0.5;
           carGlb.position.y = carHoverY;
@@ -6348,7 +7107,10 @@
     // ========================================================================
     spawnRiggedHuman3D(modelKey, role, targetHeight = 0.48) {
       if (!this.assetSystem) return null;
-      const fallbackKey = (role === 'commander') ? 'Soldier' : 'Michelle';
+      if (modelKey && !this.assetSystem.models[modelKey] && OPTIONAL_MODEL_URLS[modelKey]) {
+        this.assetSystem._loadSingleModel(modelKey, OPTIONAL_MODEL_URLS[modelKey], true, null);
+      }
+      const fallbackKey = (role === 'commander') ? 'ReadyPlayerMe' : 'HVGirl';
       const resolvedKey = (this.assetSystem.models && this.assetSystem.models[modelKey]) ? modelKey : fallbackKey;
       const rigged = this.assetSystem.cloneRiggedModel(resolvedKey, targetHeight, role);
       if (!rigged) return null;
@@ -6418,27 +7180,53 @@
       this.charactersGroup.add(endKeyLight);
 
       // V12.1: Clearly visible (targetHeight = 0.48), well-lit 3D Crew & Passengers on the open station apron!
+      // Helper to keep crew & passengers strictly inside the station tile apron (or safe outer promenade edge),
+      // NEVER spilling +-0.56 onto adjacent interior track tiles!
+      const activeTrackCells = new Set();
+      (level.solutionPath || []).forEach(s => activeTrackCells.add(`${s.r},${s.c}`));
+      (level.secondarySolutionPath || []).forEach(s => activeTrackCells.add(`${s.r},${s.c}`));
+      const pickSafeApronSide = (specR, specC, isNS) => {
+        const rows = level.rows || 5;
+        const cols = level.cols || 4;
+        if (isNS) {
+          if (specC >= cols - 1) return 0.40;
+          if (specC <= 0) return -0.40;
+          const rightHasTrack = activeTrackCells.has(`${specR},${specC + 1}`);
+          const leftHasTrack = activeTrackCells.has(`${specR},${specC - 1}`);
+          if (rightHasTrack && !leftHasTrack) return -0.36;
+          if (leftHasTrack && !rightHasTrack) return 0.36;
+          return 0.36;
+        }
+        if (specR >= rows - 1) return 0.40;
+        if (specR <= 0) return -0.40;
+        const downHasTrack = activeTrackCells.has(`${specR + 1},${specC}`);
+        const upHasTrack = activeTrackCells.has(`${specR - 1},${specC}`);
+        if (downHasTrack && !upHasTrack) return -0.36;
+        if (upHasTrack && !downHasTrack) return 0.36;
+        return 0.36;
+      };
+      const clampApron = (v) => Math.max(-0.36, Math.min(0.36, v));
+
       const sectorIdx = Math.max(1, Number(level.stationId) || 1);
       const startRot = ((startSpec.initRot % 360) + 360) % 360;
       const startIsNS = (startRot === 0 || startRot === 180);
-      const sMouthDx = (startRot === 90) ? 0.44 : ((startRot === 270) ? -0.44 : 0);
-      const sMouthDz = (startRot === 180) ? 0.44 : ((startRot === 0) ? -0.44 : 0);
+      const sMouthDx = (startRot === 90) ? 0.22 : ((startRot === 270) ? -0.22 : 0);
+      const sMouthDz = (startRot === 180) ? 0.22 : ((startRot === 0) ? -0.22 : 0);
+      const startSide = pickSafeApronSide(startSpec.r, startSpec.c, startIsNS);
       const startCrewSpecs = [
-        { key: (sectorIdx % 3 === 0) ? 'Soldier' : 'ReadyPlayerMe', role: 'commander', height: 0.48, along: -0.13 },
-        { key: 'HVGirl', role: 'engineer', height: 0.48, along: 0.15 }
+        { key: (sectorIdx % 3 === 0) ? 'Soldier' : 'ReadyPlayerMe', role: 'commander', height: 0.46, along: -0.12 },
+        { key: 'HVGirl', role: 'engineer', height: 0.46, along: 0.12 }
       ];
       for (let c = 0; c < startCrewSpecs.length; c++) {
         const spec = startCrewSpecs[c];
         const crew = this.spawnRiggedHuman3D(spec.key, spec.role, spec.height);
         if (crew) {
           if (startIsNS) {
-            const sideX = (startSpec.c <= 0) ? 0.56 : ((startSpec.c >= level.cols - 1) ? -0.56 : 0.56);
-            crew.root.position.set(startPos.x + sideX, 0.09, startPos.z + sMouthDz + spec.along);
-            crew.root.rotation.y = sideX > 0 ? -Math.PI * 0.30 : Math.PI * 0.30;
+            crew.root.position.set(startPos.x + startSide, 0.09, startPos.z + clampApron(sMouthDz + spec.along));
+            crew.root.rotation.y = startSide > 0 ? -Math.PI * 0.30 : Math.PI * 0.30;
           } else {
-            const sideZ = (startSpec.r >= level.rows - 1) ? -0.56 : 0.56;
-            crew.root.position.set(startPos.x + sMouthDx + spec.along, 0.09, startPos.z + sideZ);
-            crew.root.rotation.y = sideZ > 0 ? Math.PI * 0.85 : 0.15;
+            crew.root.position.set(startPos.x + clampApron(sMouthDx + spec.along), 0.09, startPos.z + startSide);
+            crew.root.rotation.y = startSide > 0 ? Math.PI * 0.85 : 0.15;
           }
           crew.baseYaw = crew.root.rotation.y;
           crew.baseY = 0.09;
@@ -6446,33 +7234,32 @@
         }
       }
 
-      // Clear-Faced 3D Passengers (targetHeight = 0.48) on open END Destination Station apron
+      // Clear-Faced 3D Passengers on open END Destination Station apron (strictly bounded off adjacent rails!)
       const endRot = ((endSpec.initRot % 360) + 360) % 360;
       const endIsNS = (endRot === 0 || endRot === 180);
-      const eMouthDx = (endRot === 90) ? 0.44 : ((endRot === 270) ? -0.44 : 0);
-      const eMouthDz = (endRot === 180) ? 0.44 : ((endRot === 0) ? -0.44 : 0);
+      const eMouthDx = (endRot === 90) ? 0.22 : ((endRot === 270) ? -0.22 : 0);
+      const eMouthDz = (endRot === 180) ? 0.22 : ((endRot === 0) ? -0.22 : 0);
+      const endSide = pickSafeApronSide(endSpec.r, endSpec.c, endIsNS);
       const passengerPool = (sectorIdx % 2 === 0)
         ? ['Michelle', 'ReadyPlayerMe']
         : ['HVGirl', 'CesiumMan'];
       for (let i = 0; i < 2; i++) {
         const key = passengerPool[i % passengerPool.length];
-        const passenger = this.spawnRiggedHuman3D(key, 'passenger', 0.48);
+        const passenger = this.spawnRiggedHuman3D(key, 'passenger', 0.46);
         if (passenger) {
-          const offsetAlong = -0.14 + i * 0.28;
+          const offsetAlong = -0.12 + i * 0.24;
           if (endIsNS) {
-            const sideX = (endSpec.c >= level.cols - 1) ? -0.56 : 0.56;
-            const px = endPos.x + sideX;
-            const pz = endPos.z + eMouthDz + offsetAlong;
+            const px = endPos.x + endSide;
+            const pz = endPos.z + clampApron(eMouthDz + offsetAlong);
             passenger.root.position.set(px, 0.09, pz);
-            passenger.root.rotation.y = sideX > 0 ? -Math.PI * 0.30 : Math.PI * 0.30;
-            passenger.boardTarget = new THREE.Vector3(endPos.x + sideX * 0.84, 0.09, pz);
+            passenger.root.rotation.y = endSide > 0 ? -Math.PI * 0.30 : Math.PI * 0.30;
+            passenger.boardTarget = new THREE.Vector3(endPos.x + endSide * 0.82, 0.09, pz);
           } else {
-            const sideZ = (endSpec.r >= level.rows - 1) ? -0.56 : 0.56;
-            const px = endPos.x + eMouthDx + offsetAlong;
-            const pz = endPos.z + sideZ;
+            const px = endPos.x + clampApron(eMouthDx + offsetAlong);
+            const pz = endPos.z + endSide;
             passenger.root.position.set(px, 0.09, pz);
-            passenger.root.rotation.y = sideZ > 0 ? Math.PI * 0.85 : 0.15;
-            passenger.boardTarget = new THREE.Vector3(px, 0.09, endPos.z + sideZ * 0.84);
+            passenger.root.rotation.y = endSide > 0 ? Math.PI * 0.85 : 0.15;
+            passenger.boardTarget = new THREE.Vector3(px, 0.09, endPos.z + endSide * 0.82);
           }
           passenger.baseYaw = passenger.root.rotation.y;
           passenger.baseY = 0.09;
@@ -6480,26 +7267,27 @@
         }
       }
 
-      // If Dual-Train Level, place Clear-Faced/Rigged Passenger (targetHeight = 0.48) on open END_2 apron
+      // If Dual-Train Level, place Clear-Faced/Rigged Passenger on open END_2 apron (strictly off adjacent rails!)
       if (level.isDualTrainLevel && Array.isArray(level.secondarySolutionPath) && level.secondarySolutionPath.length > 0) {
         const end2Spec = level.secondarySolutionPath[level.secondarySolutionPath.length - 1];
         const end2Pos = this.cellToWorld(end2Spec.r, end2Spec.c);
         const end2Rot = ((end2Spec.initRot % 360) + 360) % 360;
         const end2IsNS = (end2Rot === 0 || end2Rot === 180);
-        const e2MouthDx = (end2Rot === 90) ? 0.44 : ((end2Rot === 270) ? -0.44 : 0);
-        const e2MouthDz = (end2Rot === 180) ? 0.44 : ((end2Rot === 0) ? -0.44 : 0);
-        const p2 = this.spawnRiggedHuman3D('CesiumMan', 'passenger', 0.48);
+        const e2MouthDx = (end2Rot === 90) ? 0.22 : ((end2Rot === 270) ? -0.22 : 0);
+        const e2MouthDz = (end2Rot === 180) ? 0.22 : ((end2Rot === 0) ? -0.22 : 0);
+        const end2Side = pickSafeApronSide(end2Spec.r, end2Spec.c, end2IsNS);
+        const p2 = this.spawnRiggedHuman3D('CesiumMan', 'passenger', 0.46);
         if (p2) {
           if (end2IsNS) {
-            const sideX = (end2Spec.c >= level.cols - 1) ? -0.56 : 0.56;
-            p2.root.position.set(end2Pos.x + sideX, 0.09, end2Pos.z + e2MouthDz);
-            p2.root.rotation.y = sideX > 0 ? -Math.PI * 0.30 : Math.PI * 0.30;
-            p2.boardTarget = new THREE.Vector3(end2Pos.x + sideX * 0.84, 0.09, end2Pos.z + e2MouthDz);
+            const pz2 = end2Pos.z + clampApron(e2MouthDz);
+            p2.root.position.set(end2Pos.x + end2Side, 0.09, pz2);
+            p2.root.rotation.y = end2Side > 0 ? -Math.PI * 0.30 : Math.PI * 0.30;
+            p2.boardTarget = new THREE.Vector3(end2Pos.x + end2Side * 0.82, 0.09, pz2);
           } else {
-            const sideZ = (end2Spec.r >= level.rows - 1) ? -0.56 : 0.56;
-            p2.root.position.set(end2Pos.x + e2MouthDx, 0.09, end2Pos.z + sideZ);
-            p2.root.rotation.y = sideZ > 0 ? Math.PI * 0.85 : 0.15;
-            p2.boardTarget = new THREE.Vector3(end2Pos.x + e2MouthDx, 0.09, end2Pos.z + sideZ * 0.84);
+            const px2 = end2Pos.x + clampApron(e2MouthDx);
+            p2.root.position.set(px2, 0.09, end2Pos.z + end2Side);
+            p2.root.rotation.y = end2Side > 0 ? Math.PI * 0.85 : 0.15;
+            p2.boardTarget = new THREE.Vector3(px2, 0.09, end2Pos.z + end2Side * 0.82);
           }
           p2.baseYaw = p2.root.rotation.y;
           p2.baseY = 0.09;
@@ -6616,9 +7404,10 @@
       // Mandatory Camera Reset Safety: always restore standard framing when resetting train to start,
       // while preserving player's permanent preferred speed [1 / 2 / 3]!
       if (!this.isMenuShowcase) {
-        if (this.cameraMode === 'CHASE_3D') {
+        if (this.cameraMode === 'CHASE_3D' || this.cameraMode === 'CAB_1ST') {
           this.cameraMode = 'ISO_25D';
         }
+        if (this.camera) this.camera.up.set(0, 1, 0);
         this.liveSpeedMult = this.preferredSpeedMult || 1.0;
         this.zoomFactor = 1.00;
         this.panOffsetX = 0;
@@ -7125,10 +7914,11 @@
       this.spawn3DSparkBurst(pos.x, 0.42, pos.z, 0xFACC15, 16);
     }
 
-    updateConduitHighlights(connectedSet, isComplete, secondarySet = null) {
+    updateConduitHighlights(connectedSet, isComplete, secondarySet = null, unlockedSignalsSet = null) {
       this.lastConnectedSet = connectedSet;
       this.lastIsComplete = Boolean(isComplete);
       this.lastSecondarySet = secondarySet || null;
+      this.lastUnlockedSignalsSet = unlockedSignalsSet || null;
       const rows = this.gridRows || 0;
       const cols = this.gridCols || 0;
       for (let r = 0; r < rows; r++) {
@@ -7165,6 +7955,31 @@
             if (bMat) {
               for (let b = 0; b < entry.startBeaconMeshes.length; b++) {
                 entry.startBeaconMeshes[b].material = bMat;
+              }
+            }
+          }
+
+          // V13.0: Dynamically switch Signal Gate Arch & Badge between Locked (Amber) and Unlocked (Emerald)!
+          if (entry.signalGateColor && this.sharedMaterials) {
+            const isGateOpen = Boolean(unlockedSignalsSet && unlockedSignalsSet.has(entry.signalGateColor));
+            const gateMat = isGateOpen
+              ? (this.sharedMaterials.emeraldArrivalPortal || this.sharedMaterials.switchLanternCyan)
+              : (this.sharedMaterials.amberStationPortal || this.sharedMaterials.switchLanternAmber);
+            if (gateMat && entry.signalGateBeacons) {
+              for (let gb = 0; gb < entry.signalGateBeacons.length; gb++) {
+                entry.signalGateBeacons[gb].material = gateMat;
+              }
+            }
+            if (entry.signalGateSprite && entry.signalGateSprite.material && !(this.renderer && this.renderer.isHeadlessStub)) {
+              const desiredState = isGateOpen ? 'open' : 'locked';
+              if (entry._lastGateBadgeState !== desiredState) {
+                entry._lastGateBadgeState = desiredState;
+                const borderHex = (entry.signalGateColor === 'violet') ? '#C084FC' : '#38BDF8';
+                const tex = this.getOrCreateBadgeTexture(isGateOpen ? '🔓' : '🔒', isGateOpen ? '#059669' : '#B45309', borderHex);
+                if (tex) {
+                  entry.signalGateSprite.material.map = tex;
+                  entry.signalGateSprite.material.needsUpdate = true;
+                }
               }
             }
           }
@@ -7970,26 +8785,77 @@
 
       const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (this.isMenuShowcase) {
-        this.orbitAzimuth = prefersReducedMotion ? 0.22 : (Math.sin(safeNow * 0.25) * 0.35);
-        this.orbitElevation = 0.54;
-        this.zoomFactor = 1.08;
+        if (this.camera) this.camera.up.set(0, 1, 0);
+        this.orbitAzimuth = prefersReducedMotion ? 0.22 : (Math.sin(safeNow * (this.isStationHubShowcase ? 0.19 : 0.25)) * (this.isStationHubShowcase ? 0.36 : 0.35));
+        this.orbitElevation = this.isStationHubShowcase ? 0.62 : 0.54;
+        this.zoomFactor = this.isStationHubShowcase ? 0.88 : 1.08;
         this.updateCameraFramingForGrid(false);
-      } else if (this.cameraMode === 'CHASE_3D' && (this.locomotiveMesh || this.secondaryLocomotiveMesh)) {
-        const activeLoco = (this.runState && this.runState.primaryDone && this.secondaryLocomotiveMesh && this.secondaryLocomotiveMesh.visible)
+      } else if ((this.cameraMode === 'CHASE_3D' || this.cameraMode === 'CAB_1ST') && (this.locomotiveMesh || this.secondaryLocomotiveMesh)) {
+        const useSecLoco = Boolean(this.runState && this.runState.primaryDone && this.secondaryLocomotiveMesh && this.secondaryLocomotiveMesh.visible);
+        const activeLoco = useSecLoco
           ? this.secondaryLocomotiveMesh
           : (this.locomotiveMesh || this.secondaryLocomotiveMesh);
         if (activeLoco) {
           const lPos = activeLoco.position;
           const yaw = activeLoco.rotation.y;
-          const behindX = lPos.x - Math.cos(yaw) * 2.55;
-          const behindZ = lPos.z + Math.sin(yaw) * 2.55;
-          this.camTargetPos.set(behindX, 1.42, behindZ);
-          this.camTargetLook.set(lPos.x + Math.cos(yaw) * 1.15, 0.22, lPos.z - Math.sin(yaw) * 1.15);
+          const fwdX = Math.cos(yaw);
+          const fwdZ = -Math.sin(yaw);
+          if (this.cameraMode === 'CAB_1ST') {
+            if (this.camera && this.camera.fov !== 56) {
+              this.camera.fov = 56;
+              this.camera.updateProjectionMatrix();
+            }
+            const bank = prefersReducedMotion ? 0 : (activeLoco.rotation.x || 0);
+            if (this.camera) {
+              this.camera.up.set(Math.sin(yaw) * bank * 0.65, 1.0, Math.cos(yaw) * bank * 0.65).normalize();
+            }
+            this.camTargetPos.set(lPos.x + fwdX * 0.44, lPos.y + 0.58, lPos.z + fwdZ * 0.44);
+
+            // Curve-steering spline look-ahead so the driver's windshield frames the upcoming rails & curves dead-center!
+            let lookX = lPos.x + fwdX * 2.35;
+            let lookY = lPos.y + 0.08;
+            let lookZ = lPos.z + fwdZ * 2.35;
+            const rs = this.runState;
+            if (rs) {
+              const activeCurve = useSecLoco ? rs.secCurve : rs.curve;
+              const activeTotal = useSecLoco ? rs.secTotalLength : rs.totalLength;
+              const activeDist = useSecLoco ? rs.secArcDist : rs.arcDist;
+              const activeStepsLen = useSecLoco ? (rs.secondarySteps ? rs.secondarySteps.length : 2) : (rs.steps ? rs.steps.length : 2);
+              if (activeCurve && activeTotal > 0.5) {
+                const aheadDist = Math.min(activeTotal - 0.02, activeDist + 1.55);
+                if (aheadDist > activeDist + 0.25) {
+                  const aheadSample = this.sampleSplineArcLength(activeCurve, activeStepsLen, aheadDist / activeTotal);
+                  lookX = aheadSample.x;
+                  lookY = aheadSample.y + 0.07;
+                  lookZ = aheadSample.z;
+                }
+              }
+            }
+            this.camTargetLook.set(lookX, lookY, lookZ);
+          } else {
+            if (this.camera) {
+              if (this.camera.fov !== 30) {
+                this.camera.fov = 30;
+                this.camera.updateProjectionMatrix();
+              }
+              this.camera.up.set(0, 1, 0);
+            }
+            const behindX = lPos.x - fwdX * 2.55;
+            const behindZ = lPos.z - fwdZ * 2.55;
+            this.camTargetPos.set(behindX, 1.42, behindZ);
+            this.camTargetLook.set(lPos.x + fwdX * 1.15, 0.22, lPos.z + fwdZ * 1.15);
+          }
         }
       }
 
-      this.camera.position.lerp(this.camTargetPos, Math.min(1, safeDt * 6));
-      this.currentLookAt.lerp(this.camTargetLook, Math.min(1, safeDt * 8));
+      if (!this.isMenuShowcase && this.cameraMode === 'CAB_1ST') {
+        // Hard-mount camera eye to front windshield so locomotive roof/body never clips at 2x/3x speed!
+        this.camera.position.copy(this.camTargetPos);
+        this.currentLookAt.lerp(this.camTargetLook, Math.min(1, safeDt * 22));
+      } else {
+        this.camera.position.lerp(this.camTargetPos, Math.min(1, safeDt * 6));
+        this.currentLookAt.lerp(this.camTargetLook, Math.min(1, safeDt * 8));
+      }
 
       if (this.shakeIntensity > 0.001 && !prefersReducedMotion) {
         this.camera.position.x += (Math.random() - 0.5) * this.shakeIntensity;
@@ -8196,8 +9062,11 @@
           this.assetSystem.baseModelMaterials.clear();
         }
         if (this.assetSystem.hdrMaps) {
-          Object.values(this.assetSystem.hdrMaps).forEach(t => {
-            if (t && typeof t.dispose === 'function') {
+          const uniqueEnvMaps = new Set(Object.values(this.assetSystem.hdrMaps));
+          uniqueEnvMaps.forEach(t => {
+            if (typeof this.assetSystem._disposeEnvMap === 'function') {
+              this.assetSystem._disposeEnvMap(t);
+            } else if (t && typeof t.dispose === 'function') {
               try { t.dispose(); } catch (_) {}
             }
           });
